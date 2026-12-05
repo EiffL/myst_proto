@@ -2051,7 +2051,7 @@ var require_fast_deep_equal = __commonJS({
       if (a2 === b) return true;
       if (a2 && b && typeof a2 == "object" && typeof b == "object") {
         if (a2.constructor !== b.constructor) return false;
-        var length, i, keys3;
+        var length, i, keys2;
         if (Array.isArray(a2)) {
           length = a2.length;
           if (length != b.length) return false;
@@ -2062,13 +2062,13 @@ var require_fast_deep_equal = __commonJS({
         if (a2.constructor === RegExp) return a2.source === b.source && a2.flags === b.flags;
         if (a2.valueOf !== Object.prototype.valueOf) return a2.valueOf() === b.valueOf();
         if (a2.toString !== Object.prototype.toString) return a2.toString() === b.toString();
-        keys3 = Object.keys(a2);
-        length = keys3.length;
+        keys2 = Object.keys(a2);
+        length = keys2.length;
         if (length !== Object.keys(b).length) return false;
         for (i = length; i-- !== 0; )
-          if (!Object.prototype.hasOwnProperty.call(b, keys3[i])) return false;
+          if (!Object.prototype.hasOwnProperty.call(b, keys2[i])) return false;
         for (i = length; i-- !== 0; ) {
-          var key2 = keys3[i];
+          var key2 = keys2[i];
           if (!equal(a2[key2], b[key2])) return false;
         }
         return true;
@@ -7554,7 +7554,7 @@ var require_visit = __commonJS({
     var BREAK = /* @__PURE__ */ Symbol("break visit");
     var SKIP2 = /* @__PURE__ */ Symbol("skip children");
     var REMOVE = /* @__PURE__ */ Symbol("remove node");
-    function visit2(node3, visitor) {
+    function visit3(node3, visitor) {
       const visitor_ = initVisitor(visitor);
       if (identity2.isDocument(node3)) {
         const cd = visit_(null, node3.contents, visitor_, Object.freeze([node3]));
@@ -7563,9 +7563,9 @@ var require_visit = __commonJS({
       } else
         visit_(null, node3, visitor_, Object.freeze([]));
     }
-    visit2.BREAK = BREAK;
-    visit2.SKIP = SKIP2;
-    visit2.REMOVE = REMOVE;
+    visit3.BREAK = BREAK;
+    visit3.SKIP = SKIP2;
+    visit3.REMOVE = REMOVE;
     function visit_(key2, node3, visitor, path2) {
       const ctrl = callVisitor(key2, node3, visitor, path2);
       if (identity2.isNode(ctrl) || identity2.isPair(ctrl)) {
@@ -7699,7 +7699,7 @@ var require_visit = __commonJS({
         throw new Error(`Cannot replace node with ${pt} parent`);
       }
     }
-    exports.visit = visit2;
+    exports.visit = visit3;
     exports.visitAsync = visitAsync;
   }
 });
@@ -7709,7 +7709,7 @@ var require_directives = __commonJS({
   "node_modules/yaml/dist/doc/directives.js"(exports) {
     "use strict";
     var identity2 = require_identity();
-    var visit2 = require_visit();
+    var visit3 = require_visit();
     var escapeChars = {
       "!": "%21",
       ",": "%2C",
@@ -7853,7 +7853,7 @@ var require_directives = __commonJS({
         let tagNames;
         if (doc && tagEntries.length > 0 && identity2.isNode(doc.contents)) {
           const tags = {};
-          visit2.visit(doc.contents, (_key, node3) => {
+          visit3.visit(doc.contents, (_key, node3) => {
             if (identity2.isNode(node3) && node3.tag)
               tags[node3.tag] = true;
           });
@@ -7880,7 +7880,7 @@ var require_anchors = __commonJS({
   "node_modules/yaml/dist/doc/anchors.js"(exports) {
     "use strict";
     var identity2 = require_identity();
-    var visit2 = require_visit();
+    var visit3 = require_visit();
     function anchorIsValid(anchor) {
       if (/[\x00-\x19\s,[\]{}]/.test(anchor)) {
         const sa = JSON.stringify(anchor);
@@ -7891,7 +7891,7 @@ var require_anchors = __commonJS({
     }
     function anchorNames(root5) {
       const anchors = /* @__PURE__ */ new Set();
-      visit2.visit(root5, {
+      visit3.visit(root5, {
         Value(_key, node3) {
           if (node3.anchor)
             anchors.add(node3.anchor);
@@ -8071,7 +8071,7 @@ var require_Alias = __commonJS({
   "node_modules/yaml/dist/nodes/Alias.js"(exports) {
     "use strict";
     var anchors = require_anchors();
-    var visit2 = require_visit();
+    var visit3 = require_visit();
     var identity2 = require_identity();
     var Node = require_Node();
     var toJS = require_toJS();
@@ -8097,7 +8097,7 @@ var require_Alias = __commonJS({
           nodes = ctx.aliasResolveCache;
         } else {
           nodes = [];
-          visit2.visit(doc, {
+          visit3.visit(doc, {
             Node: (_key, node3) => {
               if (identity2.isAlias(node3) || identity2.hasAnchor(node3))
                 nodes.push(node3);
@@ -10155,12 +10155,12 @@ ${cn.comment}` : item.comment;
             } else
               throw new TypeError(`Expected [key, value] tuple: ${it}`);
           } else if (it && it instanceof Object) {
-            const keys3 = Object.keys(it);
-            if (keys3.length === 1) {
-              key2 = keys3[0];
+            const keys2 = Object.keys(it);
+            if (keys2.length === 1) {
+              key2 = keys2[0];
               value = it[key2];
             } else {
-              throw new TypeError(`Expected tuple with one key, not ${keys3.length} keys`);
+              throw new TypeError(`Expected tuple with one key, not ${keys2.length} keys`);
             }
           } else {
             key2 = it;
@@ -10706,8 +10706,8 @@ var require_tags = __commonJS({
         if (Array.isArray(customTags))
           tags = [];
         else {
-          const keys3 = Array.from(schemas.keys()).filter((key2) => key2 !== "yaml11").map((key2) => JSON.stringify(key2)).join(", ");
-          throw new Error(`Unknown schema "${schemaName}"; use one of ${keys3} or define customTags array`);
+          const keys2 = Array.from(schemas.keys()).filter((key2) => key2 !== "yaml11").map((key2) => JSON.stringify(key2)).join(", ");
+          throw new Error(`Unknown schema "${schemaName}"; use one of ${keys2} or define customTags array`);
         }
       }
       if (Array.isArray(customTags)) {
@@ -10722,8 +10722,8 @@ var require_tags = __commonJS({
         const tagObj = typeof tag === "string" ? tagsByName[tag] : tag;
         if (!tagObj) {
           const tagName = JSON.stringify(tag);
-          const keys3 = Object.keys(tagsByName).map((key2) => JSON.stringify(key2)).join(", ");
-          throw new Error(`Unknown custom tag ${tagName}; use one of ${keys3}`);
+          const keys2 = Object.keys(tagsByName).map((key2) => JSON.stringify(key2)).join(", ");
+          throw new Error(`Unknown custom tag ${tagName}; use one of ${keys2}`);
         }
         if (!tags2.includes(tagObj))
           tags2.push(tagObj);
@@ -13016,15 +13016,15 @@ var require_cst_visit = __commonJS({
     var BREAK = /* @__PURE__ */ Symbol("break visit");
     var SKIP2 = /* @__PURE__ */ Symbol("skip children");
     var REMOVE = /* @__PURE__ */ Symbol("remove item");
-    function visit2(cst, visitor) {
+    function visit3(cst, visitor) {
       if ("type" in cst && cst.type === "document")
         cst = { start: cst.start, value: cst.value };
       _visit(Object.freeze([]), cst, visitor);
     }
-    visit2.BREAK = BREAK;
-    visit2.SKIP = SKIP2;
-    visit2.REMOVE = REMOVE;
-    visit2.itemAtPath = (cst, path2) => {
+    visit3.BREAK = BREAK;
+    visit3.SKIP = SKIP2;
+    visit3.REMOVE = REMOVE;
+    visit3.itemAtPath = (cst, path2) => {
       let item = cst;
       for (const [field, index3] of path2) {
         const tok = item?.[field];
@@ -13035,8 +13035,8 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit2.parentCollection = (cst, path2) => {
-      const parent2 = visit2.itemAtPath(cst, path2.slice(0, -1));
+    visit3.parentCollection = (cst, path2) => {
+      const parent2 = visit3.itemAtPath(cst, path2.slice(0, -1));
       const field = path2[path2.length - 1][0];
       const coll = parent2?.[field];
       if (coll && "items" in coll)
@@ -13067,7 +13067,7 @@ var require_cst_visit = __commonJS({
       }
       return typeof ctrl === "function" ? ctrl(item, path2) : ctrl;
     }
-    exports.visit = visit2;
+    exports.visit = visit3;
   }
 });
 
@@ -13491,9 +13491,9 @@ var require_lexer = __commonJS({
         }
       }
       *parseQuotedScalar() {
-        const quote = this.charAt(0);
-        let end = this.buffer.indexOf(quote, this.pos + 1);
-        if (quote === "'") {
+        const quote2 = this.charAt(0);
+        let end = this.buffer.indexOf(quote2, this.pos + 1);
+        if (quote2 === "'") {
           while (end !== -1 && this.buffer[end + 1] === "'")
             end = this.buffer.indexOf("'", end + 2);
         } else {
@@ -13890,7 +13890,7 @@ var require_parser = __commonJS({
         }
       }
     }
-    var Parser3 = class {
+    var Parser4 = class {
       /**
        * @param onNewLine - If defined, called separately with the start position of
        *   each new line (in `parse()`, including the start of input).
@@ -14663,7 +14663,7 @@ var require_parser = __commonJS({
         }
       }
     };
-    exports.Parser = Parser3;
+    exports.Parser = Parser4;
   }
 });
 
@@ -14683,7 +14683,7 @@ var require_public_api = __commonJS({
       const lineCounter$1 = options2.lineCounter || prettyErrors && new lineCounter.LineCounter() || null;
       return { lineCounter: lineCounter$1, prettyErrors };
     }
-    function parseAllDocuments(source2, options2 = {}) {
+    function parseAllDocuments2(source2, options2 = {}) {
       const { lineCounter: lineCounter2, prettyErrors } = parseOptions3(options2);
       const parser$1 = new parser2.Parser(lineCounter2?.addNewLine);
       const composer$1 = new composer.Composer(options2);
@@ -14758,7 +14758,7 @@ var require_public_api = __commonJS({
       return new Document.Document(value, _replacer, options2).toString(options2);
     }
     exports.parse = parse8;
-    exports.parseAllDocuments = parseAllDocuments;
+    exports.parseAllDocuments = parseAllDocuments2;
     exports.parseDocument = parseDocument2;
     exports.stringify = stringify3;
   }
@@ -14783,7 +14783,7 @@ var require_dist = __commonJS({
     var lineCounter = require_line_counter();
     var parser2 = require_parser();
     var publicApi = require_public_api();
-    var visit2 = require_visit();
+    var visit3 = require_visit();
     exports.Composer = composer.Composer;
     exports.Document = Document.Document;
     exports.Schema = Schema5.Schema;
@@ -14811,8 +14811,8 @@ var require_dist = __commonJS({
     exports.parseAllDocuments = publicApi.parseAllDocuments;
     exports.parseDocument = publicApi.parseDocument;
     exports.stringify = publicApi.stringify;
-    exports.visit = visit2.visit;
-    exports.visitAsync = visit2.visitAsync;
+    exports.visit = visit3.visit;
+    exports.visitAsync = visit3.visitAsync;
   }
 });
 
@@ -14961,20 +14961,20 @@ var require_parser_context = __commonJS({
     function parseCssSelector(str2, pos, pseudos, attrEqualityMods, ruleNestingOperators, substitutesEnabled) {
       var l = str2.length;
       var chr = "";
-      function getStr(quote, escapeTable) {
+      function getStr(quote2, escapeTable) {
         var result = "";
         pos++;
         chr = str2.charAt(pos);
         while (pos < l) {
-          if (chr === quote) {
+          if (chr === quote2) {
             pos++;
             return result;
           } else if (chr === "\\") {
             pos++;
             chr = str2.charAt(pos);
             var esc = void 0;
-            if (chr === quote) {
-              result += quote;
+            if (chr === quote2) {
+              result += quote2;
             } else if ((esc = escapeTable[chr]) !== void 0) {
               result += esc;
             } else if (utils_1.isHex(chr)) {
@@ -20055,8 +20055,8 @@ var require_doctype = __commonJS({
       "-//w3c//dtd html 4.01 transitional//"
     ]);
     function enquoteDoctypeId(id) {
-      const quote = id.indexOf('"') !== -1 ? "'" : '"';
-      return quote + id + quote;
+      const quote2 = id.indexOf('"') !== -1 ? "'" : '"';
+      return quote2 + id + quote2;
     }
     function hasPrefix2(publicId, prefixes) {
       for (let i = 0; i < prefixes.length; i++) {
@@ -20654,7 +20654,7 @@ var require_parser2 = __commonJS({
         [Tokenizer2.EOF_TOKEN]: stopParsing2
       }
     };
-    var Parser3 = class {
+    var Parser4 = class {
       constructor(options2) {
         this.options = mergeOptions(DEFAULT_OPTIONS, options2);
         this.treeAdapter = this.options.treeAdapter;
@@ -20690,9 +20690,9 @@ var require_parser2 = __commonJS({
         this.tokenizer.write(html10, true);
         this._runParsingLoop(null);
         const rootElement = this.treeAdapter.getFirstChild(documentMock);
-        const fragment = this.treeAdapter.createDocumentFragment();
-        this._adoptNodes(rootElement, fragment);
-        return fragment;
+        const fragment2 = this.treeAdapter.createDocumentFragment();
+        this._adoptNodes(rootElement, fragment2);
+        return fragment2;
       }
       //Bootstrap parser
       _bootstrap(document2, fragmentContext) {
@@ -21068,7 +21068,7 @@ var require_parser2 = __commonJS({
         return HTML.SPECIAL_ELEMENTS[ns][tn];
       }
     };
-    module.exports = Parser3;
+    module.exports = Parser4;
     function aaObtainFormattingElementEntry2(p5, token) {
       let formattingElementEntry = p5.activeFormattingElements.getElementEntryInScopeWithTagName(token.tagName);
       if (formattingElementEntry) {
@@ -28346,10 +28346,10 @@ var require_stringify2 = __commonJS({
       var propertyList = void 0;
       var replacerFunc = void 0;
       var gap = "";
-      var quote = void 0;
+      var quote2 = void 0;
       if (replacer != null && (typeof replacer === "undefined" ? "undefined" : _typeof(replacer)) === "object" && !Array.isArray(replacer)) {
         space3 = replacer.space;
-        quote = replacer.quote;
+        quote2 = replacer.quote;
         replacer = replacer.replacer;
       }
       if (typeof replacer === "function") {
@@ -28481,7 +28481,7 @@ var require_stringify2 = __commonJS({
             }
           }
         }
-        var quoteChar = quote || Object.keys(quotes).reduce(function(a2, b) {
+        var quoteChar = quote2 || Object.keys(quotes).reduce(function(a2, b) {
           return quotes[a2] < quotes[b] ? a2 : b;
         });
         product = product.replace(new RegExp(quoteChar, "g"), replacements2[quoteChar]);
@@ -28494,13 +28494,13 @@ var require_stringify2 = __commonJS({
         stack.push(value2);
         var stepback = indent;
         indent = indent + gap;
-        var keys3 = propertyList || Object.keys(value2);
+        var keys2 = propertyList || Object.keys(value2);
         var partial = [];
         var _iteratorNormalCompletion3 = true;
         var _didIteratorError3 = false;
         var _iteratorError3 = void 0;
         try {
-          for (var _iterator3 = keys3[Symbol.iterator](), _step3; !(_iteratorNormalCompletion3 = (_step3 = _iterator3.next()).done); _iteratorNormalCompletion3 = true) {
+          for (var _iterator3 = keys2[Symbol.iterator](), _step3; !(_iteratorNormalCompletion3 = (_step3 = _iterator3.next()).done); _iteratorNormalCompletion3 = true) {
             var key2 = _step3.value;
             var propertyString = serializeProperty(key2, value2);
             if (propertyString !== void 0) {
@@ -28904,7 +28904,7 @@ var require_papaparse = __commonJS({
       Papa2.LocalChunkSize = 1024 * 1024 * 10;
       Papa2.RemoteChunkSize = 1024 * 1024 * 5;
       Papa2.DefaultDelimiter = ",";
-      Papa2.Parser = Parser3;
+      Papa2.Parser = Parser4;
       Papa2.ParserHandle = ParserHandle;
       Papa2.NetworkStreamer = NetworkStreamer;
       Papa2.FileStreamer = FileStreamer;
@@ -29593,7 +29593,7 @@ var require_papaparse = __commonJS({
           if (_config.preview && _config.header)
             parserConfig.preview++;
           _input = input3;
-          _parser = new Parser3(parserConfig);
+          _parser = new Parser4(parserConfig);
           _results = _parser.parse(_input, baseIndex, ignoreLastRow);
           processResults();
           return _paused ? { meta: { paused: true } } : _results || { meta: { paused: false } };
@@ -29752,7 +29752,7 @@ var require_papaparse = __commonJS({
             var delim = delimitersToGuess[i];
             var delta = 0, avgFieldCount = 0, emptyLinesCount = 0;
             fieldCountPrevRow = void 0;
-            var preview = new Parser3({
+            var preview = new Parser4({
               comments,
               delimiter: delim,
               newline,
@@ -29802,7 +29802,7 @@ var require_papaparse = __commonJS({
       function escapeRegExp(string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }
-      function Parser3(config) {
+      function Parser4(config) {
         config = config || {};
         var delim = config.delimiter;
         var newline = config.newline;
@@ -30287,16 +30287,6 @@ var NoAnalysisError = class extends Error {
     this.name = "NoAnalysisError";
   }
 };
-var UnreachableError = class extends Error {
-  url;
-  commit;
-  constructor(url, commit) {
-    super(`${commit} can't be got from ${url ?? "a submodule with no URL"}`);
-    this.url = url;
-    this.commit = commit;
-    this.name = "UnreachableError";
-  }
-};
 
 // node_modules/@astra-spec/sdk/dist/errors.js
 var InvalidAnalysisError = class extends Error {
@@ -30313,10 +30303,10 @@ var import__ = __toESM(require__(), 1);
 var import_yaml = __toESM(require_dist(), 1);
 
 // node_modules/@astra-spec/sdk/dist/engine/spec.js
-var analysisSchema = { "$comment": "analysis schema version 0.1.0rc1", "$defs": { "AnalysisDeclaration__identifier_optional": { "additionalProperties": false, "allOf": [{ "if": { "properties": { "path": { "type": "string" }, "url": { "type": "string" } }, "type": "object" }, "then": { "oneOf": [{ "properties": { "path": {} }, "required": ["path"] }, { "properties": { "url": {} }, "required": ["url"] }] } }, { "if": { "properties": { "commit": { "type": "string" }, "url": { "type": "string" } }, "required": ["url"], "type": "object" }, "then": { "properties": { "commit": {} }, "required": ["commit"] } }], "description": "An analysis that this analysis uses, found by exactly one of `path` and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.", "properties": { "commit": { "description": "The full id of the commit the declared analysis is read at. A declaration with a `url` has one; with a `path`, it declares the analysis at that path as it was at that commit.", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "type": "string" }, "path": { "description": "The directory of the declared analysis's `astra.yaml`, relative to the folder of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.", "pattern": "^[^/]", "type": "string" }, "url": { "description": "Where git fetches another repository from, as a remote with no ASCII space or control character, in one of two forms: `scheme://` and at least one character, where the scheme is an ASCII letter followed by any ASCII letters, digits, `+`, `.` and `-`, such as `https://example.org/remote.git` or `file:///srv/remote.git`; or scp-like, `[user@]host:path`, where `host`, `path` and any `user` are non-empty, `user` and `host` hold no `/`, `@` or `:`, and the value doesn't start with a scheme and `://`, such as `git@example.org:remote.git`. The declared analysis is the one at the top level of that repository, at `commit`.", "pattern": "^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\\x00-\\x20\\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\\x00-\\x20\\x7f/@:]+@)?[^\\x00-\\x20\\x7f/@:]+:[^\\x00-\\x20\\x7f]+)$", "type": "string" } }, "title": "AnalysisDeclaration", "type": "object" }, "Decision__identifier_optional": { "additionalProperties": false, "description": "A choice the analysis makes between options, such as which method to use.", "properties": { "label": { "description": "Human-readable name for the decision", "type": "string" }, "options": { "additionalProperties": { "$ref": "#/$defs/Option__identifier_optional" }, "description": "The options the decision chooses between, keyed by id. There is at least one.", "minProperties": 1, "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "rationale": { "description": "Why this decision exists", "type": "string" }, "tags": { "description": "Tags for grouping and categorizing", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["options"], "title": "Decision", "type": "object" }, "Evidence": { "additionalProperties": false, "allOf": [{ "if": { "properties": { "artifact": { "type": "string" }, "doi": { "type": "string" } }, "type": "object" }, "then": { "oneOf": [{ "properties": { "doi": {} }, "required": ["doi"] }, { "properties": { "artifact": {} }, "required": ["artifact"] }] } }, { "if": { "not": { "properties": { "doi": {} }, "required": ["doi"] }, "properties": { "doi": { "type": "string" }, "version": { "type": "integer" } }, "type": "object" }, "then": { "not": { "properties": { "version": {} }, "required": ["version"] } } }], "description": "What a claim rests on: a published work, cited by its `doi`, or an output, cited as an `artifact`. It has exactly one of the two, and a `version` only with a `doi`.", "properties": { "artifact": { "description": "A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`. A switch is cited as the case it takes, and each of its cases names an output other than a switch, or a switch like it.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "doi": { "description": "The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`.", "pattern": "^10\\.[0-9]+(\\.[0-9]+)*/(?!$)", "type": "string" }, "location": { "$ref": "#/$defs/FragmentSelector", "description": "The place in the cited work or output the claim rests on, such as `page=6`." }, "quote": { "$ref": "#/$defs/TextQuoteSelector", "description": "The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place." }, "version": { "description": "The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.", "minimum": 1, "type": "integer" } }, "title": "Evidence", "type": "object" }, "FragmentSelector": { "additionalProperties": false, "description": "A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 \xA73), such as `page=6`, with pages counted from 1.", "properties": { "conforms_to": { "description": "The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118).", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$", "type": "string" }, "value": { "description": 'The fragment identifier, without the leading `#`, such as `page=6`. It is non-empty, holds no ASCII space or control character and none of `"`, `#`, `<`, `>`, `[`, the backslash, `]`, `^`, the backtick, `{`, `|` and `}`, and has `%` only before two hex digits.', "pattern": "^([^\\x00-\\x20\\x7f\\x22#%<>\\[\\\\\\]^`{|}]|%[0-9A-Fa-f]{2})+$", "type": "string" } }, "required": ["value"], "title": "FragmentSelector", "type": "object" }, "Input__identifier_optional": { "additionalProperties": false, "description": "A file the analysis reads, tracked in git with it and named by its path.", "properties": { "description": { "description": "Free-prose description of this input.", "type": "string" }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "path": { "description": "The path of the input's file, relative to the folder of the `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.", "pattern": "^[^/]", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the input.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["path"], "title": "Input", "type": "object" }, "Insight__identifier_optional": { "additionalProperties": false, "description": "A unit of scientific knowledge backed by evidence. Used for both prior_insights (informing decisions) and findings (conclusions from the analysis).", "properties": { "claim": { "description": "What the insight asserts.", "type": "string" }, "description": { "description": "The reasoning behind the claim, in free prose.", "type": "string" }, "evidence": { "description": "What the claim rests on, as a list. There is at least one.", "items": { "$ref": "#/$defs/Evidence" }, "minItems": 1, "type": "array" }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "scope": { "description": "Applicability conditions", "type": "string" }, "tags": { "description": "Categorization tags", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["claim", "evidence"], "title": "Insight", "type": "object" }, "Option__identifier_optional": { "additionalProperties": false, "description": "One of the options a decision chooses between.", "properties": { "description": { "description": "Free-prose description of this option.", "type": "string" }, "excluded": { "description": "Why the option is ruled out. An option with a reason is excluded: no effective selection selects it.", "type": "string" }, "incompatible_with": { "description": "The options that are never selected together with this option, among the decisions a universe uses.", "items": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "insights": { "description": "The ids of the prior insights that support the option.", "items": { "pattern": "^[a-z][a-z0-9_]*$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "label": { "description": "Human-readable name for the option", "type": "string" }, "requires": { "description": "The options that are also selected wherever this option is, among the decisions a universe uses: a decision it doesn't use selects none.", "items": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "tags": { "description": "Keywords for grouping and finding the option.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "title": "Option", "type": "object" }, "OutputType": { "description": "The kind of artefact an output is.", "enum": ["metric", "figure", "table", "data", "report"], "title": "OutputType", "type": "string" }, "Output__identifier_optional": { "additionalProperties": false, "allOf": [{ "if": { "not": { "properties": { "switch": {} }, "required": ["switch"] }, "properties": { "format": { "type": "string" }, "recipe": { "type": "object" }, "switch": { "type": "string" }, "type": { "type": "string" } }, "type": "object" }, "then": { "properties": { "format": {}, "recipe": {}, "type": {} }, "required": ["type", "format", "recipe"] } }, { "if": { "properties": { "cases": { "type": "object" }, "switch": { "type": "string" } }, "required": ["switch"], "type": "object" }, "then": { "properties": { "cases": {} }, "required": ["cases"] } }, { "if": { "properties": { "cases": { "type": "object" }, "switch": { "type": "string" } }, "required": ["cases"], "type": "object" }, "then": { "properties": { "switch": {} }, "required": ["switch"] } }, { "if": { "properties": { "switch": { "type": "string" }, "type": { "type": "string" } }, "required": ["switch"], "type": "object" }, "then": { "not": { "properties": { "type": {} }, "required": ["type"] } } }, { "if": { "properties": { "format": { "type": "string" }, "switch": { "type": "string" } }, "required": ["switch"], "type": "object" }, "then": { "not": { "properties": { "format": {} }, "required": ["format"] } } }, { "if": { "properties": { "inputs": { "type": "array" }, "switch": { "type": "string" } }, "required": ["switch"], "type": "object" }, "then": { "not": { "properties": { "inputs": {} }, "required": ["inputs"] } } }, { "if": { "properties": { "decisions": { "type": "array" }, "switch": { "type": "string" } }, "required": ["switch"], "type": "object" }, "then": { "not": { "properties": { "decisions": {} }, "required": ["decisions"] } } }, { "if": { "properties": { "recipe": { "type": "object" }, "switch": { "type": "string" } }, "required": ["switch"], "type": "object" }, "then": { "not": { "properties": { "recipe": {} }, "required": ["recipe"] } } }], "description": "An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how; or a switch, which has a `switch` and `cases`, makes nothing, and is read as the case it takes.", "properties": { "cases": { "additionalProperties": { "description": "A reference to the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "description": "For a switch, what it is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.", "minProperties": 1, "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "decisions": { "description": "The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.", "items": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "description": { "description": "Free-prose description of this output.", "type": "string" }, "format": { "description": "How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`. Every output but a switch has one.", "pattern": "^[a-z0-9][a-z0-9_.+-]*$", "type": "string" }, "inputs": { "description": "What the output is made from, in order: references to inputs and outputs of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.", "items": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "recipe": { "$ref": "#/$defs/Recipe", "description": "How the output is made. Every output but a switch has one." }, "switch": { "description": "For a switch, the address of the decision whose selected option picks the case it takes, such as `decision1` or `stage.decision2`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the output.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "type": { "$ref": "#/$defs/OutputType", "description": "The kind of artefact the output is. Every output but a switch has one." } }, "title": "Output", "type": "object" }, "Recipe": { "additionalProperties": false, "description": "How an output is made: a `command` and the compute `resources` it asks for. What the output is made from and the decisions it is made with are the output's `inputs` and `decisions`; the command reaches the inputs and decisions through its placeholders.", "properties": { "command": { "description": "The POSIX shell command that makes the output, such as `python src/output1.py`. It is a template. Read from the left, `{{` stands for a literal `{` and `}}` for a literal `}`, and any other `{` opens a placeholder, which ends at the next `}`. A runner substitutes each placeholder, and each `{{` and `}}`, before running the command:\n\n  {inputs.<entry>}     the path of what an entry of the output's\n                       `inputs` names (for a switch, what the case\n                       it takes names), with <entry> written\n                       exactly as the entry is, dots and `#`\n                       included, as in\n                       {inputs.subanalysis.output1#u1}\n  {decisions.<entry>}  the id of the option selected for the\n                       decision an entry of the output's\n                       `decisions` names, with <entry> written\n                       exactly as the entry is, as in\n                       {decisions.subanalysis.decision1}\n  {inputs}             the paths of all the output's inputs, in\n                       the order of `inputs`, separated by spaces\n  {output}             the path the result is written to\n\nEvery brace belongs to a `{{`, a `}}` or a placeholder, every placeholder takes one of these forms, and the <entry> of an {inputs.<entry>} or {decisions.<entry>} is an entry of the output's `inputs` or `decisions`, exactly as written.", "type": "string" }, "resources": { "$ref": "#/$defs/Resources", "description": "Compute resource requirements (cpus, memory, time_limit, \u2026)" } }, "required": ["command"], "title": "Recipe", "type": "object" }, "Resources": { "additionalProperties": false, "description": "Compute resource requirements for a recipe. Values follow cloud-native conventions (string-with-units for sized quantities) so cluster executors can consume them directly.", "properties": { "cpus": { "description": "CPU cores requested. Fractional values are allowed (e.g., 0.5) for runners that support CPU shares.", "minimum": 0, "type": "number" }, "disk": { "description": "Disk requirement as a string with units (e.g., '10Gi', '500Mi').", "type": "string" }, "gpus": { "description": "Number of GPUs", "minimum": 1, "type": "integer" }, "memory": { "description": "Memory requirement as a string with units (e.g., '16Gi', '512Mi', '8GB').", "type": "string" }, "time_limit": { "description": "Maximum wall time as a duration string (e.g., '2h', '30m', '1h30m').", "type": "string" } }, "title": "Resources", "type": "object" }, "TextQuoteSelector": { "additionalProperties": false, "description": "W3C TextQuoteSelector for locating text in a document. The authoritative anchor for verification.", "properties": { "exact": { "description": "The passage, exactly as the cited work or output writes it.", "type": "string" }, "prefix": { "description": "~20-100 chars before for disambiguation", "type": "string" }, "suffix": { "description": "~20-100 chars after for disambiguation", "type": "string" } }, "required": ["exact"], "title": "TextQuoteSelector", "type": "object" }, "Universe__identifier_optional": { "additionalProperties": false, "allOf": [{ "if": { "properties": { "analysis": { "type": "string" }, "universe": { "type": "string" } }, "required": ["analysis"], "type": "object" }, "then": { "properties": { "universe": {} }, "required": ["universe"] } }, { "if": { "properties": { "analysis": { "type": "string" }, "decisions": { "type": "object" } }, "required": ["analysis"], "type": "object" }, "then": { "not": { "properties": { "decisions": {} }, "required": ["decisions"] } } }, { "if": { "properties": { "analysis": { "type": "string" }, "derived_from": { "type": "string" } }, "required": ["analysis"], "type": "object" }, "then": { "not": { "properties": { "derived_from": {} }, "required": ["derived_from"] } } }, { "if": { "properties": { "analysis": { "type": "string" }, "universe": { "type": "string" } }, "required": ["universe"], "type": "object" }, "then": { "properties": { "analysis": {} }, "required": ["analysis"] } }], "description": "An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the analysis and of every analysis, declared directly or not, that the analysis's universes drive, or an import, which has an `analysis` and a `universe`, names one of another analysis's universes and selects nothing. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.", "properties": { "analysis": { "description": "For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as `subanalysis` or `stage.inner`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$", "type": "string" }, "decisions": { "additionalProperties": { "description": "The id of the option selected for the decision.", "pattern": "^[a-z][a-z0-9_]*$", "type": "string" }, "description": "The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of another analysis, a flat key: the decision's address through the declarations, `<declaration>.<decision>`, such as `subanalysis.decision1`, or another spelling of that address, through no declaration back to an analysis already on its chain.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" }, "type": "object" }, "derived_from": { "description": "The id of another universe of the analysis, never an import, whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.", "pattern": "^[a-z][a-z0-9_]*$", "type": "string" }, "description": { "description": "What the universe is, in free prose.", "type": "string" }, "label": { "description": "A short display name for the universe.", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the universe.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "universe": { "description": "For an import, the id of the universe it imports: a universe of the analysis that `analysis` leads to, never an import of that analysis.", "pattern": "^[a-z][a-z0-9_]*$", "type": "string" } }, "title": "Universe", "type": "object" } }, "$id": "https://w3id.org/astra/0.1.0rc1/analysis.schema.json", "$schema": "https://json-schema.org/draft/2019-09/schema", "additionalProperties": false, "description": "An analysis: the files it reads, the artefacts it makes and the decisions it makes along the way. It is the content of an `astra.yaml` file.", "properties": { "analyses": { "additionalProperties": { "$ref": "#/$defs/AnalysisDeclaration__identifier_optional" }, "description": "The analyses this analysis uses, keyed by the id it addresses them by.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "decisions": { "additionalProperties": { "$ref": "#/$defs/Decision__identifier_optional" }, "description": "The choices the analysis makes, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "description": { "description": "Free-prose description of this analysis \u2014 the same optional field every other content object carries (Input, Output, Option, Universe). A short human orientation lives here; richer write-ups (figures, citations, multi-page reports) are authored externally and reference analysis elements by address rather than restating them.", "type": "string" }, "findings": { "additionalProperties": { "$ref": "#/$defs/Insight__identifier_optional" }, "description": "What the analysis concludes, as insights keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "inputs": { "additionalProperties": { "$ref": "#/$defs/Input__identifier_optional" }, "description": "The files the analysis reads, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "label": { "description": "Human-readable name for the analysis", "type": "string" }, "outputs": { "additionalProperties": { "$ref": "#/$defs/Output__identifier_optional" }, "description": "The artefacts the analysis makes, and its switches, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "prior_insights": { "additionalProperties": { "$ref": "#/$defs/Insight__identifier_optional" }, "description": "What earlier work establishes and the analysis builds on, as insights keyed by id. Options cite them in their `insights`.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "spec_version": { "description": "The version of the ASTRA specification the document is written against, such as `0.1.0`.", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "type": "string" }, "tags": { "description": "Tags for categorization", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "universes": { "additionalProperties": { "$ref": "#/$defs/Universe__identifier_optional" }, "description": "The universes of the analysis, and the universes of other analyses it imports, keyed by id. An import has an `analysis` and a `universe`.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" } }, "required": ["spec_version"], "title": "analysis", "type": "object" };
-var provenanceSchema = { "$comment": "provenance schema version 0.1.0rc1", "$defs": { "Environment": { "additionalProperties": false, "description": "The environment a recipe ran in, named by an IRI.", "properties": { "iri": { "description": "An IRI naming exactly that environment, enough for its runner, at the version the record gives, to recreate it, such as a `urn:` IRI (`urn:example:env:sha256:\u2026`) or one in a scheme of the runner's own.", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$", "type": "string" } }, "required": ["iri"], "title": "Environment", "type": "object" }, "Generation": { "additionalProperties": false, "description": "A run of an output's recipe: the commit it ran from, what it read, the environment it ran in and the runner that ran it.", "properties": { "commit": { "description": "The full id of the git commit the recipe ran from: a commit of the repository the record is committed in, the submodule's own commit for a result that belongs to an analysis in a submodule (the driver's commit for what a driver's universes build). It pins every file of the code and every `astra.yaml` in that repository: an analysis in a submodule of it through the commit the submodule is pinned at, and an analysis from a commit through its declaration's `commit`.", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "type": "string" }, "environment": { "$ref": "#/$defs/Environment", "description": "The environment the recipe ran in." }, "finished": { "description": "When the recipe finished, in UTC to the millisecond, such as `2026-10-26T14:00:02.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" }, "inputs": { "description": "What the recipe read: one item for each entry the output's `inputs` lists in the `astra.yaml` files at the record's `commit`, and no other item, matched by `entry`; the order of the items carries no meaning. A later change to the list makes the result `stale`, not `missing`.", "items": { "$ref": "#/$defs/RecordedInput" }, "type": "array" }, "runner": { "$ref": "#/$defs/Runner", "description": "The runner that ran the recipe." }, "started": { "description": "When the recipe started, in UTC to the millisecond, such as `2026-10-26T14:00:00.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" } }, "required": ["commit", "environment", "runner"], "title": "Generation", "type": "object" }, "RecordedInput": { "additionalProperties": false, "description": "One of the output's inputs, as the recipe read it: the entry, and the content hash and size of what the recipe read through it.", "properties": { "content_hash": { "description": "The SHA-256 digest of the content the recipe read through the entry, another output's result or the file an input names, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "entry": { "description": "The entry exactly as the output's `inputs` lists it in the `astra.yaml` files at the record's `commit`, such as `input1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "size": { "description": "The size in bytes of the content the recipe read through the entry, never of something standing in for it.", "minimum": 0, "type": "integer" } }, "required": ["entry", "content_hash", "size"], "title": "RecordedInput", "type": "object" }, "Runner": { "additionalProperties": false, "description": "The software that ran the recipe and wrote the record.", "properties": { "id": { "description": "The runner's name, such as `example-runner`.", "type": "string" }, "version": { "description": "The runner's version, such as `1.2.0`.", "type": "string" } }, "required": ["id", "version"], "title": "Runner", "type": "object" } }, "$id": "https://w3id.org/astra/0.1.0rc1/provenance.schema.json", "$schema": "https://json-schema.org/draft/2019-09/schema", "additionalProperties": false, "description": "The provenance of one result, which the runner that made it writes as JSON: what the result is and the run of the recipe that made it. Read as RDF, its top-level node stands for the result.", "properties": { "address": { "description": "The result's address, as the analysis it belongs to names it: the output's id after the ids of the driven declarations that lead to it, then, for a result built in a universe, `#` and that universe's own id, never an import's, such as `subanalysis.output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "content_hash": { "description": "The SHA-256 digest of the result's file, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "generated_by": { "$ref": "#/$defs/Generation", "description": "The run of the recipe that made the result." }, "size": { "description": "The size of the result's file in bytes, never of something standing in for it.", "minimum": 0, "type": "integer" }, "spec_version": { "description": "The version of the ASTRA specification the record follows, such as `0.1.0`.", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "type": "string" } }, "required": ["spec_version", "address", "content_hash", "size", "generated_by"], "title": "provenance", "type": "object" };
-var openProvenanceSchema = { "$comment": "provenance schema version 0.1.0rc1", "$defs": { "Environment": { "additionalProperties": true, "description": "The environment a recipe ran in, named by an IRI.", "properties": { "iri": { "description": "An IRI naming exactly that environment, enough for its runner, at the version the record gives, to recreate it, such as a `urn:` IRI (`urn:example:env:sha256:\u2026`) or one in a scheme of the runner's own.", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$", "type": "string" } }, "required": ["iri"], "title": "Environment", "type": "object" }, "Generation": { "additionalProperties": true, "description": "A run of an output's recipe: the commit it ran from, what it read, the environment it ran in and the runner that ran it.", "properties": { "commit": { "description": "The full id of the git commit the recipe ran from: a commit of the repository the record is committed in, the submodule's own commit for a result that belongs to an analysis in a submodule (the driver's commit for what a driver's universes build). It pins every file of the code and every `astra.yaml` in that repository: an analysis in a submodule of it through the commit the submodule is pinned at, and an analysis from a commit through its declaration's `commit`.", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "type": "string" }, "environment": { "$ref": "#/$defs/Environment", "description": "The environment the recipe ran in." }, "finished": { "description": "When the recipe finished, in UTC to the millisecond, such as `2026-10-26T14:00:02.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" }, "inputs": { "description": "What the recipe read: one item for each entry the output's `inputs` lists in the `astra.yaml` files at the record's `commit`, and no other item, matched by `entry`; the order of the items carries no meaning. A later change to the list makes the result `stale`, not `missing`.", "items": { "$ref": "#/$defs/RecordedInput" }, "type": "array" }, "runner": { "$ref": "#/$defs/Runner", "description": "The runner that ran the recipe." }, "started": { "description": "When the recipe started, in UTC to the millisecond, such as `2026-10-26T14:00:00.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" } }, "required": ["commit", "environment", "runner"], "title": "Generation", "type": "object" }, "RecordedInput": { "additionalProperties": true, "description": "One of the output's inputs, as the recipe read it: the entry, and the content hash and size of what the recipe read through it.", "properties": { "content_hash": { "description": "The SHA-256 digest of the content the recipe read through the entry, another output's result or the file an input names, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "entry": { "description": "The entry exactly as the output's `inputs` lists it in the `astra.yaml` files at the record's `commit`, such as `input1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "size": { "description": "The size in bytes of the content the recipe read through the entry, never of something standing in for it.", "minimum": 0, "type": "integer" } }, "required": ["entry", "content_hash", "size"], "title": "RecordedInput", "type": "object" }, "Runner": { "additionalProperties": true, "description": "The software that ran the recipe and wrote the record.", "properties": { "id": { "description": "The runner's name, such as `example-runner`.", "type": "string" }, "version": { "description": "The runner's version, such as `1.2.0`.", "type": "string" } }, "required": ["id", "version"], "title": "Runner", "type": "object" } }, "$id": "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json", "$schema": "https://json-schema.org/draft/2019-09/schema", "additionalProperties": true, "description": "The provenance of one result, which the runner that made it writes as JSON: what the result is and the run of the recipe that made it. Read as RDF, its top-level node stands for the result.", "properties": { "address": { "description": "The result's address, as the analysis it belongs to names it: the output's id after the ids of the driven declarations that lead to it, then, for a result built in a universe, `#` and that universe's own id, never an import's, such as `subanalysis.output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "content_hash": { "description": "The SHA-256 digest of the result's file, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "generated_by": { "$ref": "#/$defs/Generation", "description": "The run of the recipe that made the result." }, "size": { "description": "The size of the result's file in bytes, never of something standing in for it.", "minimum": 0, "type": "integer" }, "spec_version": { "description": "The version of the ASTRA specification the record follows, such as `0.1.0`.", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "type": "string" } }, "required": ["spec_version", "address", "content_hash", "size", "generated_by"], "title": "provenance", "type": "object" };
-var ruleCatalogue = { "$comment": "ASTRA rule catalogue, schema version 0.1.0rc1", "errors": { "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/if": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/then/oneOf": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/then/oneOf/0/required": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/then/oneOf/1/required": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/1/if": "URL_WITHOUT_COMMIT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/1/then/required": "URL_WITHOUT_COMMIT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/commit/pattern": "INVALID_COMMIT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/commit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/path/pattern": "INVALID_PATH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/path/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/url/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/url/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/minProperties": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/rationale/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Decision__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/allOf/0/if": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf/0/required": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf/1/required": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/allOf/1/if": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/allOf/1/then/not": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/properties/artifact/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/properties/artifact/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/properties/doi/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/properties/doi/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/properties/version/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/properties/version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Evidence/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/properties/conforms_to/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/properties/conforms_to/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/properties/value/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/properties/value/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/FragmentSelector/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/path/pattern": "INVALID_PATH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/path/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Input__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/claim/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/evidence/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/evidence/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/scope/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Insight__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/excluded/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/items/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/items/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/items/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Option__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/OutputType/enum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/OutputType/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/0/if": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/0/then/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/1/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/1/then/required": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/2/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/2/then/required": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/3/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/3/then/not": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/4/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/4/then/not": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/5/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/5/then/not": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/6/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/6/then/not": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/7/if": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/allOf/7/then/not": "INVALID_SWITCH", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/cases/additionalProperties/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/cases/minProperties": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/cases/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/cases/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/cases/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/format/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/format/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/switch/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/switch/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Output__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Recipe/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Recipe/properties/command/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Recipe/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Recipe/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/cpus/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/cpus/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/disk/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/gpus/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/gpus/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/memory/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/properties/time_limit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Resources/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/TextQuoteSelector/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/TextQuoteSelector/properties/exact/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/TextQuoteSelector/properties/prefix/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/TextQuoteSelector/properties/suffix/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/TextQuoteSelector/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/TextQuoteSelector/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/0/if": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/0/then/required": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/1/if": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/1/then/not": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/2/if": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/2/then/not": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/3/if": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/allOf/3/then/required": "INVALID_IMPORT", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/analysis/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/analysis/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/additionalProperties/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/additionalProperties/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/derived_from/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/derived_from/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/universe/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/properties/universe/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/$defs/Universe__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/analyses/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/analyses/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/analyses/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/decisions/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/decisions/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/decisions/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/findings/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/findings/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/findings/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/inputs/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/inputs/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/outputs/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/outputs/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/outputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/prior_insights/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/prior_insights/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/prior_insights/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/spec_version/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/spec_version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/universes/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/universes/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/properties/universes/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/analysis.schema.json#/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Environment/properties/iri/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Environment/properties/iri/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Environment/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Environment/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/commit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/finished/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/finished/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/started/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/properties/started/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Generation/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/RecordedInput/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Runner/properties/id/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Runner/properties/version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Runner/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/$defs/Runner/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/address/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/address/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/spec_version/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/properties/spec_version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.open.schema.json#/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Environment/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Environment/properties/iri/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Environment/properties/iri/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Environment/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Environment/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/commit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/finished/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/finished/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/started/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/properties/started/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Generation/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/properties/entry/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/RecordedInput/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Runner/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Runner/properties/id/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Runner/properties/version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Runner/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/$defs/Runner/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/address/pattern": "INVALID_REFERENCE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/address/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/spec_version/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/properties/spec_version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc1/provenance.schema.json#/type": "WRONG_TYPE" }, "rules": [{ "code": "INVALID_SYNTAX", "layer": "parse", "level": "MUST", "statement": "An `astra.yaml` is a YAML 1.2 document holding a map; A record is UTF-8 JSON text, no object repeating a name" }, { "code": "MISSING_FIELD", "layer": "schema", "level": "MUST", "statement": "`astra.yaml` has `spec_version`; an output other than a switch, `type`, `format` and `recipe.command`; An input has `path`; a decision, `options`; an insight, `claim`, `evidence`; `quote`, `exact`; `location`, `value`; A record has every field but `started`, `finished` and `inputs`" }, { "code": "UNKNOWN_FIELD", "layer": "schema", "level": "MUST", "statement": "Every field is one the schema defines" }, { "code": "WRONG_TYPE", "layer": "schema", "level": "MUST", "statement": "Every value has its field's JSON type, never null (leave an optional field out)" }, { "code": "EMPTY_COLLECTION", "layer": "schema", "level": "MUST", "statement": "`options`, `cases`, `evidence` and every list of strings in `astra.yaml` are non-empty" }, { "code": "DUPLICATE_ENTRY", "layer": "schema", "level": "MUST", "statement": "No list of strings holds one entry twice" }, { "code": "INVALID_VALUE", "layer": "schema", "level": "MUST", "statement": "`type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$`; Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form; `size` \u2265 0, evidence `version` \u2265 1, `resources.cpus` \u2265 0, `resources.gpus` \u2265 1" }, { "code": "INVALID_ID", "layer": "schema", "level": "MUST", "statement": "Map keys and id-typed values are ids; a universe's `decisions` keys are addresses" }, { "code": "INVALID_REFERENCE", "layer": "schema", "level": "MUST", "statement": "Every address, reference and option reference, bar universe keys, matches its grammar" }, { "code": "INVALID_PATH", "layer": "schema", "level": "MUST", "statement": "Every input's and declaration's `path` is non-empty and doesn't start with `/`" }, { "code": "INVALID_IMPORT", "layer": "schema", "level": "MUST", "statement": "A `universes` entry with `analysis` or `universe` has both, and no `decisions` or `derived_from`" }, { "code": "INVALID_SWITCH", "layer": "schema", "level": "MUST", "statement": "An `outputs` entry with `switch` or `cases` has both, and no `type`, `format`, `inputs`, `decisions` or `recipe`" }, { "code": "INVALID_EVIDENCE_SOURCE", "layer": "schema", "level": "MUST", "statement": "Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi`" }, { "code": "INVALID_DECLARATION_SOURCE", "layer": "schema", "level": "MUST", "statement": "A declaration has exactly one of `path` and `url`" }, { "code": "URL_WITHOUT_COMMIT", "layer": "schema", "level": "MUST", "statement": "A declaration with a `url` has a `commit`" }, { "code": "INVALID_COMMIT", "layer": "schema", "level": "MUST", "statement": "Every `commit` is a full commit id: 40 or 64 lowercase hex digits" }, { "code": "NOT_IN_REPOSITORY", "layer": "validator", "level": "MUST", "statement": "The driving analysis is in a git repository's working tree" }, { "code": "MISSING_INPUT_FILE", "layer": "validator", "level": "MUST", "statement": "An input's `path` names a file (no symlink, folder or gitlink) or a stand-in" }, { "code": "INPUT_NOT_TRACKED", "layer": "validator", "level": "MUST", "statement": "An input's file or stand-in is tracked in its analysis's repository" }, { "code": "INPUT_IN_ANOTHER_ANALYSIS", "layer": "validator", "level": "MUST", "statement": "An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`)" }, { "code": "RESERVED_PATH", "layer": "validator", "level": "MUST", "statement": "No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree" }, { "code": "MISSING_DECLARED_ANALYSIS", "layer": "validator", "level": "MUST", "statement": "A declared folder holds an `astra.yaml`, reached through no symlink" }, { "code": "DECLARATION_OUTSIDE_REPOSITORY", "layer": "validator", "level": "MUST", "statement": "A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository" }, { "code": "COMMIT_NOT_FOUND", "layer": "validator", "level": "MUST", "statement": "In a file not read from a remote, a `path` and `commit` name a commit of the file's repository" }, { "code": "DECLARED_ANALYSIS_INVALID", "layer": "validator", "level": "MUST", "statement": "An analysis from a commit, with all it declares, is valid at that commit" }, { "code": "UNRESOLVED_ADDRESS", "layer": "validator", "level": "MUST", "statement": "An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these; In `decisions`, `switch`, universe keys and option references, a decision; in an import, another analysis's universe" }, { "code": "AMBIGUOUS_ID", "layer": "validator", "level": "MUST", "statement": "No input and output of one analysis share an id" }, { "code": "CLASHING_RESULT_NAME", "layer": "validator", "level": "MUST", "statement": "No output shares its id with a declaration of its analysis" }, { "code": "UNKNOWN_OPTION", "layer": "validator", "level": "MUST", "statement": "Each option an option reference, selection or key of `cases` names is one of its decision's" }, { "code": "INVALID_INSIGHT_REF", "layer": "validator", "level": "MUST", "statement": "An option's `insights` name prior insights of its analysis" }, { "code": "OUTPUT_CYCLE", "layer": "validator", "level": "MUST", "statement": "No output reads itself through `inputs` and `cases`, directly or not, pinned or not" }, { "code": "UNDECLARED_TEMPLATE_REF", "layer": "validator", "level": "MUST", "statement": "Every brace of a `command`, read from the left, is in `{{`, `}}` or a placeholder; Placeholders are `{inputs}`, `{output}`, and `{inputs.<entry>}` or `{decisions.<entry>}` for entries as listed" }, { "code": "UNKNOWN_DERIVED_FROM", "layer": "validator", "level": "MUST", "statement": "`derived_from` names a universe of its analysis, never an import" }, { "code": "DERIVED_FROM_CYCLE", "layer": "validator", "level": "MUST", "statement": "No chain of `derived_from` loops back to its universe" }, { "code": "UNUSED_DECISION", "layer": "validator", "level": "MUST", "statement": "A universe's own `decisions` set only decisions it uses on some branch" }, { "code": "INACTIVE_DECISION", "layer": "validator", "level": "SHOULD", "statement": "Of the decisions it uses on some branch, a universe's own `decisions` set only those it uses" }, { "code": "MISSING_DECISION", "layer": "validator", "level": "MUST", "statement": "An effective selection sets every decision its universe uses, of its analysis and of those its universes drive" }, { "code": "MISSING_REQUIRED_OPTION", "layer": "validator", "level": "MUST", "statement": "An effective selection meets the `requires` of each option it selects for a decision in play" }, { "code": "INCOMPATIBLE_OPTIONS", "layer": "validator", "level": "MUST", "statement": "An effective selection meets the `incompatible_with` of each option it selects for a decision in play" }, { "code": "EXCLUDED_OPTION_SELECTED", "layer": "validator", "level": "MUST", "statement": "No effective selection selects an excluded option" }, { "code": "DUPLICATE_ELEMENT", "layer": "validator", "level": "MUST", "statement": "No two keys of a universe's own `decisions` name one decision; A universe sets an inherited decision only under the key it inherits" }, { "code": "LOOPING_KEY", "layer": "validator", "level": "MUST", "statement": "No universe key goes through a declaration that leads back" }, { "code": "UNKNOWN_PIN_UNIVERSE", "layer": "validator", "level": "MUST", "statement": "Every pin names a universe: its analysis's entry or, lacking one, that of the analysis whose element its reference names" }, { "code": "PIN_NOT_BUILT", "layer": "validator", "level": "MUST", "statement": "Every pinned output is built in the universe it is pinned to; Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision, of its analysis or one its universes drive, that what is reached through the pin uses there and it doesn't use itself" }, { "code": "NOT_BUILT_IN_UNIVERSE", "layer": "validator", "level": "MUST", "statement": "Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built" }, { "code": "UNDRIVEN_DECLARATION", "layer": "validator", "level": "MUST", "statement": "In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain" }, { "code": "RESULT_IN_TWO_PLACES", "layer": "validator", "level": "SHOULD", "statement": "No planned result has two names" }, { "code": "MISSING_RECORD", "layer": "check", "level": "MUST", "statement": "Every planned result has a record at each of its places", "status": "`missing`" }, { "code": "INVALID_RECORD", "layer": "check", "level": "MUST", "statement": "The record at each place parses; its minor version has a record schema or exceeds the checker's; It meets that record schema or, if newer, the checker's open variant", "status": "`missing`" }, { "code": "MISPLACED_RECORD", "layer": "check", "level": "MUST", "statement": "Its `address` is the one its place is worked out from", "status": "`missing`" }, { "code": "MISSING_RECORD_INPUTS", "layer": "check", "level": "MUST", "statement": "Its `inputs` hold one item per entry its output lists at its commit, by `entry`, no more", "status": "`missing`" }, { "code": "STALE_RESULT", "layer": "check", "level": "MUST", "statement": "Nothing the result is made from has changed since its record's commit", "status": "`stale`" }, { "code": "ABSENT_RESULT", "layer": "check", "level": "SHOULD", "statement": "Its recorded bytes are at its default place, bar an unread result from a commit", "status": "`absent`" }, { "code": "STALE_EVIDENCE", "layer": "check", "level": "MUST", "statement": "Evidence citing a result cites an unchanged one", "status": "the result's record status" }, { "code": "UNRECORDED_RESULT", "layer": "runner", "level": "MUST", "statement": "A runner writes each result it makes: a record at each place, bytes at each default place" }, { "code": "FALSE_RECORD", "layer": "runner", "level": "MUST", "statement": "Every field of a record a runner writes is true of its run" }, { "code": "UNRECREATABLE_ENVIRONMENT", "layer": "runner", "level": "MUST", "statement": "A runner records each recipe's environment as an IRI it can recreate at its version" }, { "code": "UNCOMMITTED_CHANGES", "layer": "runner", "level": "MUST", "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; There, untracked files and submodules count as changes; ignored files don't" }, { "code": "WRONG_WORKING_DIRECTORY", "layer": "runner", "level": "MUST", "statement": "Each recipe runs in its own analysis's folder, even when driven" }, { "code": "NOT_AT_COMMIT", "layer": "runner", "level": "MUST", "statement": "A runner drives an analysis from a commit on exactly its files at that commit" }, { "code": "REBUILT_FROM_COMMIT", "layer": "runner", "level": "MUST", "statement": "A runner builds no result from a commit, and reads each through its record at its analysis's commit" }, { "code": "STALE_INPUT", "layer": "runner", "level": "MUST", "statement": "A runner builds nothing from a result from a commit that is missing, stale or lacks its recorded bytes" }, { "code": "UNDECLARED_READ", "layer": "runner", "level": "SHOULD", "statement": "A recipe reads input files and other results only through its output's `inputs`" }, { "code": "CODE_OUTSIDE_ANALYSIS", "layer": "runner", "level": "SHOULD", "statement": "Beyond its environment, a recipe runs only code its inputs give, or tracked in its analysis's folder outside nested analyses" }] };
+var analysisSchema = { "$comment": "analysis schema version 0.1.0rc3", "$defs": { "AnalysisDeclaration__identifier_optional": { "additionalProperties": false, "allOf": [{ "if": { "properties": { "path": { "type": "string" }, "url": { "type": "string" } }, "type": "object" }, "then": { "oneOf": [{ "properties": { "path": {} }, "required": ["path"] }, { "properties": { "url": {} }, "required": ["url"] }] } }, { "if": { "properties": { "commit": { "type": "string" }, "url": { "type": "string" } }, "required": ["url"], "type": "object" }, "then": { "properties": { "commit": {} }, "required": ["commit"] } }], "description": "A sub-analysis or an analysis that this `astra.yaml` uses, found by exactly one of `path` and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.", "properties": { "commit": { "description": "The full id of the commit the declared analysis is read at. A declaration with a `url` has one; with a `path`, the path names the top of the repository, and it declares the analysis there as it was at that commit. The declared analysis is read only.", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "type": "string" }, "path": { "description": "The directory of the declared `astra.yaml`, relative to the folder of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.", "pattern": "^[^/]", "type": "string" }, "url": { "description": "Where git fetches another repository from, as a remote with no ASCII space or control character, in one of two forms: `scheme://` and at least one character, where the scheme is an ASCII letter followed by any ASCII letters, digits, `+`, `.` and `-`, such as `https://example.org/remote.git` or `file:///srv/remote.git`; or scp-like, `[user@]host:path`, where `host`, `path` and any `user` are non-empty, `user` and `host` hold no `/`, `@` or `:`, and the value doesn't start with a scheme and `://`, such as `git@example.org:remote.git`. The declared analysis is the one at the top level of that repository, at `commit`.", "pattern": "^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\\x00-\\x20\\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\\x00-\\x20\\x7f/@:]+@)?[^\\x00-\\x20\\x7f/@:]+:[^\\x00-\\x20\\x7f]+)$", "type": "string" } }, "title": "AnalysisDeclaration", "type": "object" }, "Decision__identifier_optional": { "additionalProperties": false, "description": "A choice the analysis makes between options, such as which method to use.", "properties": { "label": { "description": "Human-readable name for the decision", "type": "string" }, "options": { "additionalProperties": { "$ref": "#/$defs/Option__identifier_optional" }, "description": "The options the decision chooses between, keyed by id. There is at least one.", "minProperties": 1, "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "rationale": { "description": "Why this decision exists", "type": "string" }, "tags": { "description": "Tags for grouping and categorizing", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["options"], "title": "Decision", "type": "object" }, "Evidence": { "additionalProperties": false, "allOf": [{ "if": { "properties": { "artifact": { "type": "string" }, "doi": { "type": "string" } }, "type": "object" }, "then": { "oneOf": [{ "properties": { "doi": {} }, "required": ["doi"] }, { "properties": { "artifact": {} }, "required": ["artifact"] }] } }, { "if": { "not": { "properties": { "doi": {} }, "required": ["doi"] }, "properties": { "doi": { "type": "string" }, "version": { "type": "integer" } }, "type": "object" }, "then": { "not": { "properties": { "version": {} }, "required": ["version"] } } }], "description": "What a claim rests on: a published work, cited by its `doi`, or an output, cited as an `artifact`. It has exactly one of the two, and a `version` only with a `doi`.", "properties": { "artifact": { "description": "The address of the cited output, written as in an output's `inputs`. It may be pinned to a universe, the one the claim is about, such as `output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "doi": { "description": "The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`.", "pattern": "^10\\.[0-9]+(\\.[0-9]+)*/(?!$)", "type": "string" }, "location": { "$ref": "#/$defs/FragmentSelector", "description": "The place in the cited work or output the claim rests on, such as `page=6`." }, "quote": { "$ref": "#/$defs/TextQuoteSelector", "description": "The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place." }, "version": { "description": "The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.", "minimum": 1, "type": "integer" } }, "title": "Evidence", "type": "object" }, "FragmentSelector": { "additionalProperties": false, "description": "A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 \xA73), such as `page=6`, with pages counted from 1.", "properties": { "conforms_to": { "description": "The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118).", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$", "type": "string" }, "value": { "description": 'The fragment identifier, without the leading `#`, such as `page=6`. It is non-empty, holds no ASCII space or control character and none of `"`, `#`, `<`, `>`, `[`, the backslash, `]`, `^`, the backtick, `{`, `|` and `}`, and has `%` only before two hex digits.', "pattern": "^([^\\x00-\\x20\\x7f\\x22#%<>\\[\\\\\\]^`{|}]|%[0-9A-Fa-f]{2})+$", "type": "string" } }, "required": ["value"], "title": "FragmentSelector", "type": "object" }, "Input__identifier_optional": { "additionalProperties": false, "description": "A file the analysis reads, tracked in git with it and named by its path.", "properties": { "description": { "description": "Free-prose description of this input.", "type": "string" }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "path": { "description": "The path of the input's file, relative to the folder of the `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.", "pattern": "^[^/]", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the input.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["path"], "title": "Input", "type": "object" }, "Insight__identifier_optional": { "additionalProperties": false, "description": "A unit of scientific knowledge backed by evidence. Used for both prior_insights (informing decisions) and findings (conclusions from the analysis).", "properties": { "claim": { "description": "What the insight asserts.", "type": "string" }, "description": { "description": "The reasoning behind the claim, in free prose.", "type": "string" }, "evidence": { "description": "What the claim rests on, as a list. There is at least one.", "items": { "$ref": "#/$defs/Evidence" }, "minItems": 1, "type": "array" }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "scope": { "description": "Applicability conditions", "type": "string" }, "tags": { "description": "Categorization tags", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["claim", "evidence"], "title": "Insight", "type": "object" }, "Option__identifier_optional": { "additionalProperties": false, "description": "One of the options a decision chooses between.", "properties": { "description": { "description": "Free-prose description of this option.", "type": "string" }, "excluded": { "description": "Why the option is ruled out. An option with a reason is excluded: no universe selects it.", "type": "string" }, "insights": { "description": "The ids of the prior insights that support the option.", "items": { "pattern": "^[a-z][a-z0-9_]*$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "label": { "description": "Human-readable name for the option", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the option.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "title": "Option", "type": "object" }, "OutputType": { "description": "The kind of artefact an output is. A `metric` is one quantity, with its uncertainty, unit or label if it has them: as JSON, a bare number or string, or an object with a `value` and optional `uncertainty`, `unit` and `label`. Several quantities, such as the whole record of a fit, are `data` or a `table`.", "enum": ["metric", "figure", "table", "data", "report"], "title": "OutputType", "type": "string" }, "Output__identifier_optional": { "additionalProperties": false, "description": "An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how.", "properties": { "decisions": { "description": "The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the result's universe, can give a different result.", "items": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "description": { "description": "Free-prose description of this output.", "type": "string" }, "format": { "description": "How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`.", "pattern": "^[a-z0-9][a-z0-9_.+-]*$", "type": "string" }, "inputs": { "description": "What the output is made from, in order: the addresses of inputs, outputs and switches, a switch read as the case it takes. An address can be pinned to a universe with `#`.", "items": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "recipe": { "$ref": "#/$defs/Recipe", "description": "How the output is made." }, "tags": { "description": "Keywords for grouping and finding the output.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "type": { "$ref": "#/$defs/OutputType", "description": "The kind of artefact the output is." } }, "required": ["type", "format", "recipe"], "title": "Output", "type": "object" }, "Recipe": { "additionalProperties": false, "description": "How an output is made: a `command` and the compute `resources` it asks for. What the output is made from and the decisions it is made with are the output's `inputs` and `decisions`; the command reaches the inputs and decisions through its placeholders.", "properties": { "command": { "description": "The POSIX shell command that makes the output, such as `python src/output1.py`. It is a template. Read from the left, `{{` stands for a literal `{` and `}}` for a literal `}`, and any other `{` opens a placeholder, which ends at the next `}`. A runner substitutes each placeholder, and each `{{` and `}}`, before running the command:\n\n  {inputs.<entry>}     the path of what an entry of the output's\n                       `inputs` names (for a switch, what the case\n                       it takes names), with <entry> written\n                       exactly as the entry is, dots and `#`\n                       included, as in\n                       {inputs.subanalysis.output1#u1}\n  {decisions.<entry>}  the id of the option selected for the\n                       decision an entry of the output's\n                       `decisions` names, with <entry> written\n                       exactly as the entry is, as in\n                       {decisions.subanalysis.decision1}\n  {inputs}             the paths of all the output's inputs, in\n                       the order of `inputs`, separated by spaces\n  {output}             the path the result is written to\n\nEvery brace belongs to a `{{`, a `}}` or a placeholder, every placeholder takes one of these forms, and the <entry> of an {inputs.<entry>} or {decisions.<entry>} is an entry of the output's `inputs` or `decisions`, exactly as written.", "type": "string" }, "resources": { "$ref": "#/$defs/Resources", "description": "Compute resource requirements (cpus, memory, time_limit, \u2026)" } }, "required": ["command"], "title": "Recipe", "type": "object" }, "Resources": { "additionalProperties": false, "description": "Compute resource requirements for a recipe. Values follow cloud-native conventions (string-with-units for sized quantities) so cluster executors can consume them directly.", "properties": { "cpus": { "description": "CPU cores requested. Fractional values are allowed (e.g., 0.5) for runners that support CPU shares.", "minimum": 0, "type": "number" }, "disk": { "description": "Disk requirement as a string with units (e.g., '10Gi', '500Mi').", "type": "string" }, "gpus": { "description": "Number of GPUs", "minimum": 1, "type": "integer" }, "memory": { "description": "Memory requirement as a string with units (e.g., '16Gi', '512Mi', '8GB').", "type": "string" }, "time_limit": { "description": "Maximum wall time as a duration string (e.g., '2h', '30m', '1h30m').", "type": "string" } }, "title": "Resources", "type": "object" }, "Switch__identifier_optional": { "additionalProperties": false, "description": "An entry of `switches`: an alias that, in each universe, is read as the case its decision selects there. It makes nothing.", "properties": { "cases": { "additionalProperties": { "description": "The address, pinned or not, of the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch takes none, and nothing that reads it without a pin has a result there.", "minProperties": 1, "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "decision": { "description": "The address of the decision whose selected option picks the case the switch takes, such as `decision1` or `stage.decision2`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$", "type": "string" }, "description": { "description": "Free-prose description of this switch.", "type": "string" }, "label": { "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the switch.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "required": ["decision", "cases"], "title": "Switch", "type": "object" }, "TextQuoteSelector": { "additionalProperties": false, "description": "W3C TextQuoteSelector for locating text in a document. The authoritative anchor for verification.", "properties": { "exact": { "description": "The passage, exactly as the cited work or output writes it.", "type": "string" }, "prefix": { "description": "~20-100 chars before for disambiguation", "type": "string" }, "suffix": { "description": "~20-100 chars after for disambiguation", "type": "string" } }, "required": ["exact"], "title": "TextQuoteSelector", "type": "object" }, "Universe__identifier_optional": { "additionalProperties": false, "description": "An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and its sub-analyses. With `derived_from`, it takes another universe's selections and changes the decisions it sets.", "properties": { "decisions": { "additionalProperties": { "description": "The id of the option selected for the decision.", "pattern": "^[a-z][a-z0-9_]*$", "type": "string" }, "description": "The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of a sub-analysis, its address, such as `stage.decision2`.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" }, "type": "object" }, "derived_from": { "description": "The id of another universe of the analysis whose selections this universe takes, so that it gives only the decisions it changes.", "pattern": "^[a-z][a-z0-9_]*$", "type": "string" }, "description": { "description": "What the universe is, in free prose.", "type": "string" }, "label": { "description": "A short display name for the universe.", "type": "string" }, "tags": { "description": "Keywords for grouping and finding the universe.", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true } }, "title": "Universe", "type": "object" } }, "$id": "https://w3id.org/astra/0.1.0rc3/analysis.schema.json", "$schema": "https://json-schema.org/draft/2019-09/schema", "additionalProperties": false, "description": "The content of an `astra.yaml` file: of the analysis, at the top of a repository, or of a sub-analysis, a part of it. It gives the files it reads, the artefacts it makes and the decisions it makes along the way.", "properties": { "analyses": { "additionalProperties": { "$ref": "#/$defs/AnalysisDeclaration__identifier_optional" }, "description": "The sub-analyses and analyses this `astra.yaml` uses, keyed by the id it addresses them by.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "decisions": { "additionalProperties": { "$ref": "#/$defs/Decision__identifier_optional" }, "description": "The choices the analysis makes, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "description": { "description": "Free-prose description of this analysis \u2014 the same optional field every other content object carries (Input, Output, Option, Universe). A short human orientation lives here; richer write-ups (figures, citations, multi-page reports) are authored externally and reference analysis elements by address rather than restating them.", "type": "string" }, "findings": { "additionalProperties": { "$ref": "#/$defs/Insight__identifier_optional" }, "description": "What the analysis concludes, as insights keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "inputs": { "additionalProperties": { "$ref": "#/$defs/Input__identifier_optional" }, "description": "The files the analysis reads, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "label": { "description": "Human-readable name for the analysis", "type": "string" }, "outputs": { "additionalProperties": { "$ref": "#/$defs/Output__identifier_optional" }, "description": "The artefacts the analysis makes, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "prior_insights": { "additionalProperties": { "$ref": "#/$defs/Insight__identifier_optional" }, "description": "What earlier work establishes and the analysis builds on, as insights keyed by id. Options cite them in their `insights`.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "spec_version": { "description": "The version of the ASTRA specification the document is written against, such as `0.1.0`.", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "type": "string" }, "switches": { "additionalProperties": { "$ref": "#/$defs/Switch__identifier_optional" }, "description": "The switches of the analysis, keyed by id.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" }, "tags": { "description": "Tags for categorization", "items": { "type": "string" }, "minItems": 1, "type": "array", "uniqueItems": true }, "universes": { "additionalProperties": { "$ref": "#/$defs/Universe__identifier_optional" }, "description": "The universes of the analysis, keyed by id. A sub-analysis has none.", "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" }, "type": "object" } }, "required": ["spec_version"], "title": "analysis", "type": "object" };
+var provenanceSchema = { "$comment": "provenance schema version 0.1.0rc3", "$defs": { "Environment": { "additionalProperties": false, "description": "The environment a recipe ran in, named by an IRI.", "properties": { "iri": { "description": "An IRI naming exactly that environment, enough for its runner, at the version the record gives, to recreate it, such as a `urn:` IRI (`urn:example:env:sha256:\u2026`) or one in a scheme of the runner's own.", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$", "type": "string" } }, "required": ["iri"], "title": "Environment", "type": "object" }, "Generation": { "additionalProperties": false, "description": "A run of an output's recipe: the commit it ran from, what it read, the environment it ran in and the runner that ran it.", "properties": { "commit": { "description": "The full id of the git commit the recipe ran from: a commit of the repository the record is committed in. It pins every file of the code and every `astra.yaml` in that repository, and an analysis from a commit through its declaration's `commit`.", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "type": "string" }, "environment": { "$ref": "#/$defs/Environment", "description": "The environment the recipe ran in." }, "finished": { "description": "When the recipe finished, in UTC to the millisecond, such as `2026-10-26T14:00:02.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" }, "inputs": { "description": "What the recipe read: one item for each entry the output's `inputs` lists in the `astra.yaml` files at the record's `commit`, and no other item, matched by `entry`; the order of the items carries no meaning. A later change to the list makes the result `stale`, not `missing`.", "items": { "$ref": "#/$defs/RecordedInput" }, "type": "array" }, "runner": { "$ref": "#/$defs/Runner", "description": "The runner that ran the recipe." }, "started": { "description": "When the recipe started, in UTC to the millisecond, such as `2026-10-26T14:00:00.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" } }, "required": ["commit", "environment", "runner"], "title": "Generation", "type": "object" }, "RecordedInput": { "additionalProperties": false, "description": "One of the output's inputs, as the recipe read it: the entry, and the content hash and size of what the recipe read through it.", "properties": { "content_hash": { "description": "The SHA-256 digest of the content the recipe read through the entry, another output's result or the file an input names, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "entry": { "description": "The entry exactly as the output's `inputs` lists it in the `astra.yaml` files at the record's `commit`, such as `input1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "size": { "description": "The size in bytes of the content the recipe read through the entry, never of something standing in for it.", "minimum": 0, "type": "integer" } }, "required": ["entry", "content_hash", "size"], "title": "RecordedInput", "type": "object" }, "Runner": { "additionalProperties": false, "description": "The software that ran the recipe and wrote the record.", "properties": { "id": { "description": "The runner's name, such as `example-runner`.", "type": "string" }, "version": { "description": "The runner's version, such as `1.2.0`.", "type": "string" } }, "required": ["id", "version"], "title": "Runner", "type": "object" } }, "$id": "https://w3id.org/astra/0.1.0rc3/provenance.schema.json", "$schema": "https://json-schema.org/draft/2019-09/schema", "additionalProperties": false, "description": "The provenance of one result, which the runner that made it writes as JSON: what the result is and the run of the recipe that made it. Read as RDF, its top-level node stands for the result.", "properties": { "address": { "description": "The result's address: the output's id then, for an output with results per universe, `#` and the universe's id, such as `output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "content_hash": { "description": "The SHA-256 digest of the result's file, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "generated_by": { "$ref": "#/$defs/Generation", "description": "The run of the recipe that made the result." }, "size": { "description": "The size of the result's file in bytes, never of something standing in for it.", "minimum": 0, "type": "integer" }, "spec_version": { "description": "The version of the ASTRA specification the record follows, such as `0.1.0`.", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "type": "string" } }, "required": ["spec_version", "address", "content_hash", "size", "generated_by"], "title": "provenance", "type": "object" };
+var openProvenanceSchema = { "$comment": "provenance schema version 0.1.0rc3", "$defs": { "Environment": { "additionalProperties": true, "description": "The environment a recipe ran in, named by an IRI.", "properties": { "iri": { "description": "An IRI naming exactly that environment, enough for its runner, at the version the record gives, to recreate it, such as a `urn:` IRI (`urn:example:env:sha256:\u2026`) or one in a scheme of the runner's own.", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$", "type": "string" } }, "required": ["iri"], "title": "Environment", "type": "object" }, "Generation": { "additionalProperties": true, "description": "A run of an output's recipe: the commit it ran from, what it read, the environment it ran in and the runner that ran it.", "properties": { "commit": { "description": "The full id of the git commit the recipe ran from: a commit of the repository the record is committed in. It pins every file of the code and every `astra.yaml` in that repository, and an analysis from a commit through its declaration's `commit`.", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "type": "string" }, "environment": { "$ref": "#/$defs/Environment", "description": "The environment the recipe ran in." }, "finished": { "description": "When the recipe finished, in UTC to the millisecond, such as `2026-10-26T14:00:02.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" }, "inputs": { "description": "What the recipe read: one item for each entry the output's `inputs` lists in the `astra.yaml` files at the record's `commit`, and no other item, matched by `entry`; the order of the items carries no meaning. A later change to the list makes the result `stale`, not `missing`.", "items": { "$ref": "#/$defs/RecordedInput" }, "type": "array" }, "runner": { "$ref": "#/$defs/Runner", "description": "The runner that ran the recipe." }, "started": { "description": "When the recipe started, in UTC to the millisecond, such as `2026-10-26T14:00:00.000Z`.", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$", "type": "string" } }, "required": ["commit", "environment", "runner"], "title": "Generation", "type": "object" }, "RecordedInput": { "additionalProperties": true, "description": "One of the output's inputs, as the recipe read it: the entry, and the content hash and size of what the recipe read through it.", "properties": { "content_hash": { "description": "The SHA-256 digest of the content the recipe read through the entry, another output's result or the file an input names, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "entry": { "description": "The entry exactly as the output's `inputs` lists it in the `astra.yaml` files at the record's `commit`, such as `input1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "size": { "description": "The size in bytes of the content the recipe read through the entry, never of something standing in for it.", "minimum": 0, "type": "integer" } }, "required": ["entry", "content_hash", "size"], "title": "RecordedInput", "type": "object" }, "Runner": { "additionalProperties": true, "description": "The software that ran the recipe and wrote the record.", "properties": { "id": { "description": "The runner's name, such as `example-runner`.", "type": "string" }, "version": { "description": "The runner's version, such as `1.2.0`.", "type": "string" } }, "required": ["id", "version"], "title": "Runner", "type": "object" } }, "$id": "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json", "$schema": "https://json-schema.org/draft/2019-09/schema", "additionalProperties": true, "description": "The provenance of one result, which the runner that made it writes as JSON: what the result is and the run of the recipe that made it. Read as RDF, its top-level node stands for the result.", "properties": { "address": { "description": "The result's address: the output's id then, for an output with results per universe, `#` and the universe's id, such as `output1#u1`.", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$", "type": "string" }, "content_hash": { "description": "The SHA-256 digest of the result's file, never of something standing in for it.", "pattern": "^sha256:[0-9a-f]{64}$", "type": "string" }, "generated_by": { "$ref": "#/$defs/Generation", "description": "The run of the recipe that made the result." }, "size": { "description": "The size of the result's file in bytes, never of something standing in for it.", "minimum": 0, "type": "integer" }, "spec_version": { "description": "The version of the ASTRA specification the record follows, such as `0.1.0`.", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "type": "string" } }, "required": ["spec_version", "address", "content_hash", "size", "generated_by"], "title": "provenance", "type": "object" };
+var ruleCatalogue = { "$comment": "ASTRA rule catalogue, schema version 0.1.0rc3", "errors": { "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/if": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/then/oneOf": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/then/oneOf/0/required": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/0/then/oneOf/1/required": "INVALID_DECLARATION_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/1/if": "URL_WITHOUT_COMMIT", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/allOf/1/then/required": "URL_WITHOUT_COMMIT", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/commit/pattern": "INVALID_COMMIT", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/commit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/path/pattern": "INVALID_PATH", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/path/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/url/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/properties/url/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/AnalysisDeclaration__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/minProperties": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/options/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/rationale/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Decision__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/allOf/0/if": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf/0/required": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf/1/required": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/allOf/1/if": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/allOf/1/then/not": "INVALID_EVIDENCE_SOURCE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/properties/artifact/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/properties/artifact/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/properties/doi/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/properties/doi/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/properties/version/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/properties/version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Evidence/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/properties/conforms_to/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/properties/conforms_to/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/properties/value/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/properties/value/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/FragmentSelector/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/path/pattern": "INVALID_PATH", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/path/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Input__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/claim/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/evidence/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/evidence/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/scope/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Insight__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/excluded/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/items/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Option__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/OutputType/enum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/OutputType/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/format/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/format/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Output__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Recipe/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Recipe/properties/command/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Recipe/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Recipe/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/cpus/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/cpus/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/disk/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/gpus/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/gpus/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/memory/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/properties/time_limit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Resources/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/additionalProperties/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/minProperties": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/decision/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/decision/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Switch__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/TextQuoteSelector/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/TextQuoteSelector/properties/exact/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/TextQuoteSelector/properties/prefix/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/TextQuoteSelector/properties/suffix/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/TextQuoteSelector/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/TextQuoteSelector/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/additionalProperties/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/additionalProperties/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/decisions/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/derived_from/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/derived_from/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/$defs/Universe__identifier_optional/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/analyses/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/analyses/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/analyses/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/decisions/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/decisions/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/decisions/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/description/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/findings/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/findings/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/findings/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/inputs/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/inputs/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/label/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/outputs/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/outputs/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/outputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/prior_insights/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/prior_insights/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/prior_insights/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/spec_version/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/spec_version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/switches/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/switches/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/switches/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/tags/items/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/tags/minItems": "EMPTY_COLLECTION", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/tags/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/tags/uniqueItems": "DUPLICATE_ENTRY", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/universes/propertyNames": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/universes/propertyNames/pattern": "INVALID_ID", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/properties/universes/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/analysis.schema.json#/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Environment/properties/iri/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Environment/properties/iri/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Environment/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Environment/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/commit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/finished/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/finished/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/started/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/properties/started/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Generation/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/RecordedInput/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Runner/properties/id/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Runner/properties/version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Runner/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/$defs/Runner/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/address/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/address/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/spec_version/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/properties/spec_version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.open.schema.json#/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Environment/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Environment/properties/iri/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Environment/properties/iri/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Environment/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Environment/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/commit/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/finished/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/finished/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/inputs/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/started/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/properties/started/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Generation/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/properties/entry/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/RecordedInput/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Runner/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Runner/properties/id/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Runner/properties/version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Runner/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/$defs/Runner/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/additionalProperties": "UNKNOWN_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/address/pattern": "INVALID_ADDRESS", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/address/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/content_hash/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/content_hash/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/size/minimum": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/size/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/spec_version/pattern": "INVALID_VALUE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/properties/spec_version/type": "WRONG_TYPE", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/required": "MISSING_FIELD", "https://w3id.org/astra/0.1.0rc3/provenance.schema.json#/type": "WRONG_TYPE" }, "rules": [{ "code": "INVALID_SYNTAX", "layer": "parse", "level": "MUST", "statement": "An `astra.yaml` is YAML 1.2 with at most one document; A record is UTF-8 JSON text, no object repeating a name" }, { "code": "MISSING_FIELD", "layer": "schema", "level": "MUST", "statement": "`astra.yaml` has `spec_version`; an output, `type`, `format` and `recipe.command`; a switch, `decision` and `cases`; An input has `path`; a decision, `options`; an insight, `claim`, `evidence`; `quote`, `exact`; `location`, `value`; A record has every field but `started`, `finished` and `inputs`" }, { "code": "UNKNOWN_FIELD", "layer": "schema", "level": "MUST", "statement": "Every field is one the schema defines" }, { "code": "WRONG_TYPE", "layer": "schema", "level": "MUST", "statement": "Every value has its field's JSON type, never null (leave an optional field out)" }, { "code": "EMPTY_COLLECTION", "layer": "schema", "level": "MUST", "statement": "`options`, `cases`, `evidence` and every list of strings in `astra.yaml` are non-empty" }, { "code": "DUPLICATE_ENTRY", "layer": "schema", "level": "MUST", "statement": "No list of strings holds one entry twice" }, { "code": "INVALID_VALUE", "layer": "schema", "level": "MUST", "statement": "`type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$`; Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form; `size` \u2265 0, evidence `version` \u2265 1, `resources.cpus` \u2265 0, `resources.gpus` \u2265 1" }, { "code": "INVALID_ID", "layer": "schema", "level": "MUST", "statement": "Map keys and id-typed values are ids; a universe's `decisions` keys are addresses" }, { "code": "INVALID_ADDRESS", "layer": "schema", "level": "MUST", "statement": "Every address, pinned or not, bar universe keys, matches its grammar" }, { "code": "INVALID_PATH", "layer": "schema", "level": "MUST", "statement": "Every input's and declaration's `path` is non-empty and doesn't start with `/`" }, { "code": "INVALID_EVIDENCE_SOURCE", "layer": "schema", "level": "MUST", "statement": "Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi`" }, { "code": "INVALID_DECLARATION_SOURCE", "layer": "schema", "level": "MUST", "statement": "A declaration has exactly one of `path` and `url`" }, { "code": "URL_WITHOUT_COMMIT", "layer": "schema", "level": "MUST", "statement": "A declaration with a `url` has a `commit`" }, { "code": "INVALID_COMMIT", "layer": "schema", "level": "MUST", "statement": "Every `commit` is a full commit id: 40 or 64 lowercase hex digits" }, { "code": "NOT_IN_REPOSITORY", "layer": "validator", "level": "MUST", "statement": "The analysis is in a git repository's working tree" }, { "code": "MISSING_TOP_ANALYSIS", "layer": "validator", "level": "MUST", "statement": "The top of the analysis's repository holds an `astra.yaml` file (no symlink or folder)" }, { "code": "MISSING_INPUT_FILE", "layer": "validator", "level": "MUST", "statement": "An input's `path` names a file (no symlink or folder) or a stand-in" }, { "code": "INPUT_NOT_TRACKED", "layer": "validator", "level": "MUST", "statement": "An input's file or stand-in is tracked in its analysis's repository" }, { "code": "MISPLACED_INPUT", "layer": "validator", "level": "MUST", "statement": "An input's file is in the folder of its `astra.yaml`, outside its `results/` and `.astra/` and any sub-analysis's folder" }, { "code": "RESERVED_PATH", "layer": "validator", "level": "MUST", "statement": "No declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree" }, { "code": "MISSING_DECLARED_ANALYSIS", "layer": "validator", "level": "MUST", "statement": "A declared folder holds an `astra.yaml`, reached through no symlink; with a `commit`, it is the top of its repository" }, { "code": "DECLARATION_OUTSIDE_REPOSITORY", "layer": "validator", "level": "MUST", "statement": "A declaration `path` doesn't go above the top of its analysis's repository, nor into another repository" }, { "code": "COMMIT_NOT_FOUND", "layer": "validator", "level": "MUST", "statement": "In a file not read from a remote, a `path` and `commit` name a commit of the file's repository" }, { "code": "UNRESOLVED_ADDRESS", "layer": "validator", "level": "MUST", "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses; Through a declaration with a `commit`, an address without a pin names only an input or an output with one result" }, { "code": "AMBIGUOUS_ID", "layer": "validator", "level": "MUST", "statement": "No two inputs, outputs and switches of one `astra.yaml` share an id" }, { "code": "UNKNOWN_OPTION", "layer": "validator", "level": "MUST", "statement": "Each option a selection or key of `cases` names is one of its decision's" }, { "code": "INVALID_INSIGHT_REF", "layer": "validator", "level": "MUST", "statement": "An option's `insights` name prior insights of its `astra.yaml`" }, { "code": "OUTPUT_CYCLE", "layer": "validator", "level": "MUST", "statement": "No output or switch reads itself through `inputs` and `cases`, directly or not, pinned or not" }, { "code": "UNDECLARED_TEMPLATE_REF", "layer": "validator", "level": "MUST", "statement": "Every brace of a `command`, read from the left, is in `{{`, `}}` or a placeholder; Placeholders are `{inputs}`, `{output}`, and `{inputs.<entry>}` or `{decisions.<entry>}` for entries as listed" }, { "code": "UNIVERSES_IN_SUB_ANALYSIS", "layer": "validator", "level": "MUST", "statement": "A sub-analysis has no `universes`" }, { "code": "UNKNOWN_DERIVED_FROM", "layer": "validator", "level": "MUST", "statement": "`derived_from` names a universe of its analysis" }, { "code": "DERIVED_FROM_CYCLE", "layer": "validator", "level": "MUST", "statement": "No chain of `derived_from` loops back to its universe" }, { "code": "MISSING_DECISION", "layer": "validator", "level": "MUST", "statement": "A universe sets every decision of the analysis and its sub-analyses" }, { "code": "EXCLUDED_OPTION_SELECTED", "layer": "validator", "level": "MUST", "statement": "No universe selects an excluded option" }, { "code": "DUPLICATE_ELEMENT", "layer": "validator", "level": "MUST", "statement": "No two keys of a universe's own `decisions` name one decision" }, { "code": "UNKNOWN_PIN_UNIVERSE", "layer": "validator", "level": "MUST", "statement": "Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at" }, { "code": "PIN_NOT_IDENTIFIED", "layer": "validator", "level": "MUST", "statement": "Every pinned address names, in its pin's universe, an input, an output with a result there, or a switch that takes there a case naming an input, such an output, a pinned address or another such switch" }, { "code": "MISSING_RECORD", "layer": "check", "level": "MUST", "statement": "Each result checked has a record at its place", "status": "`missing`" }, { "code": "INVALID_RECORD", "layer": "check", "level": "MUST", "statement": "The record at its place parses; its minor version has a record schema or exceeds the checker's; It meets that record schema or, if newer, the checker's open variant", "status": "`missing`" }, { "code": "MISPLACED_RECORD", "layer": "check", "level": "MUST", "statement": "Its `address` is the one its place is worked out from", "status": "`missing`" }, { "code": "MISSING_RECORD_INPUTS", "layer": "check", "level": "MUST", "statement": "Its `inputs` hold one item per entry its output lists at its commit, by `entry`, no more", "status": "`missing`" }, { "code": "STALE_RESULT", "layer": "check", "level": "MUST", "statement": "Nothing the result is made from has changed since its record's commit", "status": "`stale`" }, { "code": "ABSENT_RESULT", "layer": "check", "level": "SHOULD", "statement": "Its recorded bytes, or a stand-in for them, are at its default place, bar an unread result from a commit", "status": "`absent`" }, { "code": "STALE_EVIDENCE", "layer": "check", "level": "MUST", "statement": "Evidence citing a result cites an unchanged one", "status": "the result's record status" }, { "code": "UNRECORDED_RESULT", "layer": "runner", "level": "MUST", "statement": "A runner writes each result it makes: a record at its place, bytes or a stand-in for them at its default place" }, { "code": "FALSE_RECORD", "layer": "runner", "level": "MUST", "statement": "Every field of a record a runner writes is true of its run" }, { "code": "UNRECREATABLE_ENVIRONMENT", "layer": "runner", "level": "MUST", "statement": "A runner records each recipe's environment as an IRI it can recreate at its version" }, { "code": "UNCOMMITTED_CHANGES", "layer": "runner", "level": "MUST", "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; There, untracked files count as changes; ignored files don't" }, { "code": "WRONG_WORKING_DIRECTORY", "layer": "runner", "level": "MUST", "statement": "Each recipe runs in the folder of its `astra.yaml`" }, { "code": "REBUILT_FROM_COMMIT", "layer": "runner", "level": "MUST", "statement": "A runner builds no result from a commit, and reads each through its record at its analysis's commit" }, { "code": "STALE_INPUT", "layer": "runner", "level": "MUST", "statement": "A runner builds nothing from a result from a commit that is missing, stale or lacks its recorded bytes" }, { "code": "UNDECLARED_READ", "layer": "runner", "level": "SHOULD", "statement": "A recipe reads input files and other results only through its output's `inputs`" }, { "code": "CODE_OUTSIDE_ANALYSIS", "layer": "runner", "level": "SHOULD", "statement": "Beyond its environment, a recipe runs only code its inputs give, or tracked in the folder of its `astra.yaml` outside sub-analyses' folders" }] };
 
 // node_modules/@astra-spec/sdk/dist/engine/documents.js
 var jsonPointer = (path2) => path2.map((x) => "/" + String(x).replace(/~/g, "~0").replace(/\//g, "~1")).join("");
@@ -30438,6 +30428,72 @@ function jsonSyntaxError(text6, error) {
   const column = Array.from(before.slice(before.lastIndexOf("\n") + 1)).length + 1;
   return new ParseError(`this is not JSON: ${error.message}`, line, column);
 }
+var LINE_END = "\0\r\n\x85\u2028\u2029";
+function scanDirective(text6, offset, fail) {
+  let i = offset + 1;
+  const peek = () => text6[i] ?? "\0";
+  const expected = (what) => fail(`expected ${what}, but found ${JSON.stringify(peek())}`, i);
+  const skip = (pattern) => {
+    const from2 = i;
+    while (pattern.test(peek()))
+      i++;
+    return text6.slice(from2, i);
+  };
+  const separated = () => (" " + LINE_END).includes(peek());
+  const name2 = skip(/[0-9A-Za-z_:.-]/);
+  if (!name2 || !separated())
+    expected("an alphanumeric directive name");
+  let found = {};
+  if (name2 === "YAML") {
+    skip(/ /);
+    const number4 = () => Number(skip(/[0-9]/) || expected("a digit"));
+    const major = number4();
+    if (peek() !== ".")
+      expected("a digit or '.'");
+    i++;
+    const minor = number4();
+    if (!separated())
+      expected("a digit or '.'");
+    found = { version: [major, minor] };
+  } else if (name2 === "TAG") {
+    skip(/ /);
+    const handle5 = i;
+    if (peek() !== "!")
+      expected("'!'");
+    i++;
+    if (peek() !== " ") {
+      skip(/[0-9A-Za-z_-]/);
+      if (peek() !== "!")
+        expected("'!'");
+      i++;
+    }
+    found = { handle: text6.slice(handle5, i) };
+    if (peek() !== " ")
+      expected("' '");
+    skip(/ /);
+    const prefix2 = i;
+    while (/[0-9A-Za-z\-;/?:@&=+$,_.!~*'()[\]#%]/.test(peek()))
+      if (peek() !== "%")
+        i++;
+      else {
+        i++;
+        if (!/^[0-9A-Fa-f]{2}$/.test(text6.slice(i, i + 2)))
+          fail("expected a URI escape of two hexadecimal digits", i);
+        i += 2;
+      }
+    if (i === prefix2)
+      expected("a URI");
+    if (!separated())
+      expected("' '");
+  } else
+    skip(/[^\0\r\n\x85\u2028\u2029]/);
+  skip(/ /);
+  if (peek() === "#")
+    skip(/[^\0\r\n\x85\u2028\u2029]/);
+  if (!LINE_END.includes(peek()))
+    expected("a comment or a line break");
+  return found;
+}
 function parse(bytes, json2 = false) {
   const text6 = decode(bytes), lines = new import_yaml.LineCounter();
   if (json2) {
@@ -30447,7 +30503,7 @@ function parse(bytes, json2 = false) {
       throw jsonSyntaxError(text6, error);
     }
   }
-  const document2 = (0, import_yaml.parseDocument)(text6, {
+  const documents = (0, import_yaml.parseAllDocuments)(text6, {
     version: "1.2",
     schema: "core",
     lineCounter: lines,
@@ -30457,37 +30513,120 @@ function parse(bytes, json2 = false) {
   });
   const point6 = (offset) => {
     const line = Math.max(1, lines.linePos(offset).line);
-    const start = lines.lineStarts[line - 1] ?? 0;
-    return { line, column: Array.from(text6.slice(start, offset)).length + 1 };
+    const start2 = lines.lineStarts[line - 1] ?? 0;
+    return { line, column: Array.from(text6.slice(start2, offset)).length + 1 };
   };
-  const problem = document2.errors[0] ?? document2.warnings[0];
-  if (problem) {
-    const pos = problem.pos?.[0];
-    const at2 = pos === void 0 ? void 0 : point6(pos);
-    throw new ParseError(problem.message, json2 ? void 0 : at2?.line, json2 ? void 0 : at2?.column);
+  const located = (message, offset) => {
+    const at2 = json2 || offset === void 0 ? void 0 : point6(offset);
+    return new ParseError(message, at2?.line, at2?.column);
+  };
+  function rootOffset(node3) {
+    const start2 = node3?.range?.[0];
+    if (start2 === void 0 || !(0, import_yaml.isScalar)(node3) || node3.source !== "" || node3.value !== null)
+      return start2;
+    const trivia = /^(?:\s+|#[^\n\r]*)*/.exec(text6.slice(start2))[0];
+    return start2 + trivia.length;
   }
-  if (!json2 && !(0, import_yaml.isMap)(document2.contents))
-    throw new ParseError("the top level of the document must be a map", 1, 1);
+  const start = (node3, props) => {
+    const own17 = props?.find((t) => t.type === "anchor") ?? props?.find((t) => t.type === "tag");
+    if (own17)
+      return own17.offset;
+    const source2 = node3?.srcToken;
+    if (source2?.type !== "block-map")
+      return void 0;
+    const key2 = (source2.items[0]?.start ?? []).filter((t) => ["anchor", "tag", "explicit-key-ind"].includes(t.type));
+    return key2.length ? Math.min(...key2.map((t) => t.offset)) : void 0;
+  };
+  const constructing = (problem) => problem.code === "DUPLICATE_KEY" || problem.code === "BAD_COLLECTION_TYPE" || problem.code === "TAG_RESOLVE_FAILED" && problem.message.startsWith("Unresolved tag");
+  const problems = (document3) => [...document3.errors, ...document3.warnings].filter((problem) => problem.code !== "BAD_DIRECTIVE");
+  const directives = (tokens) => {
+    let version2;
+    const handles = /* @__PURE__ */ new Set();
+    for (const token of tokens) {
+      const found = scanDirective(text6, token.offset, (problem, at2) => {
+        throw located(`Invalid directive: ${problem}`, at2);
+      });
+      if (found.version) {
+        if (version2)
+          throw located("A document has at most one %YAML directive", token.offset);
+        if (found.version[0] !== 1)
+          throw located(`Unsupported YAML version ${found.version.join(".")}`, token.offset);
+        version2 = found.version;
+      } else if (found.handle !== void 0) {
+        if (handles.has(found.handle))
+          throw located(`The tag handle ${found.handle} is declared twice`, token.offset);
+        handles.add(found.handle);
+      }
+    }
+    if (version2 && version2[1] !== 1 && version2[1] !== 2)
+      throw located(`Unsupported YAML version ${version2.join(".")}`);
+  };
+  const compose = (document3) => {
+    const problem = problems(document3).find((p5) => !constructing(p5));
+    const anchors = /* @__PURE__ */ new Set();
+    let unresolved = void 0;
+    (0, import_yaml.visit)(document3, {
+      Node(_, node3) {
+        if (!(0, import_yaml.isAlias)(node3)) {
+          if (node3.anchor)
+            anchors.add(node3.anchor);
+        } else if (!anchors.has(node3.source)) {
+          unresolved = node3;
+          return import_yaml.visit.BREAK;
+        }
+      }
+    });
+    const alias = unresolved?.range?.[0];
+    if (unresolved && (!problem || alias !== void 0 && alias <= problem.pos[0]))
+      throw located(`Unresolved alias (the anchor must be set before the alias): ${unresolved.source}`, alias);
+    if (problem)
+      throw located(problem.message, problem.pos[0]);
+  };
+  const roots = [];
+  let pending = [];
+  for (const token of new import_yaml.Parser().parse(text6)) {
+    if (token.type === "directive")
+      pending.push(token);
+    else if (token.type === "document") {
+      directives(pending);
+      pending = [];
+      compose(documents[roots.length]);
+      roots.push(token);
+    }
+  }
+  directives(pending);
+  if (pending.length)
+    throw located("Missing directives-end indicator line", text6.length);
+  const document2 = documents[0] ?? (0, import_yaml.parseDocument)(text6);
+  if (!roots.length)
+    compose(document2);
+  const second = documents[1];
+  if (second)
+    throw located("An astra.yaml holds at most one YAML document", start(second.contents, roots[1]?.start) ?? rootOffset(second.contents) ?? second.range[0]);
+  const construction = problems(document2).find(constructing);
+  if (construction)
+    throw located(construction.message, construction.pos[0]);
   const starts = /* @__PURE__ */ new WeakMap();
-  const prefix2 = (node3, tokens) => {
-    const offsets = (tokens ?? []).filter((t) => t.type === "anchor" || t.type === "tag").map((t) => t.offset);
-    if (node3 && typeof node3 === "object" && offsets.length)
-      starts.set(node3, Math.min(...offsets));
+  const place2 = (node3, props) => {
+    const at2 = start(node3, props);
+    if (at2 !== void 0 && node3 && typeof node3 === "object")
+      starts.set(node3, at2);
   };
   function mark4(node3) {
     if ((0, import_yaml.isMap)(node3))
       for (const pair of node3.items) {
-        prefix2(pair.key, pair.srcToken?.start);
-        prefix2(pair.value, pair.srcToken?.sep);
+        place2(pair.key, pair.srcToken?.start);
+        place2(pair.value, pair.srcToken?.sep);
         mark4(pair.key);
         mark4(pair.value);
       }
     else if ((0, import_yaml.isSeq)(node3))
       for (const [i, item] of node3.items.entries()) {
-        prefix2(item, node3.srcToken?.items?.[i]?.start);
+        place2(item, node3.srcToken?.items?.[i]?.start);
         mark4(item);
       }
   }
+  place2(document2.contents, roots[0]?.start);
   mark4(document2.contents);
   const position6 = (path2, key2) => {
     let node3 = document2.contents;
@@ -30511,7 +30650,7 @@ function parse(bytes, json2 = false) {
     }
     if (!node3?.range)
       return void 0;
-    return point6(starts.get(node3) ?? node3.range[0]);
+    return point6(starts.get(node3) ?? (path2.length === 0 && key2 === void 0 ? rootOffset(node3) : void 0) ?? node3.range[0]);
   };
   let value;
   try {
@@ -30655,11 +30794,11 @@ function schemaDiagnostics(document2, file, name2, commit, url) {
   if (validator(document2.value))
     return [];
   const errors3 = [...validator.errors ?? []];
-  const branches2 = errors3.filter((e) => e.keyword === "oneOf").map((e) => e.schemaPath + "/");
+  const branches = errors3.filter((e) => e.keyword === "oneOf").map((e) => e.schemaPath + "/");
   const schema2 = name2 === "analysis" ? analysisSchema : name2 === "open" ? openProvenanceSchema : provenanceSchema;
   const found = [];
   for (const error of errors3) {
-    if (error.keyword === "if" || error.keyword === "propertyNames" || branches2.some((prefix2) => error.schemaPath.startsWith(prefix2)))
+    if (error.keyword === "if" || error.keyword === "propertyNames" || branches.some((prefix2) => error.schemaPath.startsWith(prefix2)))
       continue;
     const parent2 = error.parentSchema;
     const schemaPointer = parent2 && schemaPointers.get(parent2);
@@ -30694,15 +30833,16 @@ function normalize(raw2) {
     outputs: map(raw2.outputs, (v) => ({
       ...tagged(v),
       inputs: v.inputs ?? [],
-      decisions: v.decisions ?? [],
-      cases: v.cases ?? {}
+      decisions: v.decisions ?? []
+    })),
+    switches: map(raw2.switches, (v) => ({
+      decision: v.decision,
+      cases: v.cases
     })),
     decisions: map(raw2.decisions, (v) => ({
       ...tagged(v),
       options: map(v.options, (o) => ({
         ...tagged(o),
-        requires: o.requires ?? [],
-        incompatible_with: o.incompatible_with ?? [],
         insights: o.insights ?? []
       }))
     })),
@@ -30768,13 +30908,6 @@ function parseReference(text6) {
   const hash = text6.indexOf("#");
   return hash < 0 ? { address: parseAddress(text6) } : { address: parseAddress(text6.slice(0, hash)), pin: text6.slice(hash + 1) };
 }
-function parseOptionReference(text6) {
-  const address = parseAddress(text6);
-  return {
-    decision: parseAddress(address.declarations.join(".")),
-    option: address.id
-  };
-}
 var TEMPLATE = /\{\{|\}\}|\{([^}]*)\}/g;
 function fill(command, values) {
   const entries = (given) => given instanceof Map ? [...given] : Object.entries(given);
@@ -30800,17 +30933,13 @@ function fill(command, values) {
 var TAKES = {
   inputs: ["input", "output", "switch"],
   decisions: ["decision"],
-  switch: ["decision"],
+  decision: ["decision"],
   case: ["input", "output", "switch"],
-  requires: ["decision"],
-  incompatible_with: ["decision"],
   selection: ["decision"],
-  artifact: ["output", "switch"],
-  import: ["universe"]
+  artifact: ["output"]
 };
 var jsonPointer2 = (pointer2) => pointer2.map((x) => "/" + String(x).replace(/~/g, "~0").replace(/\//g, "~1")).join("");
 var identityName = (identity2) => `${identity2.folder || "."}${identity2.commit ? ` at ${identity2.commit}` : ""}`;
-var chainKey = (chain) => JSON.stringify(chain.map((d) => [d.owner.key, d.id]));
 var atKey = (element5, universe) => JSON.stringify([element5.key, universe?.key ?? null]);
 var Stack = class {
   analyses = /* @__PURE__ */ new Map();
@@ -30850,21 +30979,20 @@ var Stack = class {
     }
     return found;
   }
-  resolveElement(written2, kind) {
-    const parts = written2.split(".");
-    const id = parts.pop();
-    let current = this.root;
-    for (const part of parts) {
-      const d = this.analyses.get(current)?.declarations.get(part);
-      if (d?.outcome !== "reached" || !d.reached)
-        return void 0;
-      current = d.reached;
+  /** Shortest declaration paths, with equal-length alternatives ordered by id. */
+  keys(start = this.root, includeCommits = true) {
+    const keys2 = /* @__PURE__ */ new Map([[start, ""]]);
+    for (const [owner, prefix2] of keys2) {
+      const declarations = this.analyses.get(owner).declarations;
+      for (const id of [...declarations.keys()].sort()) {
+        const d = declarations.get(id);
+        if (d.outcome !== "reached" || !d.reached || keys2.has(d.reached))
+          continue;
+        if (includeCommits || d.declared.commit === void 0)
+          keys2.set(d.reached, prefix2 ? `${prefix2}.${id}` : id);
+      }
     }
-    const a2 = this.analyses.get(current)?.analysis;
-    if (!a2)
-      return void 0;
-    const found = kind === "input" ? Object.hasOwn(a2.inputs, id) : kind === "decision" ? Object.hasOwn(a2.decisions, id) : kind === "universe" ? Object.hasOwn(a2.universes, id) && a2.universes[id].analysis === void 0 : Object.hasOwn(a2.outputs, id) && a2.outputs[id].switch !== void 0 === (kind === "switch");
-    return found ? this.element(current, kind, id) : void 0;
+    return keys2;
   }
   analysis(identity2) {
     const found = this.analyses.get(identity2)?.analysis;
@@ -30898,8 +31026,8 @@ function elements(analysis, kind) {
   if (kind === "decision")
     return analysis.decisions;
   if (kind === "universe")
-    return Object.fromEntries(Object.entries(analysis.universes).filter(([, u2]) => u2.analysis === void 0));
-  return Object.fromEntries(Object.entries(analysis.outputs).filter(([, o]) => o.switch !== void 0 === (kind === "switch")));
+    return analysis.universes;
+  return kind === "switch" ? analysis.switches : analysis.outputs;
 }
 function resolveAddress(stack, file, address, kinds) {
   const chain = [];
@@ -30913,6 +31041,8 @@ function resolveAddress(stack, file, address, kinds) {
       return { chain, undetermined: true };
     current = declaration.reached;
   }
+  if (kinds.includes("decision") && chain.some((d) => d.declared.commit !== void 0))
+    return { chain, undetermined: false };
   const found = kinds.filter((kind) => Object.hasOwn(elements(stack.analysis(current), kind), address.id));
   return {
     chain,
@@ -30923,8 +31053,6 @@ function resolveAddress(stack, file, address, kinds) {
 function* resolutions(stack, file, analysis) {
   function make(owner, field, pointer2, written2, address, extra = {}) {
     const resolved = resolveAddress(stack, file, address, TAKES[field]);
-    if (field === "import" && resolved.element?.analysis === file)
-      delete resolved.element;
     return {
       file,
       ...owner ? { owner } : {},
@@ -30938,18 +31066,6 @@ function* resolutions(stack, file, analysis) {
   }
   for (const [id, output2] of Object.entries(analysis.outputs)) {
     const at2 = ["outputs", id];
-    if (output2.switch !== void 0) {
-      const owner2 = stack.element(file, "switch", id);
-      yield make(owner2, "switch", [...at2, "switch"], output2.switch, parseAddress(output2.switch));
-      for (const [option4, text6] of Object.entries(output2.cases)) {
-        const ref2 = parseReference(text6);
-        yield make(owner2, "case", [...at2, "cases", option4], text6, ref2.address, {
-          ..."pin" in ref2 ? { pin: ref2.pin } : {},
-          option: option4
-        });
-      }
-      continue;
-    }
     const owner = stack.element(file, "output", id);
     for (const [i, text6] of output2.inputs.entries()) {
       const ref2 = parseReference(text6);
@@ -30958,19 +31074,20 @@ function* resolutions(stack, file, analysis) {
     for (const [i, text6] of output2.decisions.entries())
       yield make(owner, "decisions", [...at2, "decisions", i], text6, parseAddress(text6));
   }
-  for (const [id, decision] of Object.entries(analysis.decisions))
-    for (const [option4, opt] of Object.entries(decision.options))
-      for (const field of ["requires", "incompatible_with"])
-        for (const [i, text6] of opt[field].entries()) {
-          const ref2 = parseOptionReference(text6);
-          yield make(stack.element(file, "decision", id), field, ["decisions", id, "options", option4, field, i], text6, ref2.decision, { option: ref2.option });
-        }
+  for (const [id, sw] of Object.entries(analysis.switches)) {
+    const owner = stack.element(file, "switch", id);
+    const at2 = ["switches", id];
+    yield make(owner, "decision", [...at2, "decision"], sw.decision, parseAddress(sw.decision));
+    for (const [option4, text6] of Object.entries(sw.cases)) {
+      const ref2 = parseReference(text6);
+      yield make(owner, "case", [...at2, "cases", option4], text6, ref2.address, {
+        pin: ref2.pin,
+        option: option4
+      });
+    }
+  }
   for (const [id, universe] of Object.entries(analysis.universes)) {
     const owner = stack.element(file, "universe", id);
-    if (universe.analysis !== void 0 && universe.universe !== void 0) {
-      const text6 = `${universe.analysis}.${universe.universe}`;
-      yield make(owner, "import", ["universes", id], text6, parseAddress(text6));
-    }
     for (const [text6, option4] of Object.entries(universe.decisions))
       yield make(owner, "selection", ["universes", id, "decisions"], text6, parseAddress(text6), { key: text6, option: option4 });
   }
@@ -30982,8 +31099,8 @@ function* resolutions(stack, file, analysis) {
           yield make(void 0, "artifact", [group, id, "evidence", i, "artifact"], evidence.artifact, ref2.address, ref2.pin !== void 0 ? { pin: ref2.pin } : {});
         }
 }
-async function bind(reader, root5, provider) {
-  const stack = new Stack(root5, reader.commit?.id);
+async function bind(reader, provider) {
+  const stack = new Stack("", reader.commit?.id);
   const diagnostics = [];
   async function read3(tree, folder, url) {
     const identity2 = stack.identity(folder, tree.commit?.id);
@@ -31002,7 +31119,7 @@ async function bind(reader, root5, provider) {
     stack.analyses.set(identity2, member);
     return member;
   }
-  const top = await read3(reader, root5, reader.commit?.repository);
+  const top = await read3(reader, "", reader.commit?.repository);
   if (!top.analysis || !reader.repo)
     return { diagnostics };
   const todo = [top];
@@ -31043,7 +31160,7 @@ async function bind(reader, root5, provider) {
   for (const [member, analysis] of stack.determined())
     stack.resolutions.push(...resolutions(stack, member.identity, analysis));
   for (const entry of stack.resolutions) {
-    if (entry.field === "switch")
+    if (entry.field === "decision")
       stack.switches.set(entry.owner, { decision: entry, cases: /* @__PURE__ */ new Map() });
     else if (entry.field === "case")
       stack.switches.get(entry.owner).cases.set(entry.option, entry);
@@ -31052,8 +31169,6 @@ async function bind(reader, root5, provider) {
 }
 
 // node_modules/@astra-spec/sdk/dist/engine/universes.js
-var isSwitch = (o) => o.switch !== void 0;
-var isImport = (u2) => u2.analysis !== void 0;
 function options(stack, decision) {
   return stack.analysis(decision.analysis).decisions[decision.id].options;
 }
@@ -31061,16 +31176,14 @@ function namesOption(stack, entry) {
   return !!entry.element && entry.option !== void 0 && Object.hasOwn(options(stack, entry.element), entry.option);
 }
 function ownUniverses(stack, analysis) {
-  return Object.entries(stack.analysis(analysis).universes).filter(([, u2]) => !isImport(u2)).map(([id]) => stack.element(analysis, "universe", id));
+  return Object.keys(stack.analysis(analysis).universes).map((id) => stack.element(analysis, "universe", id));
 }
 var Selection = class {
   universe;
   entries;
-  inherited;
-  constructor(universe, entries, inherited) {
+  constructor(universe, entries) {
     this.universe = universe;
     this.entries = entries;
-    this.inherited = inherited;
   }
   own(entry) {
     return entry.owner === this.universe;
@@ -31084,8 +31197,10 @@ function written(stack) {
   for (const [m, a2] of stack.determined()) {
     for (const id of Object.keys(a2.decisions))
       found.set(stack.element(m.identity, "decision", id), []);
-    for (const [id, o] of Object.entries(a2.outputs))
-      found.set(stack.element(m.identity, isSwitch(o) ? "switch" : "output", id), []);
+    for (const id of Object.keys(a2.outputs))
+      found.set(stack.element(m.identity, "output", id), []);
+    for (const id of Object.keys(a2.switches))
+      found.set(stack.element(m.identity, "switch", id), []);
     for (const u2 of ownUniverses(stack, m.identity))
       found.set(u2, []);
   }
@@ -31102,18 +31217,18 @@ function effectiveSelection(stack, universe, written2, found, deriving = []) {
   const named = analysis.universes[universe.id].derived_from;
   let result;
   if (named === void 0)
-    result = new Selection(universe, own17, []);
+    result = new Selection(universe, own17);
   else {
     const parent2 = stack.element(universe.analysis, "universe", named);
     const entry = analysis.universes[named];
-    if (entry && !isImport(entry) && ![...deriving, universe].includes(parent2)) {
+    if (entry && ![...deriving, universe].includes(parent2)) {
       const inherited = effectiveSelection(stack, parent2, written2, found, [
         ...deriving,
         universe
       ]);
       if (inherited) {
         const kept = inherited.entries.filter((e) => !own17.some((m) => m.element !== void 0 && m.element === e.element || m.key === e.key));
-        result = new Selection(universe, [...kept, ...own17], inherited.entries);
+        result = new Selection(universe, [...kept, ...own17]);
       }
     }
   }
@@ -31127,134 +31242,14 @@ function selections(stack, w) {
       effectiveSelection(stack, u2, w, found);
   return found;
 }
-function looping(key2) {
-  const seen = [key2.file];
-  for (const [i, d] of key2.chain.entries()) {
-    const back = seen.indexOf(d.reached);
-    if (back >= 0)
-      return [i, back];
-    if (d.outcome !== "reached")
-      return void 0;
-    seen.push(d.reached);
-  }
-  return void 0;
-}
-function cutLoops(start, chain) {
-  const seen = [start], kept = [];
-  for (const d of chain) {
-    const back = seen.indexOf(d.reached);
-    if (back >= 0) {
-      seen.splice(back + 1);
-      kept.splice(back);
-    } else {
-      seen.push(d.reached);
-      kept.push(d);
-    }
-  }
-  return kept;
-}
-function unlooped(key2) {
-  return [
-    ...cutLoops(key2.file, key2.chain).map((d) => d.id),
-    ...key2.address.segments.slice(key2.chain.length)
-  ].join(".");
-}
-function extending(stack, driver, chain) {
-  const last = chain.at(-1);
-  const folder = last ? last.reached : driver;
-  if (!folder || last && last.outcome !== "reached")
-    return [];
-  const on = [driver, ...chain.map((d) => d.reached)];
-  return [...stack.analyses.get(folder).declarations.values()].filter((d) => d.outcome === "reached" && !on.includes(d.reached));
-}
-function usesAny(stack, d, decisions) {
-  const reached = d.reached;
-  const a2 = reached && stack.analyses.get(reached)?.analysis;
-  if (!reached || !a2)
-    return true;
-  return Object.keys(a2.decisions).some((id) => decisions.has(stack.element(reached, "decision", id)));
-}
-function driven(stack, used, maybe = /* @__PURE__ */ new Map()) {
+function pins(stack) {
   const found = /* @__PURE__ */ new Map();
-  for (const [m] of stack.determined()) {
-    const driver = m.identity, counted = /* @__PURE__ */ new Set([
-      ...used.get(driver) ?? [],
-      ...maybe.get(driver) ?? []
-    ]);
-    const chains = /* @__PURE__ */ new Map();
-    for (const key2 of stack.resolutions)
-      if (key2.field === "selection" && key2.file === driver && !looping(key2))
-        for (let end = 1; end <= key2.chain.length; end++) {
-          const part = key2.chain.slice(0, end);
-          chains.set(chainKey(part), part);
-        }
-    const todo = [[], ...chains.values()];
-    while (todo.length) {
-      const chain = todo.shift();
-      for (const d of extending(stack, driver, chain)) {
-        const longer = [...chain, d];
-        if (!usesAny(stack, d, counted) && !chains.has(chainKey(longer))) {
-          chains.set(chainKey(longer), longer);
-          todo.push(longer);
-        }
-      }
-    }
-    found.set(driver, [...chains.values()]);
-  }
-  return found;
-}
-function unsettled(stack, used, maybe) {
-  const chains = driven(stack, used, maybe), found = /* @__PURE__ */ new Map();
-  for (const [m] of stack.determined()) {
-    const identity2 = m.identity;
-    const known = new Set(chains.get(identity2).map(chainKey));
-    const all9 = /* @__PURE__ */ new Map();
-    for (const chain of [[], ...chains.get(identity2)])
-      for (const d of extending(stack, identity2, chain)) {
-        const longer = [...chain, d];
-        if (!known.has(chainKey(longer)) && !usesAny(stack, d, used.get(identity2) ?? /* @__PURE__ */ new Set()) && usesAny(stack, d, maybe.get(identity2) ?? /* @__PURE__ */ new Set()))
-          all9.set(chainKey(longer), longer);
-      }
-    found.set(identity2, new Set(all9.values()));
-  }
-  return found;
-}
-function built(chains, driver) {
-  const found = /* @__PURE__ */ new Map([[driver, [[]]]]);
-  for (const chain of chains) {
-    const last = chain.at(-1);
-    if (last.outcome === "reached" && last.reached) {
-      const own17 = found.get(last.reached) ?? [];
-      own17.push(chain);
-      found.set(last.reached, own17);
-    }
-  }
-  return found;
-}
-function imports(stack) {
-  const found = /* @__PURE__ */ new Map();
-  for (const e of stack.resolutions)
-    if (e.field === "import")
-      found.set(JSON.stringify([e.file.key, e.owner.id]), e.element);
-  return found;
-}
-function pins(stack, imported) {
-  const found = /* @__PURE__ */ new Map();
-  for (const e of stack.resolutions) {
-    if (e.pin === void 0)
+  for (const entry of stack.resolutions) {
+    if (entry.pin === void 0 || !entry.element)
       continue;
-    const entry = stack.analysis(e.file).universes[e.pin];
-    let named;
-    if (entry && isImport(entry))
-      named = imported.get(JSON.stringify([e.file.key, e.pin]));
-    else if (entry)
-      named = stack.element(e.file, "universe", e.pin);
-    else if (e.element) {
-      const target = stack.analysis(e.element.analysis).universes[e.pin];
-      if (target && !isImport(target))
-        named = stack.element(e.element.analysis, "universe", e.pin);
-    }
-    found.set(e, named);
+    const top = stack.identity("", entry.element.analysis.commit);
+    if (Object.hasOwn(stack.analysis(top).universes, entry.pin))
+      found.set(entry, stack.element(top, "universe", entry.pin));
   }
   return found;
 }
@@ -31262,7 +31257,7 @@ function perUniverse(stack) {
   const found = /* @__PURE__ */ new Set();
   for (const [m, a2] of stack.determined())
     for (const [id, o] of Object.entries(a2.outputs))
-      if (!isSwitch(o) && o.decisions.length)
+      if (o.decisions.length)
         found.add(stack.element(m.identity, "output", id));
   const reads2 = stack.resolutions.filter((e) => e.field === "inputs" && e.pin === void 0);
   let grown = true;
@@ -31304,32 +31299,18 @@ function cycles(depends2) {
   }
   return found;
 }
-var Planned = class {
-  output;
-  universe;
-  chains;
-  constructor(output2, universe, chains) {
-    this.output = output2;
-    this.universe = universe;
-    this.chains = chains;
-  }
-  get names() {
-    return this.chains.map((c) => [...c.map((d) => d.id), this.output.id].join("."));
-  }
-  get owner() {
-    return this.universe?.analysis ?? this.output.analysis;
-  }
-};
 var join = (...parts) => parts.filter((p5) => p5 !== "").join("/");
-function places(stack, result) {
-  const format = stack.analysis(result.output.analysis).outputs[result.output.id].format;
-  const u2 = result.universe?.id;
-  return result.names.map((name2) => ({
-    name: name2,
-    address: u2 === void 0 ? name2 : `${name2}#${u2}`,
-    record: join(result.owner.folder, ".astra", "records", ...u2 === void 0 ? [] : [u2], `${name2}.json`),
-    bytes: join(result.owner.folder, "results", ...u2 === void 0 ? [] : [u2], `${name2}.${format}`)
-  }));
+function place(stack, result) {
+  const { analysis, id } = result.output;
+  const format = stack.analysis(analysis).outputs[id].format;
+  const universe = result.universe?.id;
+  const file = join(universe ?? "", `${id}.${format}`);
+  return {
+    name: id,
+    address: universe === void 0 ? id : `${id}#${universe}`,
+    record: join(analysis.folder, ".astra/records", file + ".json"),
+    bytes: join(analysis.folder, "results", file)
+  };
 }
 function readIn(entry, universe, pinned, per) {
   const element5 = entry.element;
@@ -31348,9 +31329,6 @@ var Through = class {
     this.universe = universe;
     this.steps = steps;
   }
-  get chain() {
-    return [...this.entry.chain, ...this.steps.flatMap((s3) => s3.case.chain)];
-  }
 };
 var both = (a2, b) => a2 === false || b === false ? false : a2 === void 0 || b === void 0 ? void 0 : true;
 var Meaning = class {
@@ -31361,7 +31339,7 @@ var Meaning = class {
   perUniverse;
   cycles;
   takenCache = /* @__PURE__ */ new Map();
-  builtCache = /* @__PURE__ */ new Map();
+  resultCache = /* @__PURE__ */ new Map();
   constructor(stack, written2, selections2, pinned, perUniverse2, cycles2) {
     this.stack = stack;
     this.written = written2;
@@ -31394,13 +31372,13 @@ var Meaning = class {
       return void 0;
     return { option: option4, ...case_ ? { case: case_ } : {} };
   }
-  built(element5, universe) {
+  hasResult(element5, universe) {
     const key2 = this.stack.at(element5, universe);
-    if (!this.builtCache.has(key2)) {
-      this.builtCache.set(key2, void 0);
-      this.builtCache.set(key2, this.judged(element5, universe));
+    if (!this.resultCache.has(key2)) {
+      this.resultCache.set(key2, void 0);
+      this.resultCache.set(key2, this.judged(element5, universe));
     }
-    return this.builtCache.get(key2);
+    return this.resultCache.get(key2);
   }
   judged(element5, universe) {
     if (this.cycles.has(element5))
@@ -31411,7 +31389,13 @@ var Meaning = class {
       return void 0;
     if (element5.kind === "switch") {
       const taken = this.taken(element5, universe);
-      return !taken ? void 0 : !taken.case ? false : this.reads(taken.case, universe);
+      if (!taken)
+        return void 0;
+      if (!taken.case)
+        return false;
+      if (taken.case.pin !== void 0)
+        return this.pinned.has(taken.case) ? true : void 0;
+      return this.reads(taken.case, universe);
     }
     let found = true;
     for (const e of this.written.get(element5) ?? [])
@@ -31422,10 +31406,10 @@ var Meaning = class {
   reads(entry, universe) {
     if (!entry.element || entry.pin !== void 0 && !this.pinned.get(entry))
       return void 0;
-    return this.built(entry.element, readIn(entry, universe, this.pinned, this.perUniverse));
+    return this.hasResult(entry.element, readIn(entry, universe, this.pinned, this.perUniverse));
   }
   cause(element5, universe) {
-    if (this.built(element5, universe) !== false || !universe)
+    if (this.hasResult(element5, universe) !== false || !universe)
       return void 0;
     if (element5.kind === "switch") {
       const taken = this.taken(element5, universe);
@@ -31468,341 +31452,67 @@ var Meaning = class {
     }
   }
 };
-function each(e, per) {
-  return !!e && (e.kind === "switch" || per.has(e));
-}
-function roots(stack, driver) {
-  const named = /* @__PURE__ */ new Set(), read3 = /* @__PURE__ */ new Set();
-  for (const e of stack.resolutions)
-    if (e.file === driver && e.element) {
-      if (e.field === "case")
-        named.add(e.element);
-      else if (e.field === "inputs")
-        read3.add(e.element);
+function identified(context) {
+  const { stack, meaning, perUniverse: perUniverse2, written: written2 } = context;
+  const universes = ownUniverses(stack, stack.root);
+  const found = /* @__PURE__ */ new Map();
+  function add3(output2, universe) {
+    const at2 = stack.at(output2, universe);
+    if (found.has(at2) || meaning.hasResult(output2, universe) !== true)
+      return;
+    for (const entry of written2.get(output2) ?? []) {
+      if (entry.field !== "inputs")
+        continue;
+      const read3 = meaning.through(entry, universe);
+      if (read3?.target.kind === "output")
+        add3(read3.target, read3.universe);
     }
-  const found = [];
-  for (const [id, o] of Object.entries(stack.analysis(driver).outputs)) {
-    const kind = isSwitch(o) ? "switch" : "output";
-    const e = stack.element(driver, kind, id);
-    if (!named.has(e) && (kind === "output" || !read3.has(e)))
-      found.push(e);
+    found.set(at2, { output: output2, universe });
+  }
+  for (const [member, analysis] of stack.determined()) {
+    if (member.identity.commit !== stack.root.commit)
+      continue;
+    for (const id of Object.keys(analysis.outputs)) {
+      const output2 = stack.element(member.identity, "output", id);
+      for (const u2 of perUniverse2.has(output2) ? universes : [void 0])
+        add3(output2, u2);
+    }
+  }
+  for (const entry of stack.resolutions) {
+    if (entry.field !== "artifact" || entry.file.commit !== stack.root.commit || !entry.element)
+      continue;
+    for (const u2 of entry.pin === void 0 && perUniverse2.has(entry.element) ? universes : [context.pins.get(entry)]) {
+      const read3 = meaning.through(entry, u2);
+      if (read3)
+        add3(read3.target, read3.universe);
+    }
   }
   return found;
-}
-function cited(stack, driver) {
-  return stack.resolutions.filter((e) => e.field === "artifact" && e.file === driver);
-}
-function listed(w, e) {
-  return new Set((w.get(e) ?? []).filter((r) => r.field === "decisions" && r.element).map((r) => r.element));
-}
-function switchedOn(stack, e) {
-  const decision = stack.switches.get(e)?.decision.element;
-  return new Set(decision ? [decision] : []);
-}
-var addSet = (map4, key2, values) => {
-  let into = map4.get(key2);
-  if (!into) {
-    into = /* @__PURE__ */ new Set();
-    map4.set(key2, into);
-  }
-  for (const value of values)
-    into.add(value);
-};
-function branches(stack, w, pinned, per, starts, driver, evidence = [], own17 = []) {
-  const found = /* @__PURE__ */ new Map(), blind = /* @__PURE__ */ new Set(), seen = /* @__PURE__ */ new Set(), todo = [...starts];
-  const nothing = () => {
-    if (driver)
-      blind.add(driver);
-  };
-  const follow = (entry, u2) => {
-    const e = entry.element;
-    if (!e) {
-      nothing();
-      return;
-    }
-    if (entry.pin !== void 0 && !pinned.get(entry)) {
-      if (driver) {
-        blind.add(driver);
-        blind.add(entry.file);
-        blind.add(e.analysis);
-      }
-      return;
-    }
-    if (e.kind === "input")
-      return;
-    const at2 = readIn(entry, u2, pinned, per);
-    if ((e.kind === "switch" || per.has(e)) && !at2)
-      return;
-    todo.push(stack.at(e, at2));
-  };
-  for (const e of evidence)
-    for (const u2 of e.pin === void 0 && each(e.element, per) ? own17 : [void 0])
-      follow(e, u2);
-  while (todo.length) {
-    const key2 = todo.pop();
-    if (seen.has(key2))
-      continue;
-    seen.add(key2);
-    const [e, u2] = key2;
-    if (e.kind === "switch") {
-      const resolved = stack.switches.get(e);
-      if (!resolved.decision.element)
-        nothing();
-      addSet(found, u2, switchedOn(stack, e));
-      for (const c of resolved.cases.values())
-        follow(c, u2);
-      continue;
-    }
-    for (const entry of w.get(e) ?? []) {
-      if (entry.field === "decisions") {
-        if (!entry.element)
-          nothing();
-        else
-          addSet(found, u2, [entry.element]);
-      } else if (entry.field === "inputs")
-        follow(entry, u2);
-    }
-  }
-  return { found, blind };
-}
-function run(stack, meaning, w, select3, pinned, per, cycle, driver) {
-  const own17 = ownUniverses(stack, driver), reached = /* @__PURE__ */ new Map(), reads2 = [], readKeys = /* @__PURE__ */ new Map(), edges = /* @__PURE__ */ new Map(), pinning = [], undetermined = [], rootPoints = [], todo = [];
-  const read3 = (e, u2) => {
-    const values = readKeys.get(e) ?? /* @__PURE__ */ new Set();
-    if (!values.has(u2)) {
-      values.add(u2);
-      readKeys.set(e, values);
-      reads2.push([e, u2]);
-    }
-  };
-  const reach = (e, u2) => {
-    const at2 = stack.at(e, u2);
-    if (!reached.has(at2)) {
-      reached.set(at2, void 0);
-      todo.push(at2);
-    }
-    return at2;
-  };
-  const follow = (entry, u2) => {
-    const e = entry.element;
-    if (!e || e.kind === "input")
-      return void 0;
-    if (entry.field === "case" && entry.pin !== void 0 && !pinned.get(entry))
-      return void 0;
-    const at2 = readIn(entry, u2, pinned, per);
-    if (each(e, per) && !at2)
-      return void 0;
-    read3(entry, at2);
-    if (entry.pin !== void 0 && at2 && at2.analysis !== driver && !pinning.some(([r, x]) => r === entry && x === at2))
-      pinning.push([entry, at2]);
-    return reach(e, at2);
-  };
-  for (const e of roots(stack, driver))
-    for (const u2 of each(e, per) ? own17 : [void 0])
-      rootPoints.push(reach(e, u2));
-  const starts = [...rootPoints];
-  for (const entry of cited(stack, driver))
-    for (const u2 of entry.pin === void 0 && each(entry.element, per) ? own17 : [void 0]) {
-      const point6 = follow(entry, u2);
-      if (point6)
-        rootPoints.push(point6);
-    }
-  const edge = (from2, to, e) => {
-    const list4 = edges.get(from2) ?? [];
-    list4.push([to, e]);
-    edges.set(from2, list4);
-  };
-  while (todo.length) {
-    const key2 = todo.shift(), [e, u2] = key2;
-    if (cycle.has(e)) {
-      undetermined.push(key2);
-      continue;
-    }
-    if (u2 && !select3.get(u2))
-      continue;
-    if (e.kind === "switch") {
-      read3(stack.switches.get(e).decision, u2);
-      const taken = meaning.taken(e, u2);
-      if (!taken)
-        undetermined.push(key2);
-      else if (taken.case) {
-        const target = follow(taken.case, u2);
-        if (target)
-          edge(key2, target, taken.case);
-      }
-      continue;
-    }
-    for (const entry of w.get(e) ?? []) {
-      if (entry.field === "decisions")
-        read3(entry, u2);
-      else if (entry.field === "inputs") {
-        const target = follow(entry, u2);
-        if (target)
-          edge(key2, target, entry);
-      }
-    }
-  }
-  const status3 = /* @__PURE__ */ new Map(), improved = [];
-  const plan = (key2, value) => {
-    if (value === false || status3.has(key2) && (status3.get(key2) === true || value === void 0))
-      return;
-    status3.set(key2, value);
-    improved.push(key2);
-  };
-  for (const key2 of rootPoints)
-    plan(key2, meaning.built(...key2));
-  while (improved.length) {
-    const key2 = improved.shift();
-    for (const [target] of edges.get(key2) ?? [])
-      plan(target, both(status3.get(key2), meaning.built(...target)));
-  }
-  const planned = new Map([...reached.keys()].filter((k) => status3.has(k) && k[0].kind === "output").map((k) => [k, status3.get(k)]));
-  const used = /* @__PURE__ */ new Map(), maybe = /* @__PURE__ */ new Map();
-  for (const [[e, u2], value] of planned)
-    if (u2)
-      addSet(value === true ? used : maybe, u2, listed(w, e));
-  for (const [e, u2] of reached.keys())
-    if (e.kind === "switch" && u2 && !cycle.has(e))
-      addSet(used, u2, switchedOn(stack, e));
-  for (const point6 of undetermined) {
-    const beyond = branches(stack, w, pinned, per, [point6]);
-    for (const [u2, ds] of beyond.found)
-      if (u2)
-        addSet(maybe, u2, ds);
-  }
-  const pinsRead = pinning.map(([entry, u2]) => {
-    const uses = /* @__PURE__ */ new Set(), seen = /* @__PURE__ */ new Set(), todo2 = [stack.at(entry.element, u2)];
-    while (todo2.length) {
-      const key2 = todo2.pop();
-      if (seen.has(key2))
-        continue;
-      seen.add(key2);
-      const [e] = key2;
-      for (const d of e.kind === "switch" ? switchedOn(stack, e) : e.kind === "output" ? listed(w, e) : [])
-        uses.add(d);
-      for (const [target, r] of edges.get(key2) ?? [])
-        if (r.pin === void 0)
-          todo2.push(target);
-    }
-    return { entry, universe: u2, uses };
-  });
-  for (const [u2, ds] of maybe)
-    for (const d of used.get(u2) ?? [])
-      ds.delete(d);
-  const static_ = branches(stack, w, pinned, per, starts, driver, cited(stack, driver), own17);
-  return {
-    driver,
-    reached,
-    planned,
-    reads: reads2,
-    pins: pinsRead,
-    used,
-    maybe,
-    branches: new Map(own17.map((u2) => [u2, static_.found.get(u2) ?? /* @__PURE__ */ new Set()])),
-    blind: static_.blind
-  };
-}
-function building(stack, run2, chains) {
-  const universes = /* @__PURE__ */ new Map();
-  for (const u2 of [
-    ...ownUniverses(stack, run2.driver),
-    ...run2.reads.map(([, u3]) => u3).filter((u3) => u3 !== void 0)
-  ])
-    if (!universes.has(u2))
-      universes.set(u2, built(chains.get(u2.analysis) ?? [], u2.analysis));
-  const planned = /* @__PURE__ */ new Map();
-  for (const [[output2, u2], status3] of run2.planned) {
-    const named = u2 ? universes.get(u2)?.get(output2.analysis) : [[]];
-    if (status3 === true && named)
-      planned.set(stack.at(output2, u2), new Planned(output2, u2, named));
-  }
-  return { universes, planned, reads: run2.reads, run: run2 };
 }
 var Context = class {
   stack;
   written;
   selections;
-  imports;
   pins;
   perUniverse;
   depends;
   cycles;
   meaning;
-  runs = /* @__PURE__ */ new Map();
-  driven;
-  unsettled;
-  building;
-  usedUnion = /* @__PURE__ */ new Map();
-  maybeUnion = /* @__PURE__ */ new Map();
   constructor(stack) {
     this.stack = stack;
     this.written = written(stack);
     this.selections = selections(stack, this.written);
-    this.imports = imports(stack);
-    this.pins = pins(stack, this.imports);
+    this.pins = pins(stack);
     this.perUniverse = perUniverse(stack);
     this.depends = depends(stack);
     this.cycles = cycles(this.depends);
     this.meaning = new Meaning(stack, this.written, this.selections, this.pins, this.perUniverse, this.cycles);
-    for (const [m] of stack.determined()) {
-      const r = run(stack, this.meaning, this.written, this.selections, this.pins, this.perUniverse, this.cycles, m.identity);
-      this.runs.set(m.identity, r);
-      const u2 = /* @__PURE__ */ new Set(), p5 = /* @__PURE__ */ new Set();
-      for (const x of ownUniverses(stack, m.identity)) {
-        for (const d of r.used.get(x) ?? [])
-          u2.add(d);
-        for (const d of r.maybe.get(x) ?? [])
-          p5.add(d);
-      }
-      this.usedUnion.set(m.identity, u2);
-      this.maybeUnion.set(m.identity, p5);
-    }
-    this.driven = driven(stack, this.usedUnion, this.maybeUnion);
-    this.unsettled = unsettled(stack, this.usedUnion, this.maybeUnion);
-    this.building = building(stack, this.runs.get(stack.root), this.driven);
   }
   at(identity2, pointer2, key2) {
     return this.stack.location(identity2, pointer2, key2);
   }
   diagnostic(code4, message, location4, related = []) {
     return diagnostic(code4, message, location4, related);
-  }
-  used(universe) {
-    return this.runs.get(universe.analysis)?.used.get(universe) ?? /* @__PURE__ */ new Set();
-  }
-  maybe(universe) {
-    return this.runs.get(universe.analysis)?.maybe.get(universe) ?? /* @__PURE__ */ new Set();
-  }
-  built(element5, universe) {
-    return this.meaning.built(element5, universe);
-  }
-  namesNothing(entry) {
-    return !entry.element;
-  }
-  onCycle(element5) {
-    return !!element5 && this.cycles.has(element5);
-  }
-  unsettledIn(universe) {
-    const driver = universe.analysis, found = /* @__PURE__ */ new Set(), todo = [...this.unsettled.get(driver) ?? []].map((c) => c.at(-1)?.reached).filter((i) => !!i);
-    while (todo.length) {
-      const id = todo.pop();
-      if (found.has(id))
-        continue;
-      found.add(id);
-      for (const d of this.stack.analyses.get(id)?.declarations.values() ?? [])
-        if (d.reached)
-          todo.push(d.reached);
-    }
-    for (const id of built(this.driven.get(driver) ?? [], driver).keys())
-      found.delete(id);
-    return found;
-  }
-  unsettledThrough(entry) {
-    const unsettled2 = this.unsettled.get(entry.file) ?? /* @__PURE__ */ new Set();
-    for (let end = 1; end <= entry.chain.length; end++)
-      if ([...unsettled2].some((c) => chainKey(c) === chainKey(entry.chain.slice(0, end))))
-        return true;
-    return false;
   }
   named(universes, file) {
     const groups = /* @__PURE__ */ new Map();
@@ -31824,7 +31534,6 @@ var BASIC_CODES = /* @__PURE__ */ new Set([
   "OUTPUT_CYCLE",
   "DECLARATION_OUTSIDE_REPOSITORY",
   "MISSING_DECLARED_ANALYSIS",
-  "CLASHING_RESULT_NAME",
   "INVALID_INSIGHT_REF",
   "UNDECLARED_TEMPLATE_REF"
 ]);
@@ -31836,55 +31545,21 @@ function checkBasic(context) {
       return false;
     const reached = entry.chain.at(-1)?.reached ?? entry.file;
     const analysis = stack.analyses.get(reached)?.analysis;
-    return !!analysis && Object.hasOwn(analysis.inputs, entry.address.id) && Object.hasOwn(analysis.outputs, entry.address.id);
-  }
-  function inputCase(switch_) {
-    const found = [], seen = /* @__PURE__ */ new Set(), path2 = /* @__PURE__ */ new Set();
-    function walk2(at2) {
-      if (path2.has(at2) || context.onCycle(at2))
-        return false;
-      if (seen.has(at2))
-        return true;
-      path2.add(at2);
-      for (const entry of stack.switches.get(at2)?.cases.values() ?? []) {
-        const target = entry.element;
-        if (!target)
-          return false;
-        if (target.kind === "input")
-          found.push(entry);
-        else if (target.kind === "switch" && !walk2(target))
-          return false;
-      }
-      path2.delete(at2);
-      seen.add(at2);
-      return true;
-    }
-    return walk2(switch_) ? found[0] : void 0;
+    return !!analysis && TAKES[entry.field].filter((kind) => Object.hasOwn(elements(analysis, kind), entry.address.id)).length > 1;
   }
   for (const entry of stack.resolutions) {
-    if (!entry.element && !entry.undetermined && !ambiguous(entry)) {
-      const { address, chain } = entry;
-      let pointer2 = entry.pointer, detail;
-      const through2 = address.segments.slice(0, chain.length).join(".");
-      if (chain.length < address.declarations.length) {
-        detail = `${through2 ? `\`${through2}\` declares` : "this file declares"} no analysis \`${address.declarations[chain.length]}\``;
-        if (entry.field === "import")
-          pointer2 = [...pointer2, "analysis"];
-      } else if (entry.field === "import" && (chain.at(-1)?.reached ?? entry.file) === entry.file) {
-        detail = `an import names a universe of another analysis, and \`${through2}\` leads back to this one: a pin names this analysis's own universes without one`;
-        pointer2 = [...pointer2, "analysis"];
-      } else {
-        const kind = TAKES[entry.field].filter((k) => k !== "switch").join(" or ");
-        detail = `${through2 ? `\`${through2}\`` : "this analysis"} has no ${kind} \`${address.id}\``;
-        if (entry.field === "import")
-          pointer2 = [...pointer2, "universe"];
-      }
-      emit("UNRESOLVED_ADDRESS", `\`${entry.written}\` names nothing: ${detail}`, entry.file, pointer2, entry.key);
-    } else if (entry.field === "artifact" && entry.element?.kind === "switch") {
-      const wrong = inputCase(entry.element);
-      if (wrong)
-        emit("UNRESOLVED_ADDRESS", `\`${entry.written}\` names a switch whose case \`${wrong.written}\` names an input: evidence cites outputs`, entry.file, entry.pointer, void 0, [context.at(wrong.file, wrong.pointer)]);
+    const committed = entry.chain.find((d) => d.declared.commit !== void 0);
+    let problem;
+    if (committed && TAKES[entry.field].includes("decision")) {
+      problem = `\`${entry.written}\` names a decision through the committed declaration \`${committed.id}\``;
+    } else if (!entry.element && !entry.undetermined && !ambiguous(entry)) {
+      const missing2 = entry.address.declarations[entry.chain.length];
+      problem = missing2 ? `\`${entry.written}\` goes through an undeclared analysis \`${missing2}\`` : `\`${entry.written}\` names no ${TAKES[entry.field].join(" or ")} here`;
+    } else if (committed && entry.pin === void 0 && entry.element && (entry.element.kind === "switch" || context.perUniverse.has(entry.element))) {
+      problem = `\`${entry.written}\` varies by universe at a commit: pin a universe of that repository`;
     }
+    if (problem)
+      emit("UNRESOLVED_ADDRESS", problem, entry.file, entry.pointer, entry.key);
     if (entry.option !== void 0) {
       let decision = entry, pointer2 = entry.pointer, key2;
       if (entry.field === "case") {
@@ -31900,19 +31575,21 @@ function checkBasic(context) {
   for (const [member, analysis] of stack.determined()) {
     for (const declaration of member.declarations.values()) {
       const field = declaration.declared.path === void 0 ? "url" : "path", at2 = ["analyses", declaration.id, field];
-      if (declaration.declared.path !== void 0 && declaration.folder === void 0)
-        emit("DECLARATION_OUTSIDE_REPOSITORY", `\`${declaration.declared.path}\` goes above the top of the repository`, member.identity, at2);
-      else if (declaration.outcome === "missing")
-        emit("MISSING_DECLARED_ANALYSIS", `the folder \`${declaration.folder || "."}\` holds no astra.yaml file (a symlink, or a path through one, is never followed)`, member.identity, at2);
+      if (declaration.declared.path !== void 0 && declaration.outcome === "outside")
+        emit("DECLARATION_OUTSIDE_REPOSITORY", `\`${declaration.declared.path}\` leaves the declaring repository`, member.identity, at2);
+      else if (declaration.outcome === "missing") {
+        const path2 = declaration.declared.path;
+        const committedSubfolder = declaration.declared.commit !== void 0 && declaration.folder;
+        emit("MISSING_DECLARED_ANALYSIS", committedSubfolder ? `With a commit, the path must reach the repository root. \`${path2}\` names a folder below it` : `the folder \`${declaration.folder || "."}\` holds no astra.yaml file (a symlink, or a path through one, is never followed)`, member.identity, at2);
+      }
     }
-    for (const id of Object.keys(analysis.outputs)) {
-      if (Object.hasOwn(analysis.inputs, id))
-        emit("AMBIGUOUS_ID", `the input and the output \`${id}\` share an id, and Output.inputs takes both: rename one`, member.identity, ["outputs"], id, [context.at(member.identity, ["inputs"], id)]);
-      if (Object.hasOwn(analysis.analyses, id))
-        emit("CLASHING_RESULT_NAME", `the output \`${id}\` shares its id with a declaration`, member.identity, ["outputs"], id, [context.at(member.identity, ["analyses"], id)]);
-      const output2 = analysis.outputs[id];
-      if (output2.switch !== void 0 || !output2.recipe)
-        continue;
+    const collections = ["inputs", "outputs", "switches"];
+    for (const id of new Set(collections.flatMap((field) => Object.keys(analysis[field])))) {
+      const shared = collections.filter((field) => Object.hasOwn(analysis[field], id));
+      if (shared.length > 1)
+        emit("AMBIGUOUS_ID", `\`${id}\` occurs in ${shared.join(" and ")}`, member.identity, [shared.at(-1)], id, shared.slice(0, -1).map((field) => context.at(member.identity, [field], id)));
+    }
+    for (const [id, output2] of Object.entries(analysis.outputs)) {
       for (const match of output2.recipe.command.matchAll(/\{\{|\}\}|\{[^}]*\}|\{|\}/g)) {
         const text6 = match[0], at2 = match.index + 1;
         let problem;
@@ -31985,26 +31662,6 @@ function dirname(path2) {
   const slash = path2.lastIndexOf("/");
   return slash < 0 ? "" : path2.slice(0, slash);
 }
-function resolveRemote(base5, url) {
-  if (!url.startsWith("./") && !url.startsWith("../"))
-    return url;
-  base5 = base5.replace(/\/$/, "");
-  let colon = false;
-  while (url.startsWith("./") || url.startsWith("../")) {
-    if (url.startsWith("./")) {
-      url = url.slice(2);
-      continue;
-    }
-    url = url.slice(3);
-    let cut = base5.lastIndexOf("/");
-    if (cut < 0 && base5.includes(":")) {
-      cut = base5.lastIndexOf(":");
-      colon = true;
-    }
-    base5 = cut >= 0 ? base5.slice(0, cut) : ".";
-  }
-  return `${base5}${colon ? ":" : "/"}${url}`.replace(/\/$/, "");
-}
 
 // node_modules/@astra-spec/sdk/dist/sources/standins.js
 var POINTER_MAX = 1024;
@@ -32017,9 +31674,6 @@ async function pointer(reader, path2) {
 }
 var GitLfs = class {
   name = "Git LFS";
-  place(path2) {
-    return path2;
-  }
   async recognises(reader, path2) {
     return await this.gives(reader, path2) !== void 0;
   }
@@ -32049,9 +31703,6 @@ var GitLfs = class {
 };
 var GitAnnex = class {
   name = "git-annex";
-  place(path2) {
-    return path2;
-  }
   async key(reader, path2) {
     const entry = await reader.stat(path2);
     if (entry?.kind === "symlink" && entry.target !== void 0) {
@@ -32083,26 +31734,7 @@ var GitAnnex = class {
     return file?.path.replace(/\\/g, "/").includes("/annex/objects/") ? file : void 0;
   }
 };
-var Dvc = class {
-  name = "DVC";
-  place(path2) {
-    return `${path2}.dvc`;
-  }
-  async recognises(reader, path2) {
-    return (await reader.stat(this.place(path2)))?.kind === "file";
-  }
-  async gives(_reader, _path) {
-    return void 0;
-  }
-  async content(reader, path2) {
-    return reader.follow(path2);
-  }
-};
-var BUILT_IN = [
-  new GitLfs(),
-  new GitAnnex(),
-  new Dvc()
-];
+var BUILT_IN = [new GitLfs(), new GitAnnex()];
 async function look(reader, path2, standins = BUILT_IN) {
   for (const standin of standins) {
     if (await standin.recognises(reader, path2)) {
@@ -32144,43 +31776,26 @@ async function content(reader, path2, found) {
 var INPUT_CODES = /* @__PURE__ */ new Set([
   "MISSING_INPUT_FILE",
   "INPUT_NOT_TRACKED",
-  "INPUT_IN_ANOTHER_ANALYSIS",
+  "MISPLACED_INPUT",
   "RESERVED_PATH"
 ]);
-async function analysisBelow(reader, folder, path2) {
-  const segments = path2.split("/").slice(0, -1);
-  let at2 = folder;
-  for (const segment of segments) {
-    at2 = at2 ? `${at2}/${segment}` : segment;
-    const entry = await reader.stat(at2);
-    if (!entry || !["folder", "gitlink"].includes(entry.kind))
-      return void 0;
-    if ((await reader.stat(`${at2}/astra.yaml`))?.kind === "file")
-      return at2;
-  }
-  return void 0;
+function subAnalyses(stack, identity2) {
+  return [...stack.analyses.keys()].filter((other) => other.commit === identity2.commit && liesInside(other.folder, identity2.folder)).map((other) => other.folder).sort();
 }
 async function checkInputs(context) {
   const found = [];
   for (const [member, analysis] of context.stack.determined()) {
-    const reader = member.reader, folder = member.identity.folder;
+    const reader = member.reader, folder = member.identity.folder, inner2 = subAnalyses(context.stack, member.identity);
     const paths = new Map(Object.entries(analysis.inputs).map(([id, input3]) => [
       id,
       join2(folder, input3.path)
     ]));
-    const possible = /* @__PURE__ */ new Set();
-    for (const path2 of paths.values())
-      if (path2 !== void 0) {
-        possible.add(path2);
-        for (const standin of BUILT_IN)
-          possible.add(standin.place(path2));
-      }
-    const tracked = await reader.tracked(folder, possible);
+    const tracked = await reader.tracked(folder, [...paths.values()].filter((path2) => path2 !== void 0));
     for (const [id, input3] of Object.entries(analysis.inputs)) {
       const path2 = paths.get(id), at2 = context.at(member.identity, ["inputs", id, "path"]);
       const emit = (code4, message) => found.push(context.diagnostic(code4, message, at2));
       if (path2 === void 0) {
-        emit("INPUT_IN_ANOTHER_ANALYSIS", `\`${input3.path}\` goes above the top of the repository`);
+        emit("MISPLACED_INPUT", `\`${input3.path}\` goes above the top of the repository`);
         continue;
       }
       const entry = await reader.stat(path2), content4 = await look(reader, path2);
@@ -32194,20 +31809,17 @@ async function checkInputs(context) {
         why = entry ? `is a symlink, which is never followed, and no stand-in of ${names}` : `names no file, and no stand-in of ${names}`;
       if (why)
         emit("MISSING_INPUT_FILE", `\`${input3.path}\` ${why}`);
-      else {
-        let kept = tracked.has(path2);
-        for (const standin of BUILT_IN)
-          if (tracked.has(standin.place(path2)) && await standin.recognises(reader, path2))
-            kept = true;
-        if (!kept)
-          emit("INPUT_NOT_TRACKED", `\`${input3.path}\` isn't tracked in the repository that holds this analysis: git add it`);
-      }
+      else if (!tracked.has(path2))
+        emit("INPUT_NOT_TRACKED", `\`${input3.path}\` isn't tracked in the repository that holds this analysis: git add it`);
       if (!liesInside(path2, folder))
-        emit("INPUT_IN_ANOTHER_ANALYSIS", `\`${input3.path}\` is outside this analysis's folder`);
+        emit("MISPLACED_INPUT", `\`${input3.path}\` is outside this analysis's folder`);
       else {
-        const relative4 = folder ? path2.slice(folder.length + 1) : path2, inner2 = await analysisBelow(reader, folder, relative4);
-        if (inner2 !== void 0)
-          emit("INPUT_IN_ANOTHER_ANALYSIS", `\`${input3.path}\` is inside \`${inner2}\`, which holds an analysis of its own`);
+        const reserved2 = ["results", ".astra"].find((name2) => liesInside(path2, join2(folder, name2)));
+        const sub2 = inner2.find((name2) => liesInside(path2, name2));
+        if (reserved2)
+          emit("MISPLACED_INPUT", `\`${input3.path}\` is in the reserved folder \`${reserved2}\``);
+        else if (sub2)
+          emit("MISPLACED_INPUT", `\`${input3.path}\` belongs to sub-analysis \`${sub2}\``);
       }
     }
     const reserved = [];
@@ -32215,17 +31827,16 @@ async function checkInputs(context) {
       if (other.identity.commit === member.identity.commit)
         for (const name2 of ["results", ".astra"])
           reserved.push(other.identity.folder ? `${other.identity.folder}/${name2}` : name2);
-    const written2 = [
-      ...Object.entries(analysis.inputs).map(([id, input3]) => [["inputs", id, "path"], input3.path]),
-      ...Object.entries(analysis.analyses).filter(([, d]) => d.path !== void 0).map(([id, d]) => [["analyses", id, "path"], d.path])
-    ];
-    for (const [pointer2, path2] of written2) {
+    for (const [id, declaration] of Object.entries(analysis.analyses)) {
+      const path2 = declaration.path;
+      if (path2 === void 0)
+        continue;
       const tidied = join2(folder, path2);
       if (tidied === void 0)
         continue;
       for (const reservedPath of reserved)
         if (tidied === reservedPath || liesInside(tidied, reservedPath)) {
-          found.push(context.diagnostic("RESERVED_PATH", `\`${path2}\` lies inside \`${reservedPath}\`, which belongs to runners`, context.at(member.identity, pointer2)));
+          found.push(context.diagnostic("RESERVED_PATH", `\`${path2}\` lies inside \`${reservedPath}\`, which belongs to runners`, context.at(member.identity, ["analyses", id, "path"])));
           break;
         }
     }
@@ -32237,10 +31848,11 @@ async function checkInputs(context) {
 var UNIVERSE_CODES = /* @__PURE__ */ new Set([
   "UNKNOWN_DERIVED_FROM",
   "DERIVED_FROM_CYCLE",
-  "UNUSED_DECISION",
-  "INACTIVE_DECISION",
-  "MISSING_REQUIRED_OPTION",
-  "INCOMPATIBLE_OPTIONS",
+  "UNIVERSES_IN_SUB_ANALYSIS",
+  "DUPLICATE_ELEMENT",
+  "MISSING_DECISION",
+  "UNKNOWN_PIN_UNIVERSE",
+  "PIN_NOT_IDENTIFIED",
   "EXCLUDED_OPTION_SELECTED"
 ]);
 function checkUniverses(context) {
@@ -32254,13 +31866,13 @@ function checkUniverses(context) {
           id,
           "derived_from"
         ]), parent2 = analysis.universes[universe.derived_from];
-        if (!parent2 || parent2.analysis !== void 0)
+        if (!parent2)
           emit("UNKNOWN_DERIVED_FROM", `\`${id}\` derives from \`${universe.derived_from}\`, which isn't one of this analysis's own universes`, at2);
         else {
           const chain = [id];
           while (true) {
             const next2 = analysis.universes[chain.at(-1)]?.derived_from, entry = next2 === void 0 ? void 0 : analysis.universes[next2];
-            if (!next2 || !entry || entry.analysis !== void 0)
+            if (!next2 || !entry)
               break;
             if (next2 === id) {
               emit("DERIVED_FROM_CYCLE", `\`${id}\`'s chain of derived_from loops (${[...chain, next2].join(" \u2192 ")})`, at2);
@@ -32272,43 +31884,46 @@ function checkUniverses(context) {
           }
         }
       }
-  const blind = new Set([...context.runs.values()].flatMap((run2) => [...run2.blind]));
   for (const [member] of stack.determined()) {
-    const run2 = context.runs.get(member.identity), universes = ownUniverses(stack, member.identity), holding = /* @__PURE__ */ new Map();
-    for (const universe of universes) {
-      const selection = context.selections.get(universe);
-      for (const key2 of selection?.entries ?? context.written.get(universe) ?? []) {
-        const own17 = holding.get(key2) ?? [];
-        own17.push(universe);
-        holding.set(key2, own17);
+    const top = member.identity;
+    const keys2 = top.folder ? void 0 : stack.keys(top, false);
+    for (const universe of ownUniverses(stack, top)) {
+      if (top.folder)
+        emit("UNIVERSES_IN_SUB_ANALYSIS", `Move universe \`${universe.id}\` to the root analysis`, context.at(top, ["universes"], universe.id));
+      const first = /* @__PURE__ */ new Map();
+      for (const entry of context.written.get(universe)) {
+        if (!entry.element)
+          continue;
+        const earlier = first.get(entry.element);
+        if (earlier)
+          emit("DUPLICATE_ELEMENT", `\`${entry.key}\` and \`${earlier.key}\` name the same decision`, context.at(top, entry.pointer, entry.key), [context.at(top, earlier.pointer, earlier.key)]);
+        else
+          first.set(entry.element, entry);
       }
-    }
-    for (const universe of universes) {
       const selection = context.selections.get(universe);
-      for (const key2 of context.written.get(universe) ?? []) {
-        const decision = key2.element;
-        if (!decision)
-          continue;
-        const onBranch = (holding.get(key2) ?? []).some((other) => run2.branches.get(other)?.has(decision));
-        const location4 = context.at(key2.file, key2.pointer, key2.key);
-        if (!onBranch) {
-          if (!blind.has(member.identity))
-            emit("UNUSED_DECISION", `\`${universe.id}\` sets \`${key2.key}\`, which no branch of this analysis uses: remove the key`, location4);
-          continue;
+      if (!selection || !keys2)
+        continue;
+      const pointer2 = ["universes", universe.id];
+      if (context.written.get(universe).length)
+        pointer2.push("decisions");
+      for (const [member2, key2] of keys2) {
+        for (const id of Object.keys(stack.analysis(member2).decisions)) {
+          if (!selection.options(stack.element(member2, "decision", id)).size)
+            emit("MISSING_DECISION", `\`${universe.id}\` selects nothing for \`${[key2, id].filter(Boolean).join(".")}\``, context.at(top, pointer2));
         }
-        if (selection && !context.used(universe).has(decision) && !context.maybe(universe).has(decision))
-          emit("INACTIVE_DECISION", `\`${universe.id}\` sets \`${key2.key}\`, which it doesn't use`, location4);
       }
     }
   }
-  const pinned = /* @__PURE__ */ new Map();
-  for (const pin of context.runs.get(stack.root).pins) {
-    const used = pinned.get(pin.universe) ?? /* @__PURE__ */ new Set();
-    for (const item of pin.uses)
-      used.add(item);
-    pinned.set(pin.universe, used);
+  for (const entry of stack.resolutions) {
+    if (entry.pin === void 0 || !entry.element)
+      continue;
+    const u2 = context.pins.get(entry);
+    if (!u2)
+      emit("UNKNOWN_PIN_UNIVERSE", `The target's repository root has no universe \`${entry.pin}\``, context.at(entry.file, entry.pointer));
+    else if (context.meaning.hasResult(entry.element, u2) === false)
+      emit("PIN_NOT_IDENTIFIED", `\`${entry.written}\` has no result in the pinned universe`, context.at(entry.file, entry.pointer));
   }
-  function place(selection, entry) {
+  function place2(selection, entry) {
     const written2 = context.at(entry.file, entry.pointer, entry.key);
     return selection.own(entry) ? [written2, []] : [
       context.at(selection.universe.analysis, [
@@ -32321,147 +31936,15 @@ function checkUniverses(context) {
   }
   for (const selection of context.selections.values())
     if (selection) {
-      const universe = selection.universe, play = /* @__PURE__ */ new Set([
-        ...context.used(universe),
-        ...pinned.get(universe) ?? []
-      ]), maybe = context.maybe(universe);
+      const universe = selection.universe;
       for (const entry of selection.entries) {
         if (!namesOption(stack, entry))
           continue;
-        const decision = entry.element, option4 = entry.option, selected2 = options(stack, decision)[option4], [at2, related] = place(selection, entry);
+        const decision = entry.element, option4 = entry.option, selected2 = options(stack, decision)[option4], [at2, related] = place2(selection, entry);
         const selects = `\`${universe.id}\` ${selection.own(entry) ? "selects" : "inherits"} \`${entry.key}: ${option4}\``;
         if (selected2.excluded !== void 0)
           emit("EXCLUDED_OPTION_SELECTED", `${selects}, which is excluded: ${selected2.excluded}`, at2, related);
-        if (!play.has(decision) || maybe.has(decision))
-          continue;
-        for (const constraint of stack.resolutions) {
-          if (constraint.owner !== decision || constraint.pointer[3] !== option4 || !["requires", "incompatible_with"].includes(constraint.field) || !namesOption(stack, constraint) || maybe.has(constraint.element))
-            continue;
-          const isSelected = play.has(constraint.element) && selection.options(constraint.element).has(constraint.option);
-          const location4 = context.at(constraint.file, constraint.pointer);
-          if (constraint.field === "requires" && !isSelected)
-            emit("MISSING_REQUIRED_OPTION", `${selects}, which requires \`${constraint.written}\`, and it isn't selected`, at2, [...related, location4]);
-          if (constraint.field === "incompatible_with" && isSelected)
-            emit("INCOMPATIBLE_OPTIONS", `${selects}, which is incompatible with \`${constraint.written}\`, selected too`, at2, [...related, location4]);
-        }
       }
-    }
-  return found;
-}
-
-// node_modules/@astra-spec/sdk/dist/engine/rules/driving.js
-var DRIVING_CODES = /* @__PURE__ */ new Set([
-  "DUPLICATE_ELEMENT",
-  "LOOPING_KEY",
-  "MISSING_DECISION",
-  "UNKNOWN_PIN_UNIVERSE",
-  "NOT_BUILT_IN_UNIVERSE",
-  "UNDRIVEN_DECLARATION",
-  "RESULT_IN_TWO_PLACES",
-  "PIN_NOT_BUILT"
-]);
-function checkDriving(context) {
-  const found = [], stack = context.stack;
-  const emit = (code4, message, entry, related = []) => found.push(context.diagnostic(code4, message, context.at(entry.file, entry.pointer, entry.key), related));
-  for (const [member, analysis] of stack.determined()) {
-    const building2 = built(context.driven.get(member.identity) ?? [], member.identity);
-    for (const universe of ownUniverses(stack, member.identity)) {
-      const own17 = context.written.get(universe) ?? [], selection = context.selections.get(universe), inherited = selection?.inherited ?? [], inheritedKeys = new Set(inherited.map((e) => e.key)), standing = /* @__PURE__ */ new Map();
-      for (const entry of [...inherited].reverse())
-        if (entry.element)
-          standing.set(entry.element, entry);
-      for (const key2 of own17) {
-        const loop = looping(key2);
-        if (loop)
-          emit("LOOPING_KEY", `\`${key2.key}\` goes through a declaration leading back: key the decision as \`${unlooped(key2)}\``, key2);
-        if (!key2.element)
-          continue;
-        const other = standing.get(key2.element);
-        if (!other) {
-          standing.set(key2.element, key2);
-          continue;
-        }
-        if (other !== key2 && !inheritedKeys.has(key2.key))
-          emit("DUPLICATE_ELEMENT", `\`${key2.key}\` and \`${other.key}\` spell one decision, which a universe sets under one key`, key2, [context.at(other.file, other.pointer, other.key)]);
-      }
-      if (selection) {
-        const written2 = analysis.universes[universe.id], pointer2 = Object.keys(written2.decisions).length ? ["universes", universe.id, "decisions"] : ["universes", universe.id];
-        for (const [identity2, chains] of building2)
-          for (const id of Object.keys(stack.analysis(identity2).decisions)) {
-            const decision = stack.element(identity2, "decision", id);
-            if (context.used(universe).has(decision) && !selection.options(decision).size) {
-              const spelled = [...(chains[0] ?? []).map((d) => d.id), id].join(".");
-              found.push(context.diagnostic("MISSING_DECISION", `\`${universe.id}\` selects nothing for \`${spelled}\`, which it uses`, context.at(member.identity, pointer2)));
-            }
-          }
-      }
-    }
-  }
-  for (const entry of stack.resolutions) {
-    if (entry.pin !== void 0 && entry.element && !Object.hasOwn(stack.analysis(entry.file).universes, entry.pin) && !context.pins.get(entry))
-      emit("UNKNOWN_PIN_UNIVERSE", `the pin #${entry.pin} of \`${entry.written}\` names no universe`, entry);
-    if (entry.pin === void 0 || !entry.element || entry.element.kind === "input" || context.onCycle(entry.element) || !["inputs", "case", "artifact"].includes(entry.field))
-      continue;
-    const universe = context.pins.get(entry);
-    if (!universe || !context.selections.get(universe))
-      continue;
-    if (context.built(entry.element, universe) === false)
-      emit("PIN_NOT_BUILT", `\`${entry.written}\` pins an output or switch that isn't built in \`${universe.id}\``, entry);
-  }
-  for (const pin of context.runs.get(stack.root).pins) {
-    const universe = pin.universe, selection = context.selections.get(universe);
-    if (!selection)
-      continue;
-    const analyses = built(context.driven.get(universe.analysis) ?? [], universe.analysis), used = context.used(universe), maybe = context.maybe(universe);
-    const unset = [...pin.uses].filter((d) => analyses.has(d.analysis) && !used.has(d) && !maybe.has(d) && !selection.options(d).size);
-    if (unset.length)
-      emit("PIN_NOT_BUILT", `\`${pin.entry.written}\` reaches decisions that \`${universe.id}\` neither sets nor uses`, pin.entry);
-  }
-  const uses = /* @__PURE__ */ new Map();
-  for (const [entry, universe] of context.building.reads) {
-    const element5 = entry.element;
-    if (!universe || !element5 || element5.analysis === entry.file || !context.selections.get(universe) || context.onCycle(element5) || context.unsettledIn(universe).has(element5.analysis) || entry.file === universe.analysis && context.unsettledThrough(entry))
-      continue;
-    if (["decisions", "switch"].includes(entry.field) || element5.kind === "switch" || context.perUniverse.has(element5)) {
-      const all9 = uses.get(entry) ?? [];
-      if (!all9.includes(universe))
-        all9.push(universe);
-      uses.set(entry, all9);
-    }
-  }
-  for (const [entry, universes] of uses) {
-    const element5 = entry.element;
-    const missing2 = universes.filter((u2) => !context.building.universes.get(u2)?.has(element5.analysis));
-    if (missing2.length)
-      emit("NOT_BUILT_IN_UNIVERSE", `\`${entry.written}\` uses another analysis where that analysis isn't built`, entry);
-    const theirs = universes.filter((u2) => u2.analysis === entry.file), driven2 = context.driven.get(entry.file) ?? [];
-    if (theirs.length && !driven2.some((chain) => chainKey(chain) === chainKey(entry.chain)))
-      emit("UNDRIVEN_DECLARATION", `\`${entry.written}\` goes through a declaration this file's universes don't drive`, entry);
-  }
-  const seen = /* @__PURE__ */ new Set();
-  for (const planned of context.building.planned.values())
-    if (planned.universe && !context.onCycle(planned.output)) {
-      for (let i = 0; i < planned.chains.length; i++)
-        for (let j = i + 1; j < planned.chains.length; j++) {
-          const one8 = planned.chains[i], two = planned.chains[j], key2 = JSON.stringify([
-            planned.output.key,
-            chainKey(one8),
-            chainKey(two)
-          ]);
-          if (seen.has(key2))
-            continue;
-          seen.add(key2);
-          const firsts = [
-            one8.find((d) => !two.includes(d)),
-            two.find((d) => !one8.includes(d))
-          ];
-          if (!firsts[0] || !firsts[1])
-            continue;
-          for (let k = 0; k < 2; k++) {
-            const first = firsts[k], other = firsts[1 - k];
-            found.push(context.diagnostic("RESULT_IN_TWO_PLACES", `the result of \`${planned.output.id}\` has two names through two driven chains`, context.at(first.owner, ["analyses", first.id]), [context.at(other.owner, ["analyses", other.id])]));
-          }
-        }
     }
   return found;
 }
@@ -32470,40 +31953,19 @@ function checkDriving(context) {
 var COMMIT_CODES = /* @__PURE__ */ new Set([
   "COMMIT_NOT_FOUND",
   "COMMIT_NOT_ANCESTOR",
-  "REMOTE_UNREACHABLE",
-  "DECLARED_ANALYSIS_INVALID"
+  "REMOTE_UNREACHABLE"
 ]);
 var checked = /* @__PURE__ */ new Set([
   ...BASIC_CODES,
   ...INPUT_CODES,
   ...UNIVERSE_CODES,
-  ...DRIVING_CODES,
+  "MISSING_TOP_ANALYSIS",
   ...COMMIT_CODES,
   "NOT_IN_REPOSITORY",
   "UNSUPPORTED_SPEC_VERSION"
 ]);
 function unchecked() {
   return [...rules.values()].filter((rule) => rule.layer === "validator" && !checked.has(rule.code)).map((rule) => rule.code);
-}
-function locationKey(at2) {
-  return [
-    at2.file,
-    at2.pointer,
-    at2.line ?? null,
-    at2.column ?? null,
-    at2.key ?? null,
-    at2.commit ?? null,
-    at2.url ?? null
-  ];
-}
-function diagnosticKey(d) {
-  return JSON.stringify([
-    d.code,
-    d.level,
-    d.message,
-    locationKey(d.location),
-    d.related.map(locationKey)
-  ]);
 }
 function compare(a2, b) {
   const x = a2.location, y = b.location;
@@ -32545,79 +32007,34 @@ function unreachable(stack, declaration) {
         found.set(JSON.stringify(inner2.unreachable), inner2.unreachable);
   return [...found.values()];
 }
-async function validated(reader, folder, provider) {
-  const cached = /* @__PURE__ */ new Map(), active = /* @__PURE__ */ new Set();
-  async function judge(reader2, folder2) {
-    const key2 = JSON.stringify([reader2.id, folder2]), file = folder2 ? `${folder2}/astra.yaml` : "astra.yaml";
-    const held = cached.get(key2);
-    if (held)
-      return held;
-    if (active.has(key2))
-      return {
-        report: {
-          root: file,
-          valid: true,
-          diagnostics: [],
-          unchecked: [],
-          schema_version: VALIDATION_REPORT_SCHEMA_VERSION
-        }
-      };
-    active.add(key2);
-    const loaded = await bind(reader2, folder2, provider), found = [...loaded.diagnostics];
-    let context;
-    if (!reader2.repo)
-      found.push(diagnostic("NOT_IN_REPOSITORY", "the analysis's folder isn't in the working tree of a git repository: make one with git init, or move the analysis into one", { file, pointer: "" }));
+async function validated(reader, provider) {
+  const file = "astra.yaml";
+  let context;
+  const diagnostics = [];
+  if (reader.repo && (await reader.stat(file))?.kind !== "file") {
+    diagnostics.push(diagnostic("MISSING_TOP_ANALYSIS", "The repository root holds no astra.yaml file", { file, pointer: "" }));
+  } else {
+    const loaded = await bind(reader, provider);
+    diagnostics.push(...loaded.diagnostics);
+    if (!reader.repo)
+      diagnostics.push(diagnostic("NOT_IN_REPOSITORY", "The analysis's folder is outside a git repository", { file, pointer: "" }));
     else if (loaded.stack) {
       context = new Context(loaded.stack);
-      const own17 = [
-        ...checkBasic(context),
-        ...await checkInputs(context),
-        ...checkUniverses(context),
-        ...checkDriving(context)
-      ];
-      const commitFound = await checkCommits(context, judge);
-      const judgedKeys = new Set(commitFound.map(diagnosticKey));
-      const leading = /* @__PURE__ */ new Map();
-      for (const [member] of context.stack.determined())
-        if (member.identity.commit === context.stack.root.commit) {
-          for (const declaration of member.declarations.values())
-            if (declaration.declared.commit !== void 0) {
-              const at2 = context.at(member.identity, [
-                "analyses",
-                declaration.id
-              ]);
-              for (const identity2 of through(context.stack, declaration)) {
-                const inner2 = context.stack.analyses.get(identity2), key3 = JSON.stringify([inner2.file, identity2.commit]);
-                const places2 = leading.get(key3) ?? [];
-                places2.push(at2);
-                leading.set(key3, places2);
-              }
-            }
-        }
-      for (const item of own17) {
-        const related = leading.get(JSON.stringify([item.location.file, item.location.commit]));
-        found.push(item.level === "error" && related?.length && !judgedKeys.has(diagnosticKey(item)) ? { ...item, related: [...item.related, ...related] } : item);
-      }
-      found.push(...commitFound);
+      diagnostics.push(...checkBasic(context), ...await checkInputs(context), ...checkUniverses(context), ...await checkCommits(context));
     }
-    const diagnostics = [
-      ...new Map(found.map((d) => [diagnosticKey(d), d])).values()
-    ].sort(compare);
-    const report = {
+  }
+  return {
+    context,
+    report: {
       root: file,
       valid: diagnostics.every((d) => d.level !== "error"),
-      diagnostics,
+      diagnostics: diagnostics.sort(compare),
       unchecked: unchecked(),
       schema_version: VALIDATION_REPORT_SCHEMA_VERSION
-    };
-    const result = { report, ...context ? { context } : {} };
-    active.delete(key2);
-    cached.set(key2, result);
-    return result;
-  }
-  return judge(reader, folder);
+    }
+  };
 }
-async function checkCommits(context, judge) {
+async function checkCommits(context) {
   const out = [], stack = context.stack;
   for (const [member] of stack.determined())
     for (const declaration of member.declarations.values()) {
@@ -32629,8 +32046,8 @@ async function checkCommits(context, judge) {
         continue;
       }
       const got = declaration.unreachable?.[1] !== declared.commit;
-      if (declared.path !== void 0 && got) {
-        const { repository } = await member.reader.holding(member.identity.folder);
+      if (declared.path !== void 0 && got && declaration.folder === "") {
+        const repository = member.reader.repo;
         const descendant = member.identity.commit ?? await repository.head();
         if (descendant && !await repository.isAncestor(declared.commit, descendant))
           out.push(context.diagnostic("COMMIT_NOT_ANCESTOR", `\`${declared.commit}\` isn't an ancestor of ${member.identity.commit === void 0 ? "HEAD" : "the commit this file is in"}, \`${descendant}\``, context.at(member.identity, [
@@ -32643,19 +32060,18 @@ async function checkCommits(context, judge) {
       if (member.identity.commit === stack.root.commit)
         for (const [url, commit] of missing2)
           out.push(context.diagnostic("REMOTE_UNREACHABLE", `the commit \`${commit}\` can't be fetched from \`${url ?? "a submodule with no URL"}\``, context.at(member.identity, ["analyses", declaration.id])));
-      if (missing2.length || !declaration.reached)
-        continue;
-      const inner2 = stack.analyses.get(declaration.reached);
-      const result = await judge(inner2.reader, inner2.identity.folder);
-      if (result.report.diagnostics.some((d) => d.code === "UNSUPPORTED_SPEC_VERSION" && d.location.file === inner2.file && d.location.commit === inner2.identity.commit))
-        continue;
-      const broken = result.report.diagnostics.filter((d) => d.level === "error");
-      if (broken.length) {
-        out.push(context.diagnostic("DECLARED_ANALYSIS_INVALID", `\`${declaration.id}\` names an analysis that isn't valid at its commit: it breaks ${[...new Set(broken.map((d) => d.code))].sort().join(", ")}`, context.at(member.identity, ["analyses", declaration.id]), broken.map((d) => d.location)));
-        out.push(...broken);
-      }
     }
   return out;
+}
+
+// node_modules/@astra-spec/sdk/dist/sources/helpers.js
+function relativePath(from2, to) {
+  const source2 = from2 === "." || from2 === "" ? [] : from2.split("/");
+  const target = to === "." || to === "" ? [] : to.split("/");
+  let common2 = 0;
+  while (common2 < source2.length && source2[common2] === target[common2])
+    common2 += 1;
+  return [...source2.slice(common2).map(() => ".."), ...target.slice(common2)].join("/") || ".";
 }
 
 // node_modules/@astra-spec/sdk/dist/engine/resolve.js
@@ -32682,69 +32098,28 @@ function selected(entries, selection) {
     selection && e.element ? [...selection.options(e.element)].sort()[0] : void 0
   ]));
 }
-function relativePath(from2, to) {
-  const a2 = from2.split("/").filter((x) => x && x !== "."), b = to.split("/").filter((x) => x && x !== ".");
-  let common2 = 0;
-  while (common2 < a2.length && common2 < b.length && a2[common2] === b[common2])
-    common2++;
-  return [...a2.slice(common2).map(() => ".."), ...b.slice(common2)].join("/") || ".";
-}
-function keys(stack) {
-  const chains = /* @__PURE__ */ new Map([[stack.root, []]]);
-  let reached = [stack.root];
-  while (reached.length) {
-    const found = /* @__PURE__ */ new Map();
-    for (const owner of reached)
-      for (const [id, d] of stack.analyses.get(owner).declarations) {
-        const target = d.reached;
-        if (!target)
-          continue;
-        const chain = [...chains.get(owner), id];
-        const old = found.get(target);
-        if (!chains.has(target) && (!old || chain.join(".") < old.join(".")))
-          found.set(target, chain);
-      }
-    for (const [k, v] of found)
-      chains.set(k, v);
-    reached = [...found.keys()];
-  }
-  return new Map([...chains].map(([id, c]) => [id, c.join(".")]));
-}
-function ordered(context) {
-  const all9 = context.building.planned, found = /* @__PURE__ */ new Map(), visiting = /* @__PURE__ */ new Set();
-  function visit2(at2) {
-    if (found.has(at2))
-      return;
-    if (visiting.has(at2))
-      throw new Error("Cyclic planned results");
-    const planned = all9.get(at2);
-    if (!planned)
-      throw new Error("Missing planned dependency");
-    visiting.add(at2);
-    for (const [, through2] of reads(context, planned))
-      if (through2.target.kind === "output")
-        visit2(context.stack.at(through2.target, through2.universe));
-    found.set(at2, planned);
-    visiting.delete(at2);
-  }
-  for (const at2 of all9.keys())
-    visit2(at2);
-  return found;
-}
 var ref = (key2, collection, id) => [key2, collection, id].filter(Boolean).join(".");
-function fromRoot(stack, identity2, path2) {
-  return identity2.commit !== stack.root.commit ? path2 || "." : relativePath(stack.root.folder, path2);
-}
 var defined = (value) => Object.fromEntries(Object.entries(value).filter(([, v]) => v !== void 0));
+var resources = (r) => r && defined({
+  cpus: r.cpus,
+  memory: r.memory,
+  time_limit: r.time_limit,
+  disk: r.disk,
+  gpus: r.gpus
+});
+var quote = (q2) => q2 && defined({ exact: q2.exact, prefix: q2.prefix, suffix: q2.suffix });
+var fragment = (f) => f && defined({ value: f.value, conforms_to: f.conforms_to });
 var Builder = class {
   context;
   keys;
   ids;
+  commits;
   stack;
-  constructor(context, keys3, ids) {
+  constructor(context, keys2, ids, commits) {
     this.context = context;
-    this.keys = keys3;
+    this.keys = keys2;
     this.ids = ids;
+    this.commits = commits;
     this.stack = context.stack;
   }
   ref(e) {
@@ -32762,7 +32137,7 @@ var Builder = class {
     const s3 = this.stack, key2 = this.keys.get(identity2), m = s3.analyses.get(identity2), a2 = s3.analysis(identity2);
     return defined({
       key: key2,
-      folder: fromRoot(s3, identity2, identity2.folder),
+      folder: identity2.folder || ".",
       commit: this.commit(identity2),
       label: a2.label,
       description: a2.description,
@@ -32770,7 +32145,7 @@ var Builder = class {
       declares: Object.fromEntries([...m.declarations].filter(([, d]) => d.reached).map(([id, d]) => [id, this.keys.get(d.reached)])),
       inputs: Object.entries(a2.inputs).map(([id, e]) => defined({
         ref: ref(key2, "inputs", id),
-        path: fromRoot(s3, identity2, inputPath(s3, s3.element(identity2, "input", id))),
+        path: inputPath(s3, s3.element(identity2, "input", id)),
         label: e.label,
         description: e.description,
         tags: e.tags
@@ -32789,11 +32164,11 @@ var Builder = class {
         rationale: e.rationale,
         tags: e.tags
       })),
-      outputs: Object.entries(a2.outputs).filter(([, o]) => !isSwitch(o)).map(([id]) => this.output(s3.element(identity2, "output", id))),
+      outputs: Object.keys(a2.outputs).map((id) => this.output(s3.element(identity2, "output", id))),
       prior_insights: this.insights(identity2, "prior_insights", a2.prior_insights),
       findings: this.insights(identity2, "findings", a2.findings),
       universes: ownUniverses(s3, identity2).map((u2) => this.universe(u2)),
-      switches: Object.entries(a2.outputs).filter(([, o]) => isSwitch(o)).map(([id]) => this.switch(s3.element(identity2, "switch", id)))
+      switches: Object.keys(a2.switches).map((id) => this.switch(s3.element(identity2, "switch", id)))
     });
   }
   output(e) {
@@ -32805,11 +32180,11 @@ var Builder = class {
       label: o.label,
       description: o.description,
       tags: o.tags,
-      resources: o.recipe?.resources,
-      inputs: (this.context.written.get(e) ?? []).filter((x) => x.field === "inputs").map((x) => this.reference(x)),
+      resources: resources(o.recipe.resources),
       decisions: [
         ...new Set((this.context.written.get(e) ?? []).filter((x) => x.field === "decisions" && x.element).map((x) => this.ref(x.element)))
-      ]
+      ],
+      inputs: (this.context.written.get(e) ?? []).filter((x) => x.field === "inputs").map((x) => this.reference(x))
     });
   }
   reference(entry) {
@@ -32830,7 +32205,7 @@ var Builder = class {
   }
   universe(e) {
     const o = this.stack.analysis(e.analysis).universes[e.id], selection = this.context.selections.get(e);
-    const chosen = [...this.context.used(e)].map((d) => [this.ref(d), [...selection.options(d)].sort()[0]]).sort(([a2], [b]) => a2 < b ? -1 : a2 > b ? 1 : 0);
+    const chosen = selection.entries.map((entry) => [this.ref(entry.element), entry.option]).sort(([a2], [b]) => a2 < b ? -1 : a2 > b ? 1 : 0);
     return defined({
       ref: this.ref(e),
       selection: Object.fromEntries(chosen),
@@ -32855,13 +32230,13 @@ var Builder = class {
         return defined({
           doi: v.doi,
           version: v.version,
-          quote: v.quote,
-          location: v.location,
-          artifact: v.artifact,
-          bindings,
           cites: bindings && [
             ...new Set(bindings.flatMap((b) => b.result === void 0 ? [] : [b.result]))
-          ]
+          ],
+          quote: quote(v.quote),
+          location: fragment(v.location),
+          artifact: v.artifact,
+          bindings
         });
       }),
       label: e.label,
@@ -32873,33 +32248,35 @@ var Builder = class {
   bindings(identity2, pointer2) {
     const entry = this.stack.resolutions.find((e2) => e2.field === "artifact" && e2.file === identity2 && JSON.stringify(e2.pointer) === JSON.stringify(pointer2));
     const e = entry.element;
-    const universes = entry.pin === void 0 && (e.kind === "switch" || this.context.perUniverse.has(e)) ? ownUniverses(this.stack, this.stack.root) : [this.context.pins.get(entry)];
+    const universes = entry.pin === void 0 && this.context.perUniverse.has(e) ? ownUniverses(this.stack, this.stack.identity("", identity2.commit)) : [this.context.pins.get(entry)];
     return universes.map((u2) => {
-      const through2 = this.context.meaning.through(entry, u2);
+      const target = this.context.perUniverse.has(e) ? u2 : void 0;
       return defined({
         universe: u2 && this.ref(u2),
-        output: through2 && this.ref(through2.target),
-        target_universe: through2?.universe && this.ref(through2.universe),
-        result: through2 && this.ids.get(this.stack.at(through2.target, through2.universe))
+        output: this.ref(e),
+        target_universe: target && this.ref(target),
+        result: this.ids.get(this.stack.at(e, target))
       });
     });
   }
   result(planned) {
-    const s3 = this.stack, output2 = planned.output, folder = output2.analysis.folder, own17 = places(s3, planned), here = /* @__PURE__ */ new Set([planned.owner.commit, output2.analysis.commit]), sources = [], given = /* @__PURE__ */ Object.create(null);
+    const s3 = this.stack, output2 = planned.output, folder = output2.analysis.folder, own17 = place(s3, planned), here = /* @__PURE__ */ new Set([output2.analysis.commit]), sources = [], given = /* @__PURE__ */ Object.create(null);
     for (const [entry, through2] of reads(this.context, planned)) {
       const target = through2.target;
-      let path2, at2;
+      let path2;
       if (target.kind === "input") {
         sources.push({ entry: entry.written, input: this.ref(target) });
         path2 = inputPath(s3, target);
-        at2 = target.analysis.commit;
       } else {
-        const key2 = s3.at(target, through2.universe), read3 = this.context.building.planned.get(key2);
+        const key2 = s3.at(target, through2.universe);
         sources.push({ entry: entry.written, result: this.ids.get(key2) });
-        path2 = places(s3, read3)[0].bytes;
-        at2 = read3.owner.commit;
+        path2 = place(s3, { output: target, universe: through2.universe }).bytes;
       }
-      here.add(at2);
+      const at2 = target.analysis.commit;
+      if (at2 !== void 0 && at2 !== s3.root.commit && this.commits !== void 0)
+        path2 = join2(this.commits, `${at2}/${path2}`);
+      else
+        here.add(at2);
       given[entry.written] = relativePath(folder, path2);
     }
     let command;
@@ -32908,21 +32285,19 @@ var Builder = class {
       command = fill(recipe.command, {
         inputs: given,
         decisions: selected(this.context.written.get(output2) ?? [], planned.universe ? this.context.selections.get(planned.universe) : void 0),
-        output: relativePath(folder, own17[0].bytes)
+        output: relativePath(folder, own17.bytes)
       });
     }
     return defined({
       id: this.ids.get(s3.at(output2, planned.universe)),
       output: this.ref(output2),
-      places: own17.map((p5) => ({
-        address: p5.address,
-        record_path: fromRoot(s3, planned.owner, p5.record),
-        file_path: fromRoot(s3, planned.owner, p5.bytes)
-      })),
+      places: [
+        { address: own17.address, record_path: own17.record, file_path: own17.bytes }
+      ],
       universe: planned.universe ? this.ref(planned.universe) : void 0,
       inputs: sources,
       command,
-      commit: this.commit(planned.owner)
+      commit: this.commit(output2.analysis)
     });
   }
 };
@@ -32943,91 +32318,84 @@ function commandPaths(command) {
       found.push(word);
   return found;
 }
-async function notes(context) {
-  const s3 = context.stack, result = [], editable = [...s3.determined()].filter(([m]) => m.identity.commit === s3.root.commit), read3 = new Set(context.building.reads.map(([e]) => e));
-  for (const [e, u2] of context.pins)
-    if (u2 && e.file.commit === s3.root.commit && read3.has(e) && !Object.hasOwn(s3.analysis(e.file).universes, e.pin))
-      result.push(note(context, "FALLBACK_PIN", `\`${e.written}\` names \`${e.pin}\` of \`${identityName(u2.analysis)}\` only because this file has no universe \`${e.pin}\`: adding one, or an import of that id, would change what it names`, e.file, e.pointer));
-  const planned = new Set([...context.building.planned.keys()].map(([e]) => e)), cased = /* @__PURE__ */ new Map();
-  for (const e of s3.resolutions)
-    if (e.field === "case" && e.file === s3.root && e.element && !cased.has(e.element))
-      cased.set(e.element, e.owner);
-  for (const [m, a2] of editable)
-    for (const [id, o] of Object.entries(a2.outputs)) {
-      const e = s3.element(m.identity, "output", id);
-      if (isSwitch(o) || planned.has(e))
-        continue;
-      const sw = cased.get(e);
-      const why = m.identity !== s3.root ? "no planned result reads it and the root's evidence doesn't cite it" : sw ? `only a case of \`${sw.id}\` names it, so it is planned only where something planned reads it, and nothing does` : !ownUniverses(s3, s3.root).length ? "it is built per universe and the root has no universes" : "it is built in none of the root's universes";
-      result.push(note(context, "UNPLANNED_OUTPUT", `\`${id}\` has no planned result: ${why}, so a check of the root never covers it`, m.identity, ["outputs", id]));
-    }
-  const reached = context.building.run, reads_ = new Set(reached.reads.filter(([e]) => e.field === "inputs" || e.field === "case").filter(([e]) => e.element).map(([e, u2]) => s3.at(e.element, u2))), causes = /* @__PURE__ */ new Map();
-  for (const [e, u2] of reached.reached.keys()) {
-    if (!u2 || e.kind === "switch" && reads_.has(s3.at(e, u2)))
-      continue;
-    const cause = context.meaning.cause(e, u2);
-    if (cause) {
-      const key2 = JSON.stringify([e.key, cause.switch.key, cause.option]);
-      const found = causes.get(key2) ?? {
-        output: e,
-        switch: cause.switch,
-        option: cause.option,
-        universes: []
-      };
-      found.universes.push(u2);
-      causes.set(key2, found);
+function notes(context, identified2) {
+  const s3 = context.stack, result = [], editable = [...s3.determined()].filter(([m]) => m.identity.commit === s3.root.commit);
+  const outputs = new Set([...identified2.values()].map((r) => r.output));
+  const universes = ownUniverses(s3, s3.root);
+  for (const [member, analysis] of editable) {
+    for (const id of Object.keys(analysis.outputs)) {
+      if (!outputs.has(s3.element(member.identity, "output", id)))
+        result.push(note(context, "UNPLANNED_OUTPUT", universes.length ? `\`${id}\` has no result in any universe` : `\`${id}\` has no result: the top has no universes`, member.identity, ["outputs", id]));
     }
   }
-  for (const { output: output2, switch: sw, option: option4, universes } of causes.values()) {
-    const whose = sw.analysis === output2.analysis ? "" : ` of \`${identityName(sw.analysis)}\``;
-    const which = sw === output2 ? "it" : `\`${sw.id}\`${whose}`;
-    result.push(note(context, "NOT_BUILT", `\`${output2.id}\` isn't built in ${context.named(universes, output2.analysis)}: ${which} has no case there for \`${option4}\`, the option its decision selects`, output2.analysis, ["outputs", output2.id]));
+  const named = new Set(s3.resolutions.filter((e) => e.field === "inputs" || e.field === "case").map((e) => e.element));
+  for (const [member, analysis] of editable) {
+    const elements2 = [
+      ...Object.keys(analysis.outputs).map((id) => s3.element(member.identity, "output", id)),
+      ...Object.keys(analysis.switches).map((id) => s3.element(member.identity, "switch", id)).filter((e) => !named.has(e))
+    ];
+    for (const element5 of elements2) {
+      const causes = /* @__PURE__ */ new Map();
+      for (const u2 of universes) {
+        const cause = context.meaning.cause(element5, u2);
+        if (!cause)
+          continue;
+        const key2 = JSON.stringify([cause.switch.key, cause.option]);
+        const group = causes.get(key2) ?? {
+          sw: cause.switch,
+          option: cause.option,
+          universes: []
+        };
+        group.universes.push(u2);
+        causes.set(key2, group);
+      }
+      for (const { sw, option: option4, universes: universes2 } of causes.values()) {
+        const whose = sw.analysis === element5.analysis ? "" : ` of \`${identityName(sw.analysis)}\``;
+        const which = sw === element5 ? "it" : `\`${sw.id}\`${whose}`;
+        result.push(note(context, "NOT_BUILT", `\`${element5.id}\` has no result in ${context.named(universes2, s3.root)}: ${which} has no case for \`${option4}\` there`, element5.analysis, [element5.kind === "switch" ? "switches" : "outputs", element5.id]));
+      }
+    }
   }
-  for (const [m, a2] of editable)
+  for (const [m, a2] of editable) {
+    const inner2 = subAnalyses(s3, m.identity);
     for (const [id, o] of Object.entries(a2.outputs)) {
-      if (!o.recipe)
-        continue;
-      const named = [];
+      const named2 = [];
       for (const path2 of commandPaths(o.recipe.command)) {
         const inside = join2("", path2);
         if (inside === void 0) {
-          named.push(`\`${path2}\`, outside its analysis's folder`);
+          named2.push(`\`${path2}\`, outside its analysis's folder`);
           continue;
         }
-        const parts = inside.split("/").slice(0, -1);
-        for (let count2 = 1; count2 <= parts.length; count2++) {
-          const inner2 = [m.identity.folder, ...parts.slice(0, count2)].filter(Boolean).join("/");
-          if ((await m.reader.stat(`${inner2}/astra.yaml`))?.kind === "file") {
-            named.push(`\`${path2}\`, inside \`${inner2}\`, which holds an analysis of its own`);
-            break;
-          }
-        }
+        const sub2 = inner2.find((folder) => liesInside(join2(m.identity.folder, inside), folder));
+        if (sub2)
+          named2.push(`\`${path2}\`, in the sub-analysis \`${sub2}\``);
       }
-      if (named.length)
-        result.push(context.diagnostic("CODE_OUTSIDE_ANALYSIS", `the command names ${named.join("; ")}: a recipe should run only code tracked in its analysis's folder, outside every folder below it that holds an analysis of its own, or that its output's inputs give it`, context.at(m.identity, ["outputs", id, "recipe", "command"])));
+      if (named2.length)
+        result.push(context.diagnostic("CODE_OUTSIDE_ANALYSIS", `the command names ${named2.join("; ")}: a recipe should run only code from its own folder or its inputs`, context.at(m.identity, ["outputs", id, "recipe", "command"])));
     }
+  }
   return result;
 }
-async function resolve(context) {
-  const s3 = context.stack, ks = keys(s3), all9 = ordered(context), ids = /* @__PURE__ */ new Map();
+async function resolve(context, commits) {
+  const s3 = context.stack, ks = s3.keys(), all9 = identified(context), ids = /* @__PURE__ */ new Map();
   for (const [at2, p5] of all9) {
-    const address = places(s3, p5)[0].address, key2 = ks.get(p5.owner);
-    ids.set(at2, key2 ? `${key2}:${address}` : address);
+    const address = place(s3, p5).address, key2 = ks.get(p5.output.analysis);
+    ids.set(at2, key2 ? `${key2}.${address}` : address);
   }
-  const builder = new Builder(context, ks, ids), head2 = await s3.analyses.get(s3.root).reader.repo.head();
+  const builder = new Builder(context, ks, ids, commits), head2 = await s3.analyses.get(s3.root).reader.repo.head();
   const analysis = defined({
     spec_version: s3.analysis(s3.root).spec_version,
     head: head2,
     analyses: [...ks.keys()].sort((a2, b) => ks.get(a2) < ks.get(b) ? -1 : ks.get(a2) > ks.get(b) ? 1 : 0).map((i) => builder.analysis(i)),
     results: [...all9.values()].map((p5) => builder.result(p5)),
-    notes: await notes(context),
+    notes: notes(context, all9),
     schema_version: RESOLVED_ANALYSIS_SCHEMA_VERSION
   });
   return {
     context,
     analysis,
     keys: ks,
-    planned: new Map([...all9].map(([at2, p5]) => [ids.get(at2), p5]))
+    results: new Map([...all9].map(([at2, p5]) => [ids.get(at2), p5]))
   };
 }
 
@@ -33038,7 +32406,7 @@ var worst = (states) => {
 };
 var sameDigest = (a2, b) => a2 !== void 0 && b !== void 0 && a2.content_hash === b.content_hash && a2.size === b.size;
 var same = (a2, b) => JSON.stringify(a2) === JSON.stringify(b);
-var listed2 = (items) => items.length ? `[${items.map((x) => `\`${x}\``).join(", ")}]` : "none";
+var listed = (items) => items.length ? `[${items.map((x) => `\`${x}\``).join(", ")}]` : "none";
 var option = (value) => value === void 0 ? "nothing" : `\`${value}\``;
 var location = (member, path2) => ({
   file: path2,
@@ -33051,32 +32419,20 @@ async function checkStatus(resolved, provider) {
   const statuses = /* @__PURE__ */ Object.create(null);
   const read3 = new Set(resolved.analysis.results.flatMap((r) => r.inputs.flatMap((s3) => s3.result === void 0 ? [] : [s3.result])));
   for (const result of resolved.analysis.results) {
-    const planned = resolved.planned.get(result.id);
-    const each2 = [];
-    for (const place of places(resolved.context.stack, planned)) {
-      each2.push(await checker.place(result, planned, place, statuses, planned.owner.commit === void 0 || read3.has(result.id)));
-    }
-    const held = each2.flatMap((s3) => s3.bytes === void 0 ? [] : [s3.bytes]);
-    const bytes = held.find((b) => b.state === "absent") ?? held[0];
-    statuses[result.id] = {
-      state: worst(each2.map((s3) => s3.state)),
-      ...bytes === void 0 ? {} : { bytes },
-      ...each2.length && each2.every((s3) => s3.record !== void 0) ? { record: each2[0].record } : {},
-      why: each2.flatMap((s3) => s3.why),
-      stale_inputs: [...new Set(each2.flatMap((s3) => s3.stale_inputs))]
-    };
+    const planned = resolved.results.get(result.id);
+    statuses[result.id] = await checker.place(result, planned, place(resolved.context.stack, planned), statuses, planned.output.analysis.commit === void 0 || read3.has(result.id));
   }
   const evidence = [];
   for (const analysis of resolved.analysis.analyses) {
     const identity2 = [...resolved.keys].find(([, key2]) => key2 === analysis.key)[0];
     for (const insight of [...analysis.prior_insights, ...analysis.findings]) {
       for (const [index3, item] of insight.evidence.entries()) {
-        if (item.cites === void 0 || analysis.key !== "" && item.cites.length === 0)
+        if (item.cites === void 0 || analysis.commit !== void 0 && item.cites.length === 0)
           continue;
         const state = worst(item.cites.map((id2) => statuses[id2].state));
         const collection = insight.kind === "finding" ? "findings" : "prior_insights";
         const id = insight.ref.slice(insight.ref.lastIndexOf(".") + 1);
-        const what = item.cites.length ? `cites ${item.cites.map((x) => `\`${x}\``).join(", ")}: ${item.cites.length === 1 ? "it is" : "one of them is"} ${state}` : "cites no result: none is planned for it in a universe of the root";
+        const what = item.cites.length ? `cites ${item.cites.map((x) => `\`${x}\``).join(", ")}: ${item.cites.length === 1 ? "it is" : "one of them is"} ${state}` : `cites no result: \`${item.artifact}\` has none`;
         evidence.push({
           insight: insight.ref,
           index: index3,
@@ -33095,7 +32451,7 @@ async function checkStatus(resolved, provider) {
     }
   }
   const inputs = /* @__PURE__ */ Object.create(null);
-  for (const [identity2, key2] of [...resolved.keys].sort((a2, b) => a2[1].localeCompare(b[1]))) {
+  for (const [identity2, key2] of [...resolved.keys].sort(([, a2], [, b]) => a2 < b ? -1 : a2 > b ? 1 : 0)) {
     const analysis = resolved.context.stack.analysis(identity2);
     for (const id of Object.keys(analysis.inputs)) {
       const element5 = resolved.context.stack.element(identity2, "input", id);
@@ -33139,44 +32495,44 @@ var Checker = class {
     }
     return result;
   }
-  async place(result, planned, place, statuses, hasBytes) {
-    const member = this.context.stack.analyses.get(planned.owner);
-    const at2 = location(member, place.record);
+  async place(result, planned, place2, statuses, hasBytes) {
+    const member = this.context.stack.analyses.get(planned.output.analysis);
+    const at2 = location(member, place2.record);
     const why = [];
     let state = "missing", record2;
     let stale = [];
-    const entry = await member.reader.stat(place.record);
+    const entry = await member.reader.stat(place2.record);
     if (!entry || entry.kind !== "file") {
-      why.push(diagnostic("MISSING_RECORD", `no record is at ${place.record}: build \`${place.address}\`, and record it there`, at2));
+      why.push(diagnostic("MISSING_RECORD", `no record is at ${place2.record}: build \`${result.id}\`, and record it there`, at2));
     } else {
-      const checked3 = checkRecordDocument(await member.reader.read(place.record), place.record, member.identity.commit, member.url);
+      const checked3 = checkRecordDocument(await member.reader.read(place2.record), place2.record, member.identity.commit, member.url);
       if (checked3.diagnostics.length) {
         for (const broken of checked3.diagnostics)
           why.push(diagnostic("INVALID_RECORD", `${broken.message}${broken.code === "INVALID_RECORD" ? "" : ` (${broken.code})`}`, broken.location));
       } else {
         const raw2 = checked3.document.value;
-        const run2 = raw2.generated_by;
+        const run = raw2.generated_by;
         const found = {
           address: raw2.address,
           content_hash: raw2.content_hash,
           size: raw2.size,
-          spec_version: raw2.spec_version,
           generated_by: {
-            commit: run2.commit,
-            environment: { iri: run2.environment.iri },
-            runner: { id: run2.runner.id, version: run2.runner.version },
-            inputs: (run2.inputs ?? []).map((item) => ({
+            commit: run.commit,
+            environment: { iri: run.environment.iri },
+            runner: { id: run.runner.id, version: run.runner.version },
+            inputs: (run.inputs ?? []).map((item) => ({
               entry: item.entry,
               content_hash: item.content_hash,
               size: item.size
             })),
-            ...run2.started === void 0 ? {} : { started: run2.started },
-            ...run2.finished === void 0 ? {} : { finished: run2.finished }
-          }
+            ...run.started === void 0 ? {} : { started: run.started },
+            ...run.finished === void 0 ? {} : { finished: run.finished }
+          },
+          spec_version: raw2.spec_version
         };
-        if (found.address !== place.address)
-          why.push(diagnostic("MISPLACED_RECORD", `the record's address is \`${found.address}\`, where this place is \`${place.address}\`'s: a record is the record only of the result it names`, at2));
-        const then = await this.then(planned, place, found);
+        if (found.address !== place2.address)
+          why.push(diagnostic("MISPLACED_RECORD", `the record's address is \`${found.address}\`, where this place is \`${place2.address}\`'s: a record is the record only of the result it names`, at2));
+        const then = await this.then(planned, place2, found);
         let changes = [];
         if (typeof then === "string")
           changes = [then];
@@ -33194,11 +32550,11 @@ var Checker = class {
     }
     let bytes;
     if (hasBytes) {
-      const [found, digest2] = await this.look(member.identity, place.bytes);
+      const [found, digest2] = await this.look(member.identity, place2.bytes);
       bytes = byteState(record2 !== void 0 && sameDigest(digest2, record2) && found.here, found.kept_by);
       if (record2 && !sameDigest(digest2, record2) && !(digest2 === void 0 && found.standin !== void 0)) {
-        const message = found.here ? `the bytes at ${place.bytes} aren't the ones its record gives` : found.standin ? `the ${found.standin.name} stand-in at ${place.bytes} is for other bytes than the ones its record gives` : `no file is at ${place.bytes}, the result's default place`;
-        why.push(diagnostic("ABSENT_RESULT", message, location(member, place.bytes)));
+        const message = found.here ? `the bytes at ${place2.bytes} aren't the ones its record gives` : found.standin ? `the ${found.standin.name} stand-in at ${place2.bytes} is for other bytes than the ones its record gives` : `no file is at ${place2.bytes}, the result's default place`;
+        why.push(diagnostic("ABSENT_RESULT", message, location(member, place2.bytes)));
       }
     }
     return {
@@ -33209,11 +32565,11 @@ var Checker = class {
       stale_inputs: stale
     };
   }
-  async then(planned, place, record2) {
-    const member = this.context.stack.analyses.get(planned.owner);
-    const { repository, folder } = await member.reader.holding(member.identity.folder);
+  async then(planned, place2, record2) {
+    const member = this.context.stack.analyses.get(planned.output.analysis);
+    const repository = member.reader.repo;
     const commit = record2.generated_by.commit;
-    const key2 = JSON.stringify([repository.top, commit, folder]);
+    const key2 = JSON.stringify([repository.top, commit]);
     let bound = this.bound.get(key2);
     if (!bound) {
       bound = (async () => {
@@ -33221,9 +32577,9 @@ var Checker = class {
         if (!historical)
           return `the record names the commit \`${commit}\`, which ${member.url === void 0 ? "the repository that holds its analysis" : `\`${member.url}\``} hasn't, so what the result was made from can't be compared`;
         const reader = await this.provider.atCommit(historical, commit, member.url);
-        const file = folder ? `${folder}/astra.yaml` : "astra.yaml";
+        const file = "astra.yaml";
         if ((await reader.stat(file))?.kind === "file") {
-          const { stack } = await bind(reader, folder, this.provider);
+          const { stack } = await bind(reader, this.provider);
           if (stack)
             return new Context(stack);
         }
@@ -33234,9 +32590,10 @@ var Checker = class {
     const context = await bound;
     if (typeof context === "string")
       return context;
-    const output2 = context.stack.resolveElement(place.name, "output");
-    if (!output2)
-      return `at ${commit.slice(0, 12)}, the commit the record names, \`${place.name}\` names no output, so what the result was made from can't be compared`;
+    const owner = context.stack.identity(planned.output.analysis.folder, commit);
+    const output2 = context.stack.element(owner, "output", planned.output.id);
+    if (!context.written.has(output2))
+      return `at ${commit.slice(0, 12)}, the commit the record names, \`${place2.name}\` names no output, so what the result was made from can't be compared`;
     const universe = planned.universe === void 0 ? void 0 : context.stack.element(context.stack.root, "universe", planned.universe.id);
     return {
       context,
@@ -33262,12 +32619,12 @@ var Checker = class {
     const was = then.context.stack.analysis(then.output.analysis).outputs[then.output.id];
     const commit = record2.generated_by.commit.slice(0, 12);
     const changes = [], stale = [];
-    if (now.recipe?.command !== was.recipe?.command)
+    if (now.recipe.command !== was.recipe.command)
       changes.push(`its recipe's command isn't the one it had at ${commit}`);
     if (!same(now.inputs, was.inputs))
-      changes.push(`its inputs are ${listed2(now.inputs)}, in that order, where they were ${listed2(was.inputs)} at ${commit}`);
+      changes.push(`its inputs are ${listed(now.inputs)}, in that order, where they were ${listed(was.inputs)} at ${commit}`);
     if (!same([...new Set(now.decisions)].sort(), [...new Set(was.decisions)].sort()))
-      changes.push(`its decisions are ${listed2(now.decisions)}, where they were ${listed2(was.decisions)} at ${commit}`);
+      changes.push(`its decisions are ${listed(now.decisions)}, where they were ${listed(was.decisions)} at ${commit}`);
     if (now.format !== was.format)
       changes.push(`its format is \`${now.format}\`, where it was \`${was.format}\` at ${commit}`);
     const selection = planned.universe === void 0 ? void 0 : this.context.selections.get(planned.universe);
@@ -33306,9 +32663,7 @@ var Checker = class {
 function switched(entry, now, then, here, was, commit) {
   const switches = (steps) => steps.map((step) => `\`${step.switch.id}\``).join(" then ") || "no switch";
   if (!then)
-    return now.steps.length ? [
-      `\`${entry}\` reads through ${switches(now.steps)}, where what it read at ${commit} isn't determined there`
-    ] : [];
+    return [`what \`${entry}\` read at ${commit} isn't determined there`];
   const other = `\`${entry}\` reads through ${switches(now.steps)}, where it read through ${switches(then.steps)} at ${commit}`;
   const changes = [];
   for (let index3 = 0; index3 < Math.min(now.steps.length, then.steps.length); index3++) {
@@ -33335,14 +32690,17 @@ function switched(entry, now, then, here, was, commit) {
 }
 
 // node_modules/@astra-spec/sdk/dist/resolver.js
-async function read(source2) {
-  const { report, context } = await validated(source2.reader, source2.folder, source2.provider);
+async function read(source2, commits) {
+  const { report, context } = await validated(source2.reader, source2.provider);
   if (!report.valid || !context)
     throw new InvalidAnalysisError(report);
-  return resolve(context);
+  return resolve(context, commits);
 }
-async function resolve2(source2) {
-  return (await read(source2)).analysis;
+async function resolve2(source2, options2 = {}) {
+  const commits = options2.commits === void 0 ? void 0 : join2("", options2.commits);
+  if (options2.commits !== void 0 && (!commits || options2.commits.startsWith("/")))
+    throw new RangeError("commits must be a relative path to a folder below the repository root");
+  return (await read(source2, commits)).analysis;
 }
 async function status(source2) {
   return checkStatus(await read(source2), source2.provider);
@@ -33353,40 +32711,36 @@ async function* resultResources(source2, options2 = {}) {
   for (const result of resolved.analysis.results) {
     if (options2.filter && !options2.filter(result))
       continue;
-    const planned = resolved.planned.get(result.id);
-    const reader = stack.analyses.get(planned.owner).reader;
-    const locations = places(stack, planned);
-    for (let placeIndex = 0; placeIndex < locations.length; placeIndex += 1) {
-      const path2 = locations[placeIndex].bytes;
-      const found = await look(reader, path2);
-      if (!found.here)
-        continue;
-      const content4 = async () => {
-        const current = await look(reader, path2);
-        if (!current.here)
-          throw new Error(`Result content is no longer available at ${path2}`);
-        return current;
-      };
-      const read3 = async () => {
+    const planned = resolved.results.get(result.id);
+    const reader = stack.analyses.get(planned.output.analysis).reader;
+    const path2 = place(stack, planned).bytes;
+    const found = await look(reader, path2);
+    if (!found.here)
+      continue;
+    const content4 = async () => {
+      const current = await look(reader, path2);
+      if (!current.here)
+        throw new Error(`Result content is no longer available at ${path2}`);
+      return current;
+    };
+    const read3 = async () => {
+      const current = await content4();
+      return current.file ? current.file.read() : reader.read(path2);
+    };
+    yield {
+      result,
+      placeIndex: 0,
+      read: read3,
+      async *chunks() {
         const current = await content4();
-        return current.file ? current.file.read() : reader.read(path2);
-      };
-      yield {
-        result,
-        placeIndex,
-        read: read3,
-        async *chunks() {
-          const current = await content4();
-          if (current.file?.chunks)
-            yield* current.file.chunks();
-          else if (!current.file && reader.chunks)
-            yield* reader.chunks(path2);
-          else
-            yield await read3();
-        }
-      };
-      break;
-    }
+        if (current.file?.chunks)
+          yield* current.file.chunks();
+        else if (!current.file && reader.chunks)
+          yield* reader.chunks(path2);
+        else
+          yield await read3();
+      }
+    };
   }
 }
 
@@ -33921,7 +33275,7 @@ function firstOfType(query, _1, _2, _3, state) {
   return state.typeIndex === 0;
 }
 function has(query, node3, _1, _2, state) {
-  const fragment = { type: "root", children: parent(node3) ? node3.children : [] };
+  const fragment2 = { type: "root", children: parent(node3) ? node3.children : [] };
   const childState = {
     ...state,
     // Not found yet.
@@ -33934,7 +33288,7 @@ function has(query, node3, _1, _2, state) {
     results: [],
     rootQuery: queryToSelectors(query.value)
   };
-  walk(childState, fragment);
+  walk(childState, fragment2);
   return childState.results.length > 0;
 }
 function lastChild(query, _1, _2, _3, state) {
@@ -34551,12 +33905,12 @@ var visitParents = (
             typeof value.name === "string" ? value.name : void 0
           )
         );
-        Object.defineProperty(visit2, "name", {
+        Object.defineProperty(visit3, "name", {
           value: "node (" + color(node3.type + (name2 ? "<" + name2 + ">" : "")) + ")"
         });
       }
-      return visit2;
-      function visit2() {
+      return visit3;
+      function visit3() {
         let result = [];
         let subresult;
         let offset;
@@ -34594,7 +33948,7 @@ function toResult(value) {
 }
 
 // node_modules/unist-util-visit/lib/index.js
-var visit = (
+var visit2 = (
   /**
    * @type {(
    *   (<Tree extends Node, Check extends Test>(tree: Tree, test: Check, visitor: BuildVisitor<Tree, Check>, reverse?: boolean | null | undefined) => void) &
@@ -34804,7 +34158,7 @@ function admonitionBlockquoteTransform(tree) {
 
 // node_modules/myst-transforms/dist/caption.js
 function captionParagraphTransform(tree) {
-  visit(tree, "caption", (node3) => {
+  visit2(tree, "caption", (node3) => {
     if (node3.children && node3.children[0]?.type !== "paragraph") {
       node3.children = [
         { type: "paragraph", children: node3.children }
@@ -34836,9 +34190,9 @@ function isPlainObject(value) {
 // node_modules/trough/lib/index.js
 function trough() {
   const fns = [];
-  const pipeline2 = { run: run2, use };
+  const pipeline2 = { run, use };
   return pipeline2;
-  function run2(...values) {
+  function run(...values) {
     let middlewareIndex = -1;
     const callback = values.pop();
     if (typeof callback !== "function") {
@@ -34966,7 +34320,7 @@ var VFileMessage = class extends Error {
    *   Instance of `VFileMessage`.
    */
   // To do: next major: expose `undefined` everywhere instead of `null`.
-  constructor(reason, place, origin) {
+  constructor(reason, place2, origin) {
     const parts = [null, null];
     let position6 = {
       // @ts-expect-error: we always follows the structure of `position`.
@@ -34975,9 +34329,9 @@ var VFileMessage = class extends Error {
       end: { line: null, column: null }
     };
     super();
-    if (typeof place === "string") {
-      origin = place;
-      place = void 0;
+    if (typeof place2 === "string") {
+      origin = place2;
+      place2 = void 0;
     }
     if (typeof origin === "string") {
       const index3 = origin.indexOf(":");
@@ -34988,18 +34342,18 @@ var VFileMessage = class extends Error {
         parts[1] = origin.slice(index3 + 1);
       }
     }
-    if (place) {
-      if ("type" in place || "position" in place) {
-        if (place.position) {
-          position6 = place.position;
+    if (place2) {
+      if ("type" in place2 || "position" in place2) {
+        if (place2.position) {
+          position6 = place2.position;
         }
-      } else if ("start" in place || "end" in place) {
-        position6 = place;
-      } else if ("line" in place || "column" in place) {
-        position6.start = place;
+      } else if ("start" in place2 || "end" in place2) {
+        position6 = place2;
+      } else if ("line" in place2 || "column" in place2) {
+        position6.start = place2;
       }
     }
-    this.name = stringifyPosition(place) || "1:1";
+    this.name = stringifyPosition(place2) || "1:1";
     this.message = typeof reason === "object" ? reason.message : reason;
     this.stack = "";
     if (typeof reason === "object" && reason.stack) {
@@ -35236,8 +34590,8 @@ var VFile = class {
    * @returns {VFileMessage}
    *   Message.
    */
-  message(reason, place, origin) {
-    const message = new VFileMessage(reason, place, origin);
+  message(reason, place2, origin) {
+    const message = new VFileMessage(reason, place2, origin);
     if (this.path) {
       message.name = this.path + ":" + message.name;
       message.file = this.path;
@@ -35262,8 +34616,8 @@ var VFile = class {
    * @returns {VFileMessage}
    *   Message.
    */
-  info(reason, place, origin) {
-    const message = this.message(reason, place, origin);
+  info(reason, place2, origin) {
+    const message = this.message(reason, place2, origin);
     message.fatal = null;
     return message;
   }
@@ -35287,8 +34641,8 @@ var VFile = class {
    * @throws {VFileMessage}
    *   Message.
    */
-  fail(reason, place, origin) {
-    const message = this.message(reason, place, origin);
+  fail(reason, place2, origin) {
+    const message = this.message(reason, place2, origin);
     message.fatal = true;
     throw message;
   }
@@ -35331,7 +34685,7 @@ function base() {
   processor.use = use;
   processor.parse = parse8;
   processor.stringify = stringify3;
-  processor.run = run2;
+  processor.run = run;
   processor.runSync = runSync;
   processor.process = process2;
   processor.processSync = processSync;
@@ -35455,12 +34809,12 @@ function base() {
   function parse8(doc) {
     processor.freeze();
     const file = vfile(doc);
-    const Parser3 = processor.Parser;
-    assertParser("parse", Parser3);
-    if (newable(Parser3, "parse")) {
-      return new Parser3(String(file), file).parse();
+    const Parser4 = processor.Parser;
+    assertParser("parse", Parser4);
+    if (newable(Parser4, "parse")) {
+      return new Parser4(String(file), file).parse();
     }
-    return Parser3(String(file), file);
+    return Parser4(String(file), file);
   }
   function stringify3(node3, doc) {
     processor.freeze();
@@ -35473,7 +34827,7 @@ function base() {
     }
     return Compiler(node3, file);
   }
-  function run2(node3, doc, callback) {
+  function run(node3, doc, callback) {
     assertNode(node3);
     processor.freeze();
     if (!callback && typeof doc === "function") {
@@ -35567,9 +34921,9 @@ function newable(value, name2) {
   // Classes’ prototype methods are not enumerable, so we check if some value
   // exists in the prototype.
   // type-coverage:ignore-next-line
-  (keys2(value.prototype) || name2 in value.prototype);
+  (keys(value.prototype) || name2 in value.prototype);
 }
-function keys2(value) {
+function keys(value) {
   let key2;
   for (key2 in value) {
     if (own3.call(value, key2)) {
@@ -36898,7 +36252,7 @@ function definitions(tree) {
   if (!tree || !tree.type) {
     throw new Error("mdast-util-definitions expected node");
   }
-  visit(tree, "definition", (definition2) => {
+  visit2(tree, "definition", (definition2) => {
     const id = clean(definition2.identifier);
     if (id && !own5.call(cache, id)) {
       cache[id] = definition2;
@@ -36941,7 +36295,7 @@ function createState2(tree, options2) {
   state.all = allBound;
   state.wrap = wrap2;
   state.augment = augment;
-  visit(tree, "footnoteDefinition", (definition) => {
+  visit2(tree, "footnoteDefinition", (definition) => {
     const id = String(definition.identifier).toUpperCase();
     if (!own6.call(footnoteById, id)) {
       footnoteById[id] = definition;
@@ -37678,13 +37032,13 @@ var State = class {
 var enumerateTargets = (state, tree, opts) => {
   state.initializeNumberedHeadingDepths(tree);
   if (!opts.disableContainerEnumeration) {
-    visit(tree, "container", (node3) => state.addTarget(node3));
+    visit2(tree, "container", (node3) => state.addTarget(node3));
   }
   if (!opts.disableEquationEnumeration) {
-    visit(tree, "math", (node3) => state.addTarget(node3));
+    visit2(tree, "math", (node3) => state.addTarget(node3));
   }
   if (!opts.disableHeadingEnumeration) {
-    visit(tree, "heading", (node3) => state.addTarget(node3));
+    visit2(tree, "heading", (node3) => state.addTarget(node3));
   }
   return tree;
 };
@@ -37699,7 +37053,7 @@ var resolveReferences = (state, tree) => {
       delete node3.url;
     }
   });
-  visit(tree, "crossReference", (node3) => {
+  visit2(tree, "crossReference", (node3) => {
     state.resolveReferenceContent(node3);
   });
 };
@@ -40659,10 +40013,10 @@ function li(h3, node3) {
 // node_modules/hast-util-to-mdast/lib/handlers/list.js
 var ol = convertElement("ol");
 function list3(h3, node3) {
-  const ordered2 = ol(node3);
+  const ordered = ol(node3);
   const children = wrapListItems(h3, node3);
   let start = null;
-  if (ordered2) {
+  if (ordered) {
     start = hasProperty(node3, "start") ? (
       // @ts-expect-error: `props` exist.
       Number.parseInt(String(node3.properties.start), 10)
@@ -40671,7 +40025,7 @@ function list3(h3, node3) {
   return h3(
     node3,
     "list",
-    { ordered: ordered2, start, spread: listItemsSpread(children) },
+    { ordered, start, spread: listItemsSpread(children) },
     children
   );
 }
@@ -40724,7 +40078,7 @@ function media(h3, node3) {
   let index3 = -1;
   let linkInFallbackContent = false;
   let child;
-  visit({ type: "root", children: nodes }, "link", findLink);
+  visit2({ type: "root", children: nodes }, "link", findLink);
   if (linkInFallbackContent || wrapNeeded(nodes)) {
     return nodes;
   }
@@ -40892,7 +40246,7 @@ function inspect(node3) {
   let rowIndex = 0;
   let cellIndex = 0;
   const align = [null];
-  visit(node3, "element", (child) => {
+  visit2(node3, "element", (child) => {
     if (child.tagName === "table" && node3 !== child) {
       return SKIP;
     }
@@ -41192,7 +40546,7 @@ function toMdast(tree, options2 = {}) {
       quotes: options2.quotes || ['"']
     }
   );
-  visit(tree, "element", (node3) => {
+  visit2(tree, "element", (node3) => {
     const id = node3.properties && "id" in node3.properties && String(node3.properties.id).toUpperCase();
     if (id && !own11.call(byId, id)) {
       byId[id] = node3;
@@ -41207,7 +40561,7 @@ function toMdast(tree, options2 = {}) {
   } else {
     mdast2 = result;
   }
-  visit(mdast2, "text", ontext);
+  visit2(mdast2, "text", ontext);
   return mdast2;
   function ontext(node3, index3, parent2) {
     if (index3 === null || !parent2) {
@@ -41289,7 +40643,7 @@ var defaultOptions = {
   disableEquationEnumeration: false
 };
 function addAdmonitionHeaders(tree) {
-  visit(tree, "admonition", (node3) => {
+  visit2(tree, "admonition", (node3) => {
     if (!node3.kind || node3.kind === AdmonitionKind.admonition)
       return;
     node3.children = [
@@ -41314,7 +40668,7 @@ function addContainerCaptionNumbers(tree, state) {
   });
 }
 function propagateTargets(tree) {
-  visit(tree, "mystTarget", (node3, index3) => {
+  visit2(tree, "mystTarget", (node3, index3) => {
     const nextNode = findAfter(tree, index3);
     const normalized = normalizeLabel(node3.label);
     if (nextNode && normalized) {
@@ -41325,7 +40679,7 @@ function propagateTargets(tree) {
   remove(tree, "mystTarget");
 }
 function ensureCaptionIsParagraph(tree) {
-  visit(tree, "caption", (node3) => {
+  visit2(tree, "caption", (node3) => {
     if (node3.children && node3.children[0].type !== "paragraph") {
       node3.children = [{ type: "paragraph", children: node3.children }];
     }
@@ -43350,7 +42704,7 @@ function serializeAttribute(state, key2, value) {
   const info = find2(state.schema, key2);
   const x = state.settings.allowParseErrors && state.schema.space === "html" ? 0 : 1;
   const y = state.settings.allowDangerousCharacters ? 0 : 1;
-  let quote = state.quote;
+  let quote2 = state.quote;
   let result;
   if (info.overloadedBoolean && (value === info.attribute || value === "")) {
     value = true;
@@ -43382,17 +42736,17 @@ function serializeAttribute(state, key2, value) {
     );
   }
   if (result !== value) {
-    if (state.settings.quoteSmart && ccount(value, quote) > ccount(value, state.alternative)) {
-      quote = state.alternative;
+    if (state.settings.quoteSmart && ccount(value, quote2) > ccount(value, state.alternative)) {
+      quote2 = state.alternative;
     }
-    result = quote + stringifyEntities(
+    result = quote2 + stringifyEntities(
       value,
       Object.assign({}, state.settings.characterReferences, {
         // Always encode without parse errors in non-HTML.
-        subset: (quote === "'" ? constants.single : constants.double)[x][y],
+        subset: (quote2 === "'" ? constants.single : constants.double)[x][y],
         attribute: true
       })
-    ) + quote;
+    ) + quote2;
   }
   return name2 + (result ? "=" + result : result);
 }
@@ -43433,10 +42787,10 @@ function unknown2(node3) {
 // node_modules/hast-util-to-html/lib/index.js
 function toHtml(tree, options2) {
   const options_ = options2 || {};
-  const quote = options_.quote || '"';
-  const alternative = quote === '"' ? "'" : '"';
-  if (quote !== '"' && quote !== "'") {
-    throw new Error("Invalid quote `" + quote + "`, expected `'` or `\"`");
+  const quote2 = options_.quote || '"';
+  const alternative = quote2 === '"' ? "'" : '"';
+  if (quote2 !== '"' && quote2 !== "'") {
+    throw new Error("Invalid quote `" + quote2 + "`, expected `'` or `\"`");
   }
   const state = {
     one: one6,
@@ -43461,7 +42815,7 @@ function toHtml(tree, options2) {
       closeEmptyElements: options_.closeEmptyElements || false
     },
     schema: options_.space === "svg" ? svg4 : html5,
-    quote,
+    quote: quote2,
     alternative
   };
   return state.one(
@@ -44822,8 +44176,8 @@ function isChild(value) {
     /** @type {Record<string, unknown>} */
     value
   );
-  const keys3 = Object.keys(value);
-  for (const key2 of keys3) {
+  const keys2 = Object.keys(value);
+  for (const key2 of keys2) {
     const value2 = record2[key2];
     if (value2 && typeof value2 === "object") {
       if (!Array.isArray(value2)) return true;
@@ -50044,7 +49398,7 @@ var defaultParserOptions = {
   treeAdapter: defaultTreeAdapter,
   onParseError: null
 };
-var Parser = class {
+var Parser2 = class {
   constructor(options2, document2, fragmentContext = null, scriptHandler = null) {
     this.fragmentContext = fragmentContext;
     this.scriptHandler = scriptHandler;
@@ -50102,9 +49456,9 @@ var Parser = class {
   }
   getFragment() {
     const rootElement = this.treeAdapter.getFirstChild(this.document);
-    const fragment = this.treeAdapter.createDocumentFragment();
-    this._adoptNodes(rootElement, fragment);
-    return fragment;
+    const fragment2 = this.treeAdapter.createDocumentFragment();
+    this._adoptNodes(rootElement, fragment2);
+    return fragment2;
   }
   //Errors
   /** @internal */
@@ -53057,7 +52411,7 @@ var VOID_ELEMENTS = /* @__PURE__ */ new Set([
 
 // node_modules/parse5/dist/index.js
 function parse6(html10, options2) {
-  return Parser.parse(html10, options2);
+  return Parser2.parse(html10, options2);
 }
 function parseFragment(fragmentContext, html10, options2) {
   if (typeof fragmentContext === "string") {
@@ -53065,7 +52419,7 @@ function parseFragment(fragmentContext, html10, options2) {
     html10 = fragmentContext;
     fragmentContext = null;
   }
-  const parser2 = Parser.getFragmentParser(fragmentContext, options2);
+  const parser2 = Parser2.getFragmentParser(fragmentContext, options2);
   parser2.tokenizer.write(html10, true);
   return parser2.getFragment();
 }
@@ -54284,7 +53638,7 @@ function htmlTransform(tree, opts) {
     const mdast2 = unified().use(lib_default, { handlers: handlers3, document: false }).runSync(hast);
     node3.type = "htmlParsed";
     node3.children = mdast2.children;
-    visit(node3, (n) => delete n.position);
+    visit2(node3, (n) => delete n.position);
   });
   selectAll("paragraph > htmlParsed", tree).forEach((parsed) => {
     const node3 = parsed;
@@ -59135,9 +58489,9 @@ var makeAnchor = function makeAnchor2(href, classes, children, options2) {
   return anchor;
 };
 var makeFragment = function makeFragment2(children) {
-  var fragment = new DocumentFragment(children);
-  sizeElementFromChildren(fragment);
-  return fragment;
+  var fragment2 = new DocumentFragment(children);
+  sizeElementFromChildren(fragment2);
+  return fragment2;
 };
 var wrapFragment = function wrapFragment2(group, options2) {
   if (group instanceof DocumentFragment) {
@@ -67787,7 +67141,7 @@ var unicodeSymbols = {
   "\u038F": "\u03A9\u0301",
   "\u1FFA": "\u03A9\u0300"
 };
-var Parser2 = class _Parser {
+var Parser3 = class _Parser {
   constructor(input3, settings) {
     this.mode = void 0;
     this.gullet = void 0;
@@ -68582,12 +67936,12 @@ var Parser2 = class _Parser {
     return symbol;
   }
 };
-Parser2.endOfExpression = ["}", "\\endgroup", "\\end", "\\right", "&"];
+Parser3.endOfExpression = ["}", "\\endgroup", "\\end", "\\right", "&"];
 var parseTree = function parseTree2(toParse, settings) {
   if (!(typeof toParse === "string" || toParse instanceof String)) {
     throw new TypeError("KaTeX can only parse string typed expression");
   }
-  var parser2 = new Parser2(toParse, settings);
+  var parser2 = new Parser3(toParse, settings);
   delete parser2.gullet.macros.current["\\df@tag"];
   var tree = parser2.parse();
   delete parser2.gullet.macros.current["\\current@color"];
@@ -71248,11 +70602,11 @@ function codeBlockToDirectiveTransform(tree, file, opts) {
 
 // node_modules/myst-transforms/dist/blockquote.js
 var ATTRIBUTION_PATTERN = /^(?:---?|\u2014) +(.*)/;
-function maybeLiftAttributionAsCaption(container3, quote) {
+function maybeLiftAttributionAsCaption(container3, quote2) {
   if (select("caption", container3)) {
     return false;
   }
-  const maybeCaptionParagraph = quote.children[quote.children.length - 1];
+  const maybeCaptionParagraph = quote2.children[quote2.children.length - 1];
   if (maybeCaptionParagraph?.type !== "paragraph") {
     return false;
   }
@@ -71271,7 +70625,7 @@ function maybeLiftAttributionAsCaption(container3, quote) {
   } else {
     return false;
   }
-  quote.children.pop();
+  quote2.children.pop();
   const caption3 = {
     type: "caption",
     children: [maybeCaptionParagraph]
@@ -71280,7 +70634,7 @@ function maybeLiftAttributionAsCaption(container3, quote) {
   return true;
 }
 function blockquoteTransform(mdast2) {
-  visit(mdast2, "blockquote", (quote, index3, quoteParent) => {
+  visit2(mdast2, "blockquote", (quote2, index3, quoteParent) => {
     if (quoteParent === void 0) {
       throw new Error("parent node was undefined, but there should always be a root node");
     }
@@ -71290,7 +70644,7 @@ function blockquoteTransform(mdast2) {
     }
     if (matches2("container[kind=quote]", quoteParent)) {
       const container4 = quoteParent;
-      const didLiftAttribution = maybeLiftAttributionAsCaption(container4, quote);
+      const didLiftAttribution = maybeLiftAttributionAsCaption(container4, quote2);
       if (!didLiftAttribution && !container4.class) {
         container4.type = "__lift__";
       }
@@ -71299,11 +70653,11 @@ function blockquoteTransform(mdast2) {
     const container3 = {
       type: "container",
       kind: "quote",
-      children: [quote]
+      children: [quote2]
     };
-    if (maybeLiftAttributionAsCaption(container3, quote)) {
+    if (maybeLiftAttributionAsCaption(container3, quote2)) {
       const nextContainer = copyNode(container3);
-      const containerDest = quote;
+      const containerDest = quote2;
       containerDest.type = "__lift__";
       containerDest.children = [nextContainer];
     }
@@ -71352,7 +70706,7 @@ function liftMystDirectivesAndRolesTransform(tree) {
 
 // node_modules/myst-transforms/dist/targets.js
 function mystTargetsTransform(tree, vfile2) {
-  visit(tree, "mystTarget", (node3, index3, parent2) => {
+  visit2(tree, "mystTarget", (node3, index3, parent2) => {
     const nextNode = findAfter(parent2, index3);
     const normalized = { ...node3, ...normalizeLabel(node3.label) };
     if (nextNode && normalized) {
@@ -72382,25 +71736,25 @@ var omap = new type("tag:yaml.org,2002:omap", {
 var _toString$1 = Object.prototype.toString;
 function resolveYamlPairs(data) {
   if (data === null) return true;
-  var index3, length, pair, keys3, result, object = data;
+  var index3, length, pair, keys2, result, object = data;
   result = new Array(object.length);
   for (index3 = 0, length = object.length; index3 < length; index3 += 1) {
     pair = object[index3];
     if (_toString$1.call(pair) !== "[object Object]") return false;
-    keys3 = Object.keys(pair);
-    if (keys3.length !== 1) return false;
-    result[index3] = [keys3[0], pair[keys3[0]]];
+    keys2 = Object.keys(pair);
+    if (keys2.length !== 1) return false;
+    result[index3] = [keys2[0], pair[keys2[0]]];
   }
   return true;
 }
 function constructYamlPairs(data) {
   if (data === null) return [];
-  var index3, length, pair, keys3, result, object = data;
+  var index3, length, pair, keys2, result, object = data;
   result = new Array(object.length);
   for (index3 = 0, length = object.length; index3 < length; index3 += 1) {
     pair = object[index3];
-    keys3 = Object.keys(pair);
-    result[index3] = [keys3[0], pair[keys3[0]]];
+    keys2 = Object.keys(pair);
+    result[index3] = [keys2[0], pair[keys2[0]]];
   }
   return result;
 }
@@ -73660,12 +73014,12 @@ var DEPRECATED_BOOLEANS_SYNTAX = [
 ];
 var DEPRECATED_BASE60_SYNTAX = /^[-+]?[0-9_]+(?::[0-9_]+)+(?:\.[0-9_]*)?$/;
 function compileStyleMap(schema2, map4) {
-  var result, keys3, index3, length, tag, style3, type2;
+  var result, keys2, index3, length, tag, style3, type2;
   if (map4 === null) return {};
   result = {};
-  keys3 = Object.keys(map4);
-  for (index3 = 0, length = keys3.length; index3 < length; index3 += 1) {
-    tag = keys3[index3];
+  keys2 = Object.keys(map4);
+  for (index3 = 0, length = keys2.length; index3 < length; index3 += 1) {
+    tag = keys2[index3];
     style3 = String(map4[tag]);
     if (tag.slice(0, 2) === "!!") {
       tag = "tag:yaml.org,2002:" + tag.slice(2);
@@ -74272,7 +73626,7 @@ var jsYaml = {
 // src/project.ts
 import { createHash as createHash3, randomUUID } from "node:crypto";
 import { createWriteStream } from "node:fs";
-import { mkdir as mkdir2, rename as rename2, rm as rm2 } from "node:fs/promises";
+import { access, mkdir as mkdir2, rename as rename2, rm as rm2 } from "node:fs/promises";
 import { join as join3, resolve as resolvePath } from "node:path";
 import { pipeline } from "node:stream/promises";
 
@@ -74413,25 +73767,6 @@ var GitRepository = class _GitRepository {
     return this.hasCommit(commit);
   }
 };
-async function readGitmodules(data) {
-  const result = await git(["config", "--file", "-", "--null", "--list"], data);
-  if (result.code)
-    return /* @__PURE__ */ new Map();
-  const sections = /* @__PURE__ */ new Map();
-  for (const record2 of result.stdout.toString("utf8").split("\0")) {
-    const newline = record2.indexOf("\n");
-    if (newline < 0)
-      continue;
-    const key2 = record2.slice(0, newline);
-    const found = /^submodule\.(.*)\.(path|url)$/.exec(key2);
-    if (!found)
-      continue;
-    const section = sections.get(found[1]) ?? /* @__PURE__ */ Object.create(null);
-    section[found[2]] = record2.slice(newline + 1);
-    sections.set(found[1], section);
-  }
-  return new Map([...sections.values()].filter((value) => value.path !== void 0 && value.url !== void 0).map((value) => [value.path, value.url]));
-}
 function readBlob(repo, oid, limit, lazy = false) {
   return new Promise((resolve8, reject) => {
     const child = spawn("git", ["-C", repo.top, "cat-file", "blob", oid], {
@@ -74645,41 +73980,11 @@ var WorktreeTree = class {
       throw error;
     }
   }
-  async holdingTop(folder) {
-    const parts = folder ? folder.split("/") : [];
-    for (let count2 = parts.length; count2 > 0; count2 -= 1) {
-      const prefix2 = parts.slice(0, count2).join("/");
-      if ((await this.stat(prefix2))?.kind === "gitlink")
-        return prefix2;
-    }
-    return "";
-  }
-  async holding(folder) {
-    if (!this.repo)
-      throw new Error(`${this.top} is in no repository`);
-    const inner2 = await this.holdingTop(folder);
-    return inner2 ? {
-      repository: new GitRepository(nativeJoin(this.top, inner2)),
-      folder: folder.slice(inner2.length + 1)
-    } : { repository: this.repo, folder };
-  }
-  async tracked(folder, paths) {
-    if (!this.repo)
-      return /* @__PURE__ */ new Set();
-    const inner2 = await this.holdingTop(folder);
-    const wanted = [...paths];
-    if (!inner2)
-      return this.repo.tracked(wanted);
-    const own17 = new Map(wanted.filter((path2) => liesInside(path2, inner2)).map((path2) => [path2.slice(inner2.length + 1), path2]));
-    return new Set([
-      ...await new GitRepository(nativeJoin(this.top, inner2)).tracked(own17.keys())
-    ].map((path2) => own17.get(path2)));
-  }
-  async locate(path2) {
-    return (await this.stat(path2))?.kind === "file" ? { reader: this, path: path2 } : void 0;
+  async tracked(_folder, paths) {
+    return this.repo ? this.repo.tracked(paths) : /* @__PURE__ */ new Set();
   }
 };
-var CommitTree = class _CommitTree {
+var CommitTree = class {
   repo;
   revision;
   provider;
@@ -74688,9 +73993,7 @@ var CommitTree = class _CommitTree {
   commit;
   objects = /* @__PURE__ */ new Map();
   trees = /* @__PURE__ */ new Map();
-  modules = /* @__PURE__ */ new Map();
   rootObject;
-  urls;
   constructor(repo, revision, provider, url) {
     this.repo = repo;
     this.revision = revision;
@@ -74731,7 +74034,7 @@ var CommitTree = class _CommitTree {
       const tree = /^tree ([0-9a-f]+)/.exec(object.bytes.toString("ascii"))?.[1];
       if (!tree)
         throw noFile(this.revision);
-      return { reader: this, path: "", mode: "40000", oid: tree };
+      return { mode: "40000", oid: tree };
     })();
   }
   tree(oid) {
@@ -74759,34 +74062,19 @@ var CommitTree = class _CommitTree {
     }
     return kept;
   }
-  async walk(path2, cross = true) {
+  async walk(path2) {
     if (!validPath(path2))
       return void 0;
     let found = await this.root();
     for (const segment of path2 ? path2.split("/") : []) {
-      if (found.mode === "160000" && cross)
-        found = await found.reader.inside(found);
       if (found.mode !== "40000")
         return void 0;
-      const entry = (await found.reader.tree(found.oid)).get(segment);
+      const entry = (await this.tree(found.oid)).get(segment);
       if (!entry)
         return void 0;
-      found = {
-        reader: found.reader,
-        path: found.path ? `${found.path}/${segment}` : segment,
-        ...entry
-      };
+      found = entry;
     }
     return found;
-  }
-  async found(path2) {
-    try {
-      return await this.walk(path2);
-    } catch (error) {
-      if (error instanceof UnreachableError)
-        return void 0;
-      throw error;
-    }
   }
   async blob(oid, path2, limit) {
     const bytes = await readBlob(this.repo, oid, limit, !this.provider.offline);
@@ -74795,13 +74083,13 @@ var CommitTree = class _CommitTree {
     return bytes;
   }
   async read(path2, limit) {
-    const found = await this.found(path2);
+    const found = await this.walk(path2);
     if (!found || !found.mode.startsWith("100"))
       throw noFile(path2);
-    return found.reader.blob(found.oid, path2, limit);
+    return this.blob(found.oid, path2, limit);
   }
   async stat(path2) {
-    const found = await this.found(path2);
+    const found = await this.walk(path2);
     if (!found)
       return void 0;
     const kind = {
@@ -74811,72 +74099,35 @@ var CommitTree = class _CommitTree {
     }[found.mode] ?? "file";
     return kind === "symlink" ? {
       kind,
-      target: Buffer.from(await found.reader.blob(found.oid, path2)).toString("utf8")
+      target: Buffer.from(await this.blob(found.oid, path2)).toString("utf8")
     } : { kind };
   }
   async *chunks(path2) {
-    const found = await this.found(path2);
+    const found = await this.walk(path2);
     if (!found || !found.mode.startsWith("100"))
       throw noFile(path2);
-    yield* streamBlob(found.reader.repo, found.oid, !this.provider.offline);
+    yield* streamBlob(this.repo, found.oid, !this.provider.offline);
   }
   async digest(path2) {
-    const found = await this.found(path2);
+    const found = await this.walk(path2);
     if (!found || !found.mode.startsWith("100"))
       return void 0;
-    const digest2 = await digestBlob(found.reader.repo, found.oid, !this.provider.offline);
+    const digest2 = await digestBlob(this.repo, found.oid, !this.provider.offline);
     if (!digest2)
-      throw noFile(`${path2} at ${found.reader.revision} isn't kept in the cache`);
+      throw noFile(`${path2} at ${this.revision} isn't kept in the cache`);
     return digest2;
   }
   async follow(_path) {
     return void 0;
   }
-  async holding(folder) {
-    return { repository: this.repo, folder };
-  }
   async tracked(_folder, paths) {
     const kept = /* @__PURE__ */ new Set();
     for (const path2 of paths) {
-      const found = await this.walk(path2, false);
+      const found = await this.walk(path2);
       if (found && /^(100|120)/.test(found.mode))
         kept.add(path2);
     }
     return kept;
-  }
-  async locate(path2) {
-    const found = await this.walk(path2);
-    return found?.mode.startsWith("100") ? { reader: found.reader, path: found.path } : void 0;
-  }
-  async moduleUrls() {
-    return this.urls ??= (async () => {
-      const found = await this.walk(".gitmodules", false);
-      const data = found ? await this.blob(found.oid, ".gitmodules") : new Uint8Array();
-      const base5 = this.url ?? await this.repo.remoteUrl() ?? this.repo.top;
-      const urls = /* @__PURE__ */ new Map();
-      for (const [path2, url] of await readGitmodules(data)) {
-        const tidied = join2("", path2);
-        if (tidied !== void 0)
-          urls.set(tidied, resolveRemote(base5, url));
-      }
-      return urls;
-    })();
-  }
-  inside(found) {
-    let kept = this.modules.get(found.path);
-    if (!kept) {
-      kept = (async () => {
-        const url = (await this.moduleUrls()).get(found.path);
-        const folder = nativeJoin(this.repo.top, found.path);
-        const local = await exists2(nativeJoin(folder, ".git")) ? new GitRepository(folder) : void 0;
-        const repo = await this.provider.remote(url, found.oid, local);
-        if (!repo)
-          throw new UnreachableError(url, found.oid);
-        return new _CommitTree(repo, found.oid, this.provider, repo === local ? void 0 : url);
-      })();
-      this.modules.set(found.path, kept);
-    }
-    return kept.then((tree) => tree.root());
   }
 };
 var NodeSourceProvider = class {
@@ -74907,7 +74158,7 @@ var NodeSourceProvider = class {
     const actual = await realpath2(folder);
     const root5 = repo ? posix(relative(repo.top, actual)) : "";
     const reader = new WorktreeTree(repo?.top ?? actual, repo);
-    if ((await reader.stat(root5 ? `${root5}/astra.yaml` : "astra.yaml"))?.kind !== "file") {
+    if (!repo && (await reader.stat("astra.yaml"))?.kind !== "file") {
       throw new NoAnalysisError(`${folder} has no astra.yaml file: give the folder of an analysis`);
     }
     return { reader, folder: root5, provider: this };
@@ -74974,68 +74225,49 @@ var NodeSourceProvider = class {
         };
       return this.located(await this.atCommit(repo, declaration.commit, declaration.url), "", declaration.url);
     }
+    const path2 = join2(folder, declaration.path ?? "");
+    if (path2 === void 0)
+      return { outcome: "outside" };
     if (declaration.commit !== void 0) {
-      if (!reader.repo)
-        return {
-          outcome: "absent",
-          folder: join2(folder, declaration.path ?? "")
-        };
-      const held = await reader.holding(folder);
-      const inner2 = join2(held.folder, declaration.path ?? "");
-      let repository = held.repository;
+      if (path2 !== "")
+        return { outcome: "missing", folder: path2 };
+      let repository = reader.repo;
+      if (!repository)
+        return { outcome: "absent", folder: path2 };
       if (reader.commit?.repository !== void 0) {
         const remote = await this.remote(reader.commit.repository, declaration.commit);
         if (!remote)
           return {
             outcome: "unreachable",
-            folder: inner2,
+            folder: path2,
             url: reader.commit.repository,
             unreachable: [reader.commit.repository, declaration.commit]
           };
         repository = remote;
       } else if (!await repository.hasCommit(declaration.commit))
-        return { outcome: "absent", folder: inner2 };
-      if (inner2 === void 0)
-        return { outcome: "outside" };
+        return { outcome: "absent", folder: path2 };
       const tree = await this.atCommit(repository, declaration.commit, reader.commit?.repository);
-      return this.located(tree, inner2, reader.commit?.repository);
+      return this.located(tree, path2, reader.commit?.repository);
     }
-    const path2 = join2(folder, declaration.path ?? "");
-    return path2 === void 0 ? { outcome: "outside" } : this.located(reader, path2, reader.commit?.repository);
+    const parts = path2 ? path2.split("/") : [];
+    for (let i = 1; i <= parts.length; i++) {
+      if ((await reader.stat(parts.slice(0, i).join("/")))?.kind === "gitlink")
+        return { outcome: "outside", folder: path2 };
+    }
+    return this.located(reader, path2, reader.commit?.repository);
   }
   async located(reader, folder, url) {
     const file = folder ? `${folder}/astra.yaml` : "astra.yaml";
-    try {
-      const found = reader.locate ? await reader.locate(file) : (await reader.stat(file))?.kind === "file" ? { reader, path: file } : void 0;
-      if (!found)
-        return {
-          outcome: "missing",
-          folder,
-          ...url !== void 0 ? { url } : {}
-        };
-      return {
-        outcome: "reached",
-        reader: found.reader,
-        folder: dirname(found.path),
-        ...found.reader.commit?.repository !== void 0 ? { url: found.reader.commit.repository } : {}
-      };
-    } catch (error) {
-      if (error instanceof UnreachableError)
-        return {
-          outcome: "unreachable",
-          folder,
-          ...error.url !== void 0 ? { url: error.url } : {},
-          unreachable: [error.url, error.commit]
-        };
-      throw error;
-    }
+    if ((await reader.stat(file))?.kind !== "file")
+      return { outcome: "missing", folder, url };
+    return { outcome: "reached", reader, folder, url };
   }
 };
 
 // node_modules/@astra-spec/sdk/dist/node.js
 async function resolve5(path2, options2 = {}) {
   const provider = new NodeSourceProvider(options2);
-  return resolve2(await provider.worktree(path2));
+  return resolve2(await provider.worktree(path2), options2);
 }
 async function status2(path2, options2 = {}) {
   const provider = new NodeSourceProvider(options2);
@@ -75047,15 +74279,29 @@ async function* resultResources2(path2, options2 = {}) {
 }
 
 // src/project.ts
+function publishesBytes(output2) {
+  return output2.type !== "data";
+}
+async function publishOnce(temporary, path2) {
+  try {
+    await access(path2);
+  } catch {
+    await rename2(temporary, path2);
+  }
+}
 var inFlight = /* @__PURE__ */ new Map();
 async function resolveFresh(root5, options2) {
   const analysis = await resolve5(root5, options2);
   const report = await status2(root5, options2);
   const index3 = indexResolvedAnalysis(analysis);
-  const resources = /* @__PURE__ */ new Map();
+  const resources2 = /* @__PURE__ */ new Map();
   const directory = join3(root5, "_build", "astra-resources");
   await mkdir2(directory, { recursive: true });
-  for await (const resource of resultResources2(root5, options2)) {
+  const filter = (result) => {
+    const output2 = index3.elementByRef.get(result.output);
+    return output2?.collection === "outputs" && publishesBytes(output2.element);
+  };
+  for await (const resource of resultResources2(root5, { ...options2, filter })) {
     const hash = createHash3("sha256");
     const temporary = join3(directory, `${randomUUID()}.tmp`);
     try {
@@ -75074,13 +74320,13 @@ async function resolveFresh(root5, options2) {
       const format = output2?.collection === "outputs" ? output2.element.format : "bin";
       const extension = format.replace(/[^a-zA-Z0-9._-]/g, "_") || "bin";
       const path2 = join3(directory, `${cacheToken}.${extension}`);
-      await rename2(temporary, path2);
-      resources.set(resource.result.id, { path: path2, cacheToken });
+      await publishOnce(temporary, path2);
+      resources2.set(resource.result.id, { path: path2, cacheToken });
     } finally {
       await rm2(temporary, { force: true });
     }
   }
-  return { root: root5, analysis, status: report, index: index3, resources };
+  return { root: root5, analysis, status: report, index: index3, resources: resources2 };
 }
 function loadResolvedProject(root5, options2 = {}) {
   const normalizedRoot = resolvePath(root5);
@@ -75147,10 +74393,10 @@ function yamlRecord(source2) {
 }
 function fillProjectConfig(base5, filler) {
   const merged = { ...filler, ...base5 };
-  const fillerMath = record(filler.math);
-  const baseMath = record(base5.math);
-  if (fillerMath || baseMath) {
-    merged.math = { ...fillerMath ?? {}, ...baseMath ?? {} };
+  for (const key2 of ["math", "settings"]) {
+    const inherited = record(filler[key2]);
+    const local = record(base5[key2]);
+    if (inherited || local) merged[key2] = { ...inherited, ...local };
   }
   return merged;
 }
@@ -75307,16 +74553,18 @@ function normalizeMathMacros(value) {
   }
   return macros2;
 }
-function projectMathMacros(root5) {
-  return normalizeMathMacros(effectiveMystConfig(root5)?.project?.math);
-}
-function pageMathMacros(root5, vfile2) {
+function pageProseOptions(root5, vfile2) {
+  const project = effectiveMystConfig(root5)?.project;
+  const parser2 = record(record(project?.settings)?.parser);
+  const strikethrough2 = parser2?.strikethrough;
   const sourcePath = typeof vfile2?.path === "string" ? isAbsolute2(vfile2.path) ? vfile2.path : join4(root5, vfile2.path) : void 0;
-  const project = projectMathMacros(root5);
   const page = normalizeMathMacros(rawPageFrontmatter(sourcePath)?.math);
   const host = normalizeMathMacros(vfile2?.data?.frontmatter?.math);
-  const macros2 = { ...project, ...page, ...host };
-  return Object.keys(macros2).length > 0 ? macros2 : void 0;
+  const macros2 = { ...normalizeMathMacros(project?.math), ...page, ...host };
+  return {
+    macros: Object.keys(macros2).length ? macros2 : void 0,
+    strikethrough: strikethrough2 === true || typeof strikethrough2 === "string" && strikethrough2.toLowerCase() === "true"
+  };
 }
 
 // src/page-map.ts
@@ -80063,7 +79311,7 @@ var transform2 = function(original_options = {}) {
     state: init_state(options2),
     __needMoreData: function(i, bufLen, end) {
       if (end) return false;
-      const { encoding, escape: escape3, quote } = this.options;
+      const { encoding, escape: escape3, quote: quote2 } = this.options;
       const { quoting, needMoreDataSize, recordDelimiterMaxLength } = this.state;
       const numOfCharLeft = bufLen - i - 1;
       const requiredLength = Math.max(
@@ -80076,9 +79324,9 @@ var transform2 = function(original_options = {}) {
         // recordDelimiterMaxLength,
         recordDelimiterMaxLength === 0 ? Buffer2.from("\r\n", encoding).length : recordDelimiterMaxLength,
         // Skip if remaining buffer can be an escaped quote
-        quoting ? (escape3 === null ? 0 : escape3.length) + quote.length : 0,
+        quoting ? (escape3 === null ? 0 : escape3.length) + quote2.length : 0,
         // Skip if remaining buffer can be record delimiter following the closing quote
-        quoting ? quote.length + recordDelimiterMaxLength : 0
+        quoting ? quote2.length + recordDelimiterMaxLength : 0
       );
       return numOfCharLeft < requiredLength;
     },
@@ -80098,7 +79346,7 @@ var transform2 = function(original_options = {}) {
         to,
         to_line
       } = this.options;
-      let { comment: comment4, escape: escape3, quote, record_delimiter } = this.options;
+      let { comment: comment4, escape: escape3, quote: quote2, record_delimiter } = this.options;
       const { bomSkipped, previousBuf, rawBuffer, escapeIsQuote } = this.state;
       let buf;
       if (previousBuf === void 0) {
@@ -80131,7 +79379,7 @@ var transform2 = function(original_options = {}) {
                 ...this.original_options,
                 encoding: encoding2
               });
-              ({ comment: comment4, escape: escape3, quote } = this.options);
+              ({ comment: comment4, escape: escape3, quote: quote2 } = this.options);
               break;
             }
           }
@@ -80187,21 +79435,21 @@ var transform2 = function(original_options = {}) {
           }
           if (this.state.commenting === false && this.__isQuote(buf, pos)) {
             if (this.state.quoting === true) {
-              const nextChr = buf[pos + quote.length];
-              const isNextChrTrimable = rtrim && this.__isCharTrimable(buf, pos + quote.length);
-              const isNextChrComment = comment4 !== null && this.__compareBytes(comment4, buf, pos + quote.length, nextChr);
+              const nextChr = buf[pos + quote2.length];
+              const isNextChrTrimable = rtrim && this.__isCharTrimable(buf, pos + quote2.length);
+              const isNextChrComment = comment4 !== null && this.__compareBytes(comment4, buf, pos + quote2.length, nextChr);
               const isNextChrDelimiter = this.__isDelimiter(
                 buf,
-                pos + quote.length,
+                pos + quote2.length,
                 nextChr
               );
-              const isNextChrRecordDelimiter = record_delimiter.length === 0 ? this.__autoDiscoverRecordDelimiter(buf, pos + quote.length) : this.__isRecordDelimiter(nextChr, buf, pos + quote.length);
+              const isNextChrRecordDelimiter = record_delimiter.length === 0 ? this.__autoDiscoverRecordDelimiter(buf, pos + quote2.length) : this.__isRecordDelimiter(nextChr, buf, pos + quote2.length);
               if (escape3 !== null && this.__isEscape(buf, pos, chr) && this.__isQuote(buf, pos + escape3.length)) {
                 pos += escape3.length - 1;
               } else if (!nextChr || isNextChrDelimiter || isNextChrRecordDelimiter || isNextChrComment || isNextChrTrimable) {
                 this.state.quoting = false;
                 this.state.wasQuoting = true;
-                pos += quote.length - 1;
+                pos += quote2.length - 1;
                 continue;
               } else if (relax_quotes === false) {
                 const err = this.__error(
@@ -80222,8 +79470,8 @@ var transform2 = function(original_options = {}) {
               } else {
                 this.state.quoting = false;
                 this.state.wasQuoting = true;
-                this.state.field.prepend(quote);
-                pos += quote.length - 1;
+                this.state.field.prepend(quote2);
+                pos += quote2.length - 1;
               }
             } else {
               if (this.state.field.length !== 0) {
@@ -80251,7 +79499,7 @@ var transform2 = function(original_options = {}) {
                 }
               } else {
                 this.state.quoting = true;
-                pos += quote.length - 1;
+                pos += quote2.length - 1;
                 continue;
               }
             }
@@ -80714,11 +79962,11 @@ var transform2 = function(original_options = {}) {
       return false;
     },
     __isQuote: function(buf, pos) {
-      const { quote } = this.options;
-      if (quote === null) return false;
-      const l = quote.length;
+      const { quote: quote2 } = this.options;
+      if (quote2 === null) return false;
+      const l = quote2.length;
       for (let i = 0; i < l; i++) {
-        if (quote[i] !== buf[pos + i]) {
+        if (quote2[i] !== buf[pos + i]) {
           return false;
         }
       }
@@ -84063,7 +83311,7 @@ var defaultMdast = {
   }
 };
 function hoistSingleImagesOutofParagraphs(tree) {
-  visit(tree, "paragraph", (node3) => {
+  visit2(tree, "paragraph", (node3) => {
     if (!(node3.children?.length === 1 && node3.children?.[0].type === "image"))
       return;
     const child = node3.children[0];
@@ -84116,7 +83364,7 @@ function tokensToMyst(src, tokens, options2 = defaultOptions2) {
   if (opts.listItemParagraphs) {
     listItemParagraphsTransform(tree);
   }
-  visit(tree, "crossReference", (node3) => {
+  visit2(tree, "crossReference", (node3) => {
     delete node3.children;
     if (node3.value) {
       setTextAsChild(node3, node3.value);
@@ -84334,7 +83582,7 @@ ${node3.value}` : "";
       }
       return;
     }
-    const { arg: argSpec, options: optionsSpec, body: bodySpec, validate: validate2, run: run2 } = spec;
+    const { arg: argSpec, options: optionsSpec, body: bodySpec, validate: validate2, run } = spec;
     let data = { name: name2, node: node3, options: {} };
     let validationError = false;
     const argNode = node3.children?.filter((c) => c.type === "mystDirectiveArg")[0];
@@ -84385,7 +83633,7 @@ ${node3.value}` : "";
     if (validate2) {
       data = validate2(data, vfile2);
     }
-    node3.children = run2(data, vfile2, {
+    node3.children = run(data, vfile2, {
       // Implement a parseMyst function that accepts _relative_ line numbers
       parseMyst: (source2, offset = 0) => ctx.parseMyst(source2, offset + node3.position.start.line)
     });
@@ -84425,7 +83673,7 @@ function applyRoles(tree, specs, vfile2) {
       delete node3.children;
       return;
     }
-    const { body: body3, options: optionsSpec, validate: validate2, run: run2 } = spec;
+    const { body: body3, options: optionsSpec, validate: validate2, run } = spec;
     let data = { name: name2, node: node3, options: {} };
     const { valid: validOptions, options: options2 } = parseOptions(name2, node3, vfile2, optionsSpec);
     let validationError = validOptions;
@@ -84458,7 +83706,7 @@ function applyRoles(tree, specs, vfile2) {
     if (validate2) {
       data = validate2(data, vfile2);
     }
-    node3.children = run2(data, vfile2);
+    node3.children = run(data, vfile2);
   });
 }
 
@@ -84541,7 +83789,7 @@ function mystParse(content4, opts) {
   applyDirectives(tree, parsedOpts.directives, parsedOpts.vfile, {
     parseMyst: (source2, offset = 0) => {
       const mdast2 = mystParse(source2, opts);
-      visit(mdast2, (node3) => {
+      visit2(mdast2, (node3) => {
         if (node3.position) {
           node3.position.start.line += offset;
           node3.position.end.line += offset;
@@ -84579,12 +83827,6 @@ function unsupportedMessage(kind) {
   const construct = kind === "mdast" ? "the {mdast} directive" : kind === "include" ? "the {include} directive" : kind === "raw" ? "the {raw} directive" : "executable code or {eval}";
   return `ASTRA component prose cannot use ${construct}: MyST runs that feature before document-stage plugins. Move it to the host page instead.`;
 }
-function parseHtml(content4, file) {
-  const tree = mystParse(content4, { vfile: file });
-  reconstructHtmlTransform(tree);
-  htmlTransform(tree);
-  return tree;
-}
 function unsupportedFallback(md, file, unsupported) {
   fileError(file, unsupportedMessage(unsupported.kind), {
     node: unsupported.node,
@@ -84593,7 +83835,11 @@ function unsupportedFallback(md, file, unsupported) {
   return { type: "root", children: [{ type: "code", lang: "markdown", value: md }] };
 }
 function parseAndTransform(md, file, options2) {
-  const parsed = mystParse(md, { vfile: file });
+  const parse8 = (content4) => mystParse(content4, {
+    vfile: file,
+    extensions: { strikethrough: options2.strikethrough }
+  });
+  const parsed = parse8(md);
   const unsupported = unsupportedProseNode(parsed);
   if (unsupported) return unsupportedFallback(md, file, unsupported);
   reconstructHtmlTransform(parsed);
@@ -84602,18 +83848,23 @@ function parseAndTransform(md, file, options2) {
     type: "block",
     children: parsed.children ?? []
   };
-  const fragment = {
+  const fragment2 = {
     type: "root",
     children: [sentinel]
   };
-  basicTransformations(fragment, file, {
-    parser: (content4) => parseHtml(content4, file),
+  basicTransformations(fragment2, file, {
+    parser: (content4) => {
+      const tree = parse8(content4);
+      reconstructHtmlTransform(tree);
+      htmlTransform(tree);
+      return tree;
+    },
     ...options2.firstDepth == null ? {} : { firstDepth: options2.firstDepth }
   });
-  const introduced = unsupportedProseNode(fragment);
+  const introduced = unsupportedProseNode(fragment2);
   if (introduced) return unsupportedFallback(md, file, introduced);
-  inlineMathSimplificationTransform(fragment, { replaceSymbol: false });
-  mathTransform(fragment, file, { macros: options2.macros });
+  inlineMathSimplificationTransform(fragment2, { replaceSymbol: false });
+  mathTransform(fragment2, file, { macros: options2.macros });
   return { type: "root", children: sentinel.children };
 }
 function parseProseBlocks(md, file = new VFile(), options2 = {}) {
@@ -84795,14 +84046,14 @@ function carrierDiv(children, identifier) {
 function hiddenDiv(cls, children = []) {
   return { type: "div", class: cls, style: { display: "none" }, children };
 }
-function walkNodes(node3, visit2) {
+function walkNodes(node3, visit3) {
   if (Array.isArray(node3)) {
-    for (const n of node3) walkNodes(n, visit2);
+    for (const n of node3) walkNodes(n, visit3);
     return;
   }
   if (!node3 || typeof node3 !== "object") return;
-  visit2(node3);
-  if (Array.isArray(node3.children)) for (const c of node3.children) walkNodes(c, visit2);
+  visit3(node3);
+  if (Array.isArray(node3.children)) for (const c of node3.children) walkNodes(c, visit3);
 }
 function span(cls, children) {
   return { type: "span", class: cls, children };
@@ -84820,6 +84071,11 @@ function refNode(kind, id, label, subtype, identity2) {
   };
   return node3;
 }
+
+// src/publication.ts
+var ASTRA_PUBLICATION_SCHEMA_VERSION = "astra-publication-bundle.v2";
+var ASTRA_PUBLICATION_CLASS = "astra-publication-bundle";
+var ASTRA_RESOURCES_CLASS = "astra-publication-resources";
 
 // src/path.ts
 var COLLECTIONS2 = /* @__PURE__ */ new Set([
@@ -84949,9 +84205,6 @@ function localId(element5) {
 }
 
 // src/transform/render-methods.ts
-function isDecisionRendered(decision) {
-  return decision.options.length > 0;
-}
 function supportingInsightsParagraph(insightPaths, records) {
   const refs = [];
   for (const insightRef of insightPaths) {
@@ -85174,7 +84427,11 @@ function renderEvidenceBlock(index3, insight, evidenceIndex, prose, opts) {
     const nodes = bindings.flatMap((binding) => {
       const entry = binding.output ? index3.elementByRef.get(binding.output) : void 0;
       const output2 = entry?.collection === "outputs" ? entry.element : void 0;
-      const path2 = binding.result ? opts.resultPath(binding.result) : void 0;
+      const result = binding.result ? index3.resultById.get(binding.result) : void 0;
+      if (output2 && result && !publishesBytes(output2)) {
+        return [dataReference(output2, evidence.artifact, result)];
+      }
+      const path2 = result ? opts.resultPath(result.id) : void 0;
       if (!output2 || !path2) {
         return [pendingOutput(output2?.label ?? evidence.artifact)];
       }
@@ -85194,6 +84451,13 @@ function renderEvidenceBlock(index3, insight, evidenceIndex, prose, opts) {
     return nodes;
   }
   return [];
+}
+function dataReference(output2, artifactId, result) {
+  const file = result.places[0]?.file_path;
+  return paragraph2([
+    strong3([text5(`${output2.label ?? artifactId}: `)]),
+    file ? inlineCode3(file) : text5("data output")
+  ]);
 }
 function pendingOutput(artifactId) {
   return admonition2("warning", [
@@ -85215,10 +84479,10 @@ function figureBlock(output2, artifactId, url, prose, identifier) {
 function formatCiteNode(doi) {
   return link2(`https://doi.org/${doi}`, [text5(doi)]);
 }
-function renderDoiEvidence(doi, quote) {
-  if (quote) {
+function renderDoiEvidence(doi, quote2) {
+  if (quote2) {
     return [
-      blockquote3([paragraph2([text5(quote.exact)])]),
+      blockquote3([paragraph2([text5(quote2.exact)])]),
       paragraph2([text5("\u2014 "), formatCiteNode(doi)])
     ];
   }
@@ -85227,9 +84491,12 @@ function renderDoiEvidence(doi, quote) {
 function renderLiteratureEvidence(evidence) {
   return renderDoiEvidence(evidence.doi, evidence.quote);
 }
-function renderOneOutput(output2, artifactId, results, prose, opts) {
-  const resultPath = results(output2.ref);
+function renderOneOutput(output2, artifactId, result, prose, opts) {
   const identifier = `output-${artifactId}`;
+  if (result && !publishesBytes(output2)) {
+    return [carrierDiv([dataReference(output2, artifactId, result)], identifier)];
+  }
+  const resultPath = result ? opts.resultPath(result.id) : void 0;
   if (!resultPath) {
     return [carrierDiv([pendingOutput(artifactId)], identifier)];
   }
@@ -85453,7 +84720,7 @@ function resolveScope(project, analysisPath, prose, vfile2, requestedUniverse) {
       `unknown sub-analysis "${analysisPath.join(".") || "<root>"}"`
     );
   const configured = requestedUniverse ?? vfile2?.data?.frontmatter?.astra_universe ?? rawPageFrontmatter(vfile2?.path)?.astra_universe;
-  const universe = configured === "" ? void 0 : typeof configured === "string" ? configured : project.index.analysisByKey.get("")?.universes[0]?.ref ?? analysis.universes[0]?.ref;
+  const universe = configured === "" ? void 0 : typeof configured === "string" ? configured : project.index.analysisByKey.get("")?.universes[0]?.ref;
   if (universe !== void 0 && project.index.elementByRef.get(universe)?.collection !== "universes") {
     throw new Error(`unknown universe "${universe}"`);
   }
@@ -85469,10 +84736,6 @@ function resolveScope(project, analysisPath, prose, vfile2, requestedUniverse) {
     universe,
     prose,
     records,
-    results: (reference) => {
-      const result = universe ? selectResult(project.index, reference, universe) : getResult(project.index, reference);
-      return result ? project.resources.get(result.id)?.path : void 0;
-    },
     outputsById: new Map(
       analysis.outputs.map((output2) => [localId(output2), output2])
     ),
@@ -85745,10 +85008,9 @@ function renderRegistry(collection, scope2) {
     case "decisions": {
       const nodes = [];
       for (const decision of scope2.analysis.decisions) {
-        if (!isDecisionRendered(decision)) continue;
         nodes.push(...renderDecisionBlock(localId(decision), decision, scope2));
       }
-      return nodes.length ? nodes : [errorNode("no rendered decisions in this scope")];
+      return nodes.length ? nodes : [errorNode("no decisions in this scope")];
     }
     case "findings": {
       const nodes = [];
@@ -85779,21 +85041,22 @@ function renderElement(p5, scope2, options2) {
     case "decisions": {
       const decision = scope2.decisionsById.get(id);
       if (!decision) throw new Error(`no decision "${id}" in this scope`);
-      if (!isDecisionRendered(decision)) {
-        throw new Error(inactiveUnderUniverse("decision", id, scope2));
-      }
       return renderDecisionBlock(id, decision, scope2);
     }
     case "outputs": {
       const output2 = scope2.outputsById.get(id);
       if (!output2) throw new Error(`no output "${id}" in this scope`);
-      if (!selectedResult(scope2, output2)) {
+      const result = selectedResult(scope2, output2);
+      if (!result) {
         throw new Error(inactiveUnderUniverse("output", id, scope2));
       }
-      const nodes = renderOneOutput(output2, id, scope2.results, scope2.prose, {
-        resultUrl: scope2.resultUrl,
-        vfile: scope2.vfile
-      });
+      const nodes = renderOneOutput(
+        output2,
+        id,
+        result,
+        scope2.prose,
+        evidenceOptions(scope2)
+      );
       if (options2.caption) applyCaption(nodes, scope2, options2.caption);
       return tagComponent(
         nodes,
@@ -86111,7 +85374,6 @@ var valueRole = {
     ];
   }
 };
-var ASTRA_PUBLICATION_SCHEMA_VERSION = "astra-publication-bundle.v2";
 function scopeForFile(project, prose, vfile2) {
   const explicit = vfile2?.data?.frontmatter?.astra_scope ?? rawAstraScope(vfile2?.path);
   let path2 = scopeSegments(explicit, vfile2?.path ?? "");
@@ -86147,13 +85409,20 @@ function renderDirectiveRequest(request, project, prose, vfile2) {
     nodes = renderRegistry(p5.collection, scope2);
   }
   applyBlockOptions(nodes, p5, request.options);
-  if (nodes[0] && scope2.universe)
-    stampAstra(nodes[0], {
-      kind: nodes[0].data?.astra?.kind ?? p5.collection,
-      id: p5.child?.id ?? p5.id ?? p5.collection,
-      universe: scope2.universe
-    });
+  if (scope2.universe) placeInUniverse(nodes, p5, scope2.universe);
   return nodes;
+}
+function placeInUniverse(nodes, p5, universe) {
+  walkNodes(nodes, (node3) => {
+    const astra = node3.data?.astra;
+    if (astra && typeof astra === "object" && astra.universe === void 0) {
+      node3.data = { ...node3.data, astra: { ...astra, universe } };
+    }
+  });
+  const first = nodes[0];
+  if (!p5.id && first && !first.data?.astra) {
+    stampAstra(first, { kind: p5.collection, id: p5.collection, universe });
+  }
 }
 function renderAstraRefRequest(body3, project, prose, vfile2, analysisHrefs, sourceNode, universe) {
   const { display, path: path2 } = splitDisplay(body3);
@@ -86281,10 +85550,14 @@ function renderValue(request, project, prose, vfile2, sourceNode) {
     }
     const output2 = scope2.outputsById.get(id);
     if (!output2 || !elementRef) return fail(`no output "${id}"`);
-    if (!selectedResult(scope2, output2)) {
+    const result = selectedResult(scope2, output2);
+    if (!result) {
       return fail(inactiveUnderUniverse("output", id, scope2));
     }
-    const absolutePath = scope2.results(elementRef);
+    if (!publishesBytes(output2)) {
+      return fail(`"${id}" is a data output; values read metric or table outputs`);
+    }
+    const absolutePath = scope2.project.resources.get(result.id)?.path;
     if (!absolutePath) {
       reportWarn(
         vfile2,
@@ -86476,7 +85749,7 @@ function failedRequest(request, message) {
 }
 function publicationCarriers(project, activeScope) {
   const artifactUrl = activeScope.resultUrl;
-  const carrier = hiddenDiv("astra-publication-bundle");
+  const carrier = hiddenDiv(ASTRA_PUBLICATION_CLASS);
   const publication = {
     schemaVersion: ASTRA_PUBLICATION_SCHEMA_VERSION,
     activeAnalysisKey: activeScope.analysis.key,
@@ -86493,7 +85766,7 @@ function publicationCarriers(project, activeScope) {
   carrier.data = {
     astraPublication: publication
   };
-  const resources = [...project.resources].map(([resultId, resource]) => ({
+  const resources2 = [...project.resources].map(([resultId, resource]) => ({
     type: "link",
     url: artifactUrl(resource.path),
     static: true,
@@ -86506,8 +85779,8 @@ function publicationCarriers(project, activeScope) {
     }
   }));
   const nodes = [carrier];
-  if (resources.length) {
-    nodes.push(hiddenDiv("astra-publication-resources", resources));
+  if (resources2.length) {
+    nodes.push(hiddenDiv(ASTRA_RESOURCES_CLASS, resources2));
   }
   const dois = citedDois(project);
   if (dois.length) {
@@ -86545,9 +85818,7 @@ var resolvedAnalysisTransform = {
       );
       return;
     }
-    const prose = createProseParser(vfile2, {
-      macros: pageMathMacros(project.root, vfile2)
-    });
+    const prose = createProseParser(vfile2, pageProseOptions(project.root, vfile2));
     const analysisHrefs = pageHrefs(project);
     const reservedHtmlIds = existingHtmlIds(tree);
     replaceRequests(
@@ -86585,7 +85856,6 @@ var plugin2 = {
 };
 var index_default = plugin2;
 export {
-  ASTRA_PUBLICATION_SCHEMA_VERSION,
   clearResolvedProjectCache,
   index_default as default,
   formatProjectError,

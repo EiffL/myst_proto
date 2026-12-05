@@ -33,8 +33,8 @@ under `analyses/clustering/results/baseline/`.
 
 How it's wired (see `myst.yml`):
 - `project.plugins:` — `plugins/mystra.mjs`, a MySTRA bundle built from
-  [`8772bb1`](https://github.com/astra-project/MySTRA/commit/8772bb1bde7cc4fdf16b3ed8682e9e5b68c67be1)
-  until a MySTRA release reads ASTRA 0.1. It emits the neutral `astra-*` markers + the per-page resolved store.
+  [`09d7ff8`](https://github.com/astra-project/MySTRA/commit/09d7ff8fa2d511a20d7638f45a47219b747ebb6f)
+  until a MySTRA release reads astra-spec 0.1.0rc3. It emits the neutral `astra-*` markers + the per-page resolved store.
 - `site.template: https://github.com/EiffL/astra-article-theme.git` — the
   published ASTRA article theme (`v0.0.9`).
 
