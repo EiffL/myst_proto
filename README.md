@@ -4,10 +4,12 @@ This project renders the real DESI DR1 BAO analysis through **astra-theme**,
 authored with the [MySTRA](https://github.com/LightconeResearch/MySTRA) plugin
 (`@astra-spec/mystra`).
 
-It is an **ASTRA 0.1** example (`spec_version: 0.1.0`): the root `astra.yaml`
-declares the `reconstruction` and `clustering` sub-analyses and the universes
-(`baseline`, and the `no_imaging_weights` null test). Check it with
-[astra-tools](https://github.com/astra-project/astra-tools) 0.3:
+It is an **ASTRA 0.1** example (`spec_version: 0.1.0`, written to
+astra-spec 0.1.0rc3): the root `astra.yaml` declares the `reconstruction` and
+`clustering` sub-analyses and the universes (`baseline`, and the
+`no_imaging_weights` null test). Check it with
+[astra-tools](https://github.com/astra-project/astra-tools) 0.3.0rc5 or later,
+the first release that reads astra-spec 0.1.0rc3:
 
 ```bash
 astra validate      # the specification is valid

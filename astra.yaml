@@ -1804,14 +1804,12 @@ decisions:
     options:
       sm10:
         label: 10 Mpc/h
-        incompatible_with:
-        - covariance_source.desi_vac
+        description: Incompatible with the DESI VAC covariance.
       sm15:
         label: 15 Mpc/h (fiducial)
       sm20:
         label: 20 Mpc/h
-        incompatible_with:
-        - covariance_source.desi_vac
+        description: Incompatible with the DESI VAC covariance.
   smoothing_radius_qso:
     label: Reconstruction Gaussian smoothing scale (QSO only)
     tags:
@@ -1825,8 +1823,7 @@ decisions:
     options:
       sm20:
         label: 20 Mpc/h (sensitivity)
-        incompatible_with:
-        - covariance_source.desi_vac
+        description: Incompatible with the DESI VAC covariance.
       sm30:
         label: 30 Mpc/h (fiducial)
   broadband:
