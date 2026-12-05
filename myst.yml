@@ -66,7 +66,7 @@ project:
     FoG: Fingers of God
     HOD: halo occupation distribution
   plugins:
-    - https://github.com/LightconeResearch/MySTRA/releases/download/v0.0.8/mystra.mjs
+    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0rc2/mystra.mjs
   toc:
     - file: index.md
     - file: reconstruction.md
@@ -75,10 +75,3 @@ site:
   # The ASTRA article theme on MyST Theme 2, which needs mystmd 1.15 or later.
   template: https://github.com/LightconeResearch/astra-article-theme.git
   title: DESI DR1 BAO Analysis
-  options:
-    # Lightcone Research brand logos; the dark variant swaps the Blue Ink
-    # wordmark for parchment so it reads on charcoal.
-    logo: images/logo-primary.svg
-    logo_dark: images/logo-primary-dark.svg
-    logo_alt: Lightcone Research
-    favicon: images/logo-mark-gold.svg
