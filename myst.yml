@@ -66,11 +66,7 @@ project:
     FoG: Fingers of God
     HOD: halo occupation distribution
   plugins:
-    # MySTRA has no published release that reads astra-spec 0.1.0rc3 yet. This
-    # is its bundle (`npm run bundle`) built from astra-project/MySTRA commit
-    # 09d7ff8fa2d511a20d7638f45a47219b747ebb6f (branch feat/astra-spec-rc3);
-    # replace it with a release URL once one exists.
-    - plugins/mystra.mjs
+    - https://github.com/LightconeResearch/MySTRA/releases/download/v0.0.8/mystra.mjs
   toc:
     - file: index.md
     - file: reconstruction.md
