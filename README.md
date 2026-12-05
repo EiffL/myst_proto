@@ -29,8 +29,9 @@ npm install -g mystmd@latest
 myst start                             # → http://localhost:3000  (or pass --port 3111)
 ```
 
-MyST downloads the theme once into `_build/templates/`; run
-`myst clean --templates` to pick up a newer release.
+MyST downloads the theme once into `_build/templates/`. The URL in
+`site.template` names the release, so a newer one is picked up by changing the
+tag in it.
 
 Materialized outputs use ASTRA's deterministic artifact layout:
 `results/<universe>/<output_id>.<format>`. Path-backed analyses use the same
@@ -41,10 +42,11 @@ How it's wired (see `myst.yml`):
 - `project.plugins:` — `plugins/mystra.mjs`, a MySTRA bundle built from
   [`09d7ff8`](https://github.com/astra-project/MySTRA/commit/09d7ff8fa2d511a20d7638f45a47219b747ebb6f)
   until a MySTRA release reads astra-spec 0.1.0rc3. It emits the neutral `astra-*` markers + the per-page resolved store.
-- `site.template: https://github.com/LightconeResearch/astra-article-theme.git` —
-  the published ASTRA article theme, which tracks its latest release. It needs a
-  release built on MyST Theme 2; older releases render the ASTRA content as
-  plain MyST.
+- `site.template:` — `astra-article-theme.zip` from the
+  [`v0.1.0rc1` release](https://github.com/astra-project/astra-theme/releases/tag/v0.1.0rc1)
+  of [astra-theme](https://github.com/astra-project/astra-theme), the ASTRA
+  article theme. The URL pins that release. Releases up to `v0.0.16` predate
+  MyST Theme 2 and render the ASTRA content as plain MyST.
 
 The full rich experience renders here: inline hover preview cards, the interactive decision
 panel, output figures with provenance drawers, finding/insight cards, registry tables, and live

@@ -72,6 +72,7 @@ project:
     - file: reconstruction.md
     - file: clustering.md
 site:
-  # The ASTRA article theme on MyST Theme 2, which needs mystmd 1.15 or later.
-  template: https://github.com/LightconeResearch/astra-article-theme.git
+  # The ASTRA article theme, pinned to a release of astra-theme. It is built on
+  # MyST Theme 2, which needs mystmd 1.15 or later.
+  template: https://github.com/astra-project/astra-theme/releases/download/v0.1.0rc1/astra-article-theme.zip
   title: DESI DR1 BAO Analysis
