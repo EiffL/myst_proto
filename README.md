@@ -4,11 +4,33 @@ This project renders the real DESI DR1 BAO analysis through **astra-theme**,
 authored with the [MySTRA](https://github.com/LightconeResearch/MySTRA) plugin
 (`@astra-spec/mystra`).
 
-## Run it
+It is an **ASTRA 0.1** example (`spec_version: 0.1.0`, written to
+astra-spec 0.1.0rc3): the root `astra.yaml` declares the `reconstruction` and
+`clustering` sub-analyses and the universes (`baseline`, and the
+`no_imaging_weights` null test). Check it with
+[astra-tools](https://github.com/astra-project/astra-tools) 0.3.0rc5 or later,
+the first release that reads astra-spec 0.1.0rc3:
 
 ```bash
+astra validate      # the specification is valid
+astra status        # how each result's provenance record stands
+```
+
+The figures and tables under `results/` were precomputed outside an ASTRA
+runner, so they have no provenance records yet: `astra status` reports those
+records as missing.
+
+## Run it
+
+The theme is built on MyST Theme 2, which needs mystmd 1.15 or later:
+
+```bash
+npm install -g mystmd@latest
 myst start                             # → http://localhost:3000  (or pass --port 3111)
 ```
+
+MyST downloads the theme once into `_build/templates/`; run
+`myst clean --templates` to pick up a newer release.
 
 Materialized outputs use ASTRA's deterministic artifact layout:
 `results/<universe>/<output_id>.<format>`. Path-backed analyses use the same
@@ -16,10 +38,13 @@ layout beside their own `astra.yaml`; for example, clustering artifacts live
 under `analyses/clustering/results/baseline/`.
 
 How it's wired (see `myst.yml`):
-- `project.plugins:` — the published MySTRA `v0.0.8` release bundle.
-  It emits the neutral `astra-*` markers + the per-page resolved store.
-- `site.template: https://github.com/EiffL/astra-article-theme.git` — the
-  published ASTRA article theme (`v0.0.9`).
+- `project.plugins:` — `plugins/mystra.mjs`, a MySTRA bundle built from
+  [`09d7ff8`](https://github.com/astra-project/MySTRA/commit/09d7ff8fa2d511a20d7638f45a47219b747ebb6f)
+  until a MySTRA release reads astra-spec 0.1.0rc3. It emits the neutral `astra-*` markers + the per-page resolved store.
+- `site.template: https://github.com/LightconeResearch/astra-article-theme.git` —
+  the published ASTRA article theme, which tracks its latest release. It needs a
+  release built on MyST Theme 2; older releases render the ASTRA content as
+  plain MyST.
 
 The full rich experience renders here: inline hover preview cards, the interactive decision
 panel, output figures with provenance drawers, finding/insight cards, registry tables, and live
