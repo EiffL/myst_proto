@@ -1,0 +1,12 @@
+name: ASTRA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  astra:
+    permissions:
+      contents: write
+    uses: astra-project/astra-action/.github/workflows/astra.yml@v1

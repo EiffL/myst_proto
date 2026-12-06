@@ -1,5 +1,9 @@
 # DESI DR1 BAO — astra-theme live example
 
+[![ASTRA validity](https://github.com/EiffL/myst_proto/raw/astra-badges/validity.svg)](https://github.com/EiffL/myst_proto/actions/workflows/astra.yml)
+[![ASTRA data](https://github.com/EiffL/myst_proto/raw/astra-badges/data.svg)](https://github.com/EiffL/myst_proto/actions/workflows/astra.yml)
+[![ASTRA repository](https://github.com/EiffL/myst_proto/raw/astra-badges/repo.svg)](https://github.com/EiffL/myst_proto/actions/workflows/astra.yml)
+
 This project renders the real DESI DR1 BAO analysis through **astra-theme**,
 authored with the [MySTRA](https://github.com/LightconeResearch/MySTRA) plugin
 (`@astra-spec/mystra`).
